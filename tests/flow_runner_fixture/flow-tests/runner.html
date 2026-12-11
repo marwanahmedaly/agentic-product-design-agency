@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flow tests: running</title>
+<!--
+Product Design flow-test runner (fix 5, 2026-12-07). Source of truth: departments/product-design/scripts/flow_runner.html.
+
+HOW IT RUNS
+- The lead copies this file to <workspace>/flow-tests/runner.html. The mockup server serves <workspace>, so the runner and
+  the mockups share one origin and the runner can drive them in iframes.
+- Open:  http://localhost:8780/flow-tests/runner.html?project=<project id>   (optional &only=F-01,F-03)
+- It first reads ../PROJECT_ID.txt. If that is not exactly the project id, it prints BLOCKED and tests nothing.
+- It reads flow-tests/index.json (a JSON array of test file names), runs every flow at each width in its own iframe,
+  then sets the page title to "Flow tests: done" and prints one line per step in <pre id="results">.
+  Read the results with one get_page_text call. window.__flowResults holds the same data.
+
+TEST FILE FORMAT (one JSON file per flow, written by design-qa from 04_flows.md)
+{
+  "flow": "F-01", "title": "Add a title-only task",
+  "widths": [[360, 800], [1280, 800]],            // optional; this is the default
+  "start": "mockups/S-01.html",                   // relative to the workspace; "#client" is added when there is no hash
+  "steps": [
+    { "do": "click", "copy": "today.add",         // target by data-copy key (preferred) ...
+      "expect": { "screen": "S-02", "state": "default", "visible": ["add.title_label"], "noScroll": true } },
+    { "do": "type", "sel": "#title", "text": "Buy milk" },          // ... or by CSS selector ("sel")
+    { "do": "click", "copy": "add.save",
+      "expect": { "screen": "S-01", "visible": ["add.saved"], "text": "Buy milk" } },
+    { "do": "go", "url": "mockups/S-13.html" }    // load a page directly (setup only; not a user step)
+  ],
+  "fold": [                                        // optional: the Fold test: lines from 04_screens.md
+    { "url": "mockups/S-01.html", "size": [375, 812], "visible": ["today.overdue_heading", "today.due_heading"] }
+  ]
+}
+expect keys (all optional): screen (body data-screen), state (the data-state of a shown <section data-state>), url (substring of the
+page path+hash), visible (data-copy keys that must be shown), hidden (data-copy keys that must not be shown), text
+(substring of the visible text), noScroll (true: the page's scroll position must not change on a same-page action).
+A click on a control that is missing or not shown fails at once. A fold item fails unless it is shown and fully inside
+the frame (top >= 0, bottom <= frame height) on first paint, unscrolled.
+
+LIMITS: iframes are not the top-level page. Focus, system UI and some viewport behaviour can differ slightly. Passing
+these tests proves the routes and the named checks, not the look or the experience; design-qa's walk and the reviews
+still judge those.
+-->
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; color: #111; }
+  #results { white-space: pre-wrap; font: 12px/1.45 ui-monospace, Consolas, monospace; }
+  #stage { position: absolute; left: -20000px; top: 0; }
+  #stage iframe { border: 0; display: block; }
+</style>
+</head>
+<body>
+<h1>Flow tests</h1>
+<p id="status">Running...</p>
+<pre id="results"></pre>
+<div id="stage" aria-hidden="true"></div>
+<script>
+(async () => {
+  const out = [];
+  const results = { project: null, flows: [], counts: { steps: 0, pass: 0, fail: 0 }, blocked: null };
+  window.__flowResults = results;
+  const params = new URLSearchParams(location.search);
+  const expectProject = params.get("project");
+  const only = (params.get("only") || "").split(",").map(s => s.trim()).filter(Boolean);
+  const pre = document.getElementById("results");
+  const show = line => { out.push(line); pre.textContent = out.join("\n"); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const finish = (title, status) => {
+    document.title = title;
+    document.getElementById("status").textContent = status;
+  };
+
+  // 1. Project check
+  try {
+    const id = (await (await fetch("../PROJECT_ID.txt", { cache: "no-store" })).text()).trim();
+    results.project = id;
+    if (!expectProject || id !== expectProject) {
+      results.blocked = `PROJECT_ID.txt reads "${id}", expected "${expectProject || "(no ?project= given)"}"`;
+      show("BLOCKED | " + results.blocked + " | nothing was tested");
+      return finish("Flow tests: blocked", "Blocked.");
+    }
+  } catch (e) {
+    results.blocked = "cannot read ../PROJECT_ID.txt";
+    show("BLOCKED | " + results.blocked + " | nothing was tested");
+    return finish("Flow tests: blocked", "Blocked.");
+  }
+
+  // 2. Load the test list
+  let files;
+  try { files = await (await fetch("index.json", { cache: "no-store" })).json(); }
+  catch (e) { show("ERROR | cannot read flow-tests/index.json"); return finish("Flow tests: error", "Error."); }
+
+  // helpers working inside a frame
+  const winOf = f => f.contentWindow;
+  const docOf = f => f.contentDocument;
+  const shown = (el, win) => {
+    if (!el) return false;
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      const cs = win.getComputedStyle(n);
+      if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return false;
+    }
+    const b = el.getBoundingClientRect();
+    return b.width > 0 && b.height > 0;
+  };
+  const byCopy = (doc, win, key) => [...doc.querySelectorAll(`[data-copy="${key}"]`)].find(el => shown(el, win)) || null;
+  const target = (f, step) => {
+    const doc = docOf(f), win = winOf(f);
+    if (step.copy) return byCopy(doc, win, step.copy);
+    return [...doc.querySelectorAll(step.sel)].find(el => shown(el, win)) || null;
+  };
+  const scrollPos = f => { const d = docOf(f); return (d.scrollingElement || d.documentElement).scrollTop; };
+  const screenOf = f => docOf(f).body ? docOf(f).body.getAttribute("data-screen") : null;
+  const statesOf = f => [...docOf(f).querySelectorAll("section[data-state]")].filter(s => winOf(f).getComputedStyle(s).display !== "none").map(s => s.getAttribute("data-state"));
+  const label = s => s.do === "go" ? `go ${s.url}` : `${s.do} ${s.copy || s.sel}${s.text ? ` "${s.text}"` : ""}`;
+
+  const load = (f, url) => new Promise(resolve => {
+    const t = setTimeout(() => resolve(false), 8000);
+    f.onload = () => { clearTimeout(t); resolve(true); };
+    f.src = url;
+  });
+  const clientHash = async f => {   // keep the client view: add #client when the page has no hash
+    const w = winOf(f);
+    if (!w.location.hash) { w.location.hash = "client"; await sleep(50); }
+  };
+  const afterAction = f => new Promise(resolve => {   // wait for a navigation, or settle on the same page
+    let navigated = false;
+    const t = setTimeout(() => resolve(navigated), 700);
+    f.onload = async () => { navigated = true; clearTimeout(t); await sleep(250); resolve(true); };
+  });
+
+  const check = (f, exp, ctx) => {
+    const problems = [];
+    if (!exp) return problems;
+    const doc = docOf(f), win = winOf(f);
+    if (exp.screen && screenOf(f) !== exp.screen) problems.push(`expected screen ${exp.screen}, got ${screenOf(f)}`);
+    if (exp.state && !statesOf(f).includes(exp.state)) problems.push(`expected state ${exp.state}, shown: ${statesOf(f).join(",") || "none"}`);
+    if (exp.url && !(win.location.pathname + win.location.hash).includes(exp.url)) problems.push(`expected url ~ ${exp.url}, got ${win.location.pathname}${win.location.hash}`);
+    for (const k of exp.visible || []) if (!byCopy(doc, win, k)) problems.push(`not shown: ${k}`);
+    for (const k of exp.hidden || []) if (byCopy(doc, win, k)) problems.push(`shown but should be hidden: ${k}`);
+    if (exp.text && !(doc.body.innerText || "").includes(exp.text)) problems.push(`text not found: "${exp.text}"`);
+    if (exp.noScroll && !ctx.navigated && ctx.scrollAfter !== ctx.scrollBefore) problems.push(`page scrolled from ${ctx.scrollBefore} to ${ctx.scrollAfter}`);
+    return problems;
+  };
+
+  const stage = document.getElementById("stage");
+  const frame = (w, h) => { const f = document.createElement("iframe"); f.width = w; f.height = h; f.style.width = w + "px"; f.style.height = h + "px"; stage.appendChild(f); return f; };
+  const rel = u => "../" + u.replace(/^\/+/, "");
+
+  for (const file of files) {
+    let test;
+    try { test = await (await fetch(file, { cache: "no-store" })).json(); }
+    catch (e) { show(`ERROR | ${file} | cannot read or parse`); results.counts.fail++; continue; }
+    if (only.length && !only.includes(test.flow)) continue;
+    const flowRes = { flow: test.flow, file, lines: [] };
+    results.flows.push(flowRes);
+    const record = (size, n, what, problems) => {
+      const ok = problems.length === 0;
+      results.counts.steps++; ok ? results.counts.pass++ : results.counts.fail++;
+      const line = `${test.flow} | ${size} | ${n} | ${what} | ${ok ? "PASS" : "FAIL: " + problems.join("; ")}`;
+      flowRes.lines.push(line); show(line);
+    };
+
+    for (const [w, h] of (test.widths || [[360, 800], [1280, 800]])) {
+      const size = `${w}x${h}`, f = frame(w, h);
+      if (!(await load(f, rel(test.start)))) { record(size, 0, `start ${test.start}`, ["page did not load"]); f.remove(); continue; }
+      await clientHash(f); await sleep(200);
+      let n = 0, stop = false;
+      for (const step of test.steps || []) {
+        n++;
+        if (stop) { record(size, n, label(step), ["not run: an earlier step failed"]); continue; }
+        try {
+          if (step.do === "go") {
+            const ok = await load(f, rel(step.url)); await clientHash(f); await sleep(200);
+            const p = ok ? check(f, step.expect, { navigated: true }) : ["page did not load"];
+            record(size, n, label(step), p); if (p.length) stop = true; continue;
+          }
+          const el = target(f, step);
+          if (!el) { record(size, n, label(step), ["control not found or not shown"]); stop = true; continue; }
+          const scrollBefore = scrollPos(f);
+          if (step.do === "type") {
+            el.focus(); el.value = step.text || "";
+            el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+            await sleep(150);
+            const p = check(f, step.expect, { navigated: false, scrollBefore, scrollAfter: scrollPos(f) });
+            record(size, n, label(step), p); if (p.length) stop = true; continue;
+          }
+          if (step.do === "click") {
+            const clickable = el.closest("a,button,label,input,select,summary,[role=button],[onclick]") || el;
+            const wait = afterAction(f);
+            clickable.click();
+            const navigated = await wait;
+            if (navigated) await clientHash(f);
+            const p = check(f, step.expect, { navigated, scrollBefore, scrollAfter: navigated ? scrollBefore : scrollPos(f) });
+            record(size, n, label(step), p); if (p.length) stop = true; continue;
+          }
+          record(size, n, label(step), [`unknown action "${step.do}"`]); stop = true;
+        } catch (e) { record(size, n, label(step), ["runner error: " + e.message]); stop = true; }
+      }
+      f.remove();
+    }
+
+    for (const fold of test.fold || []) {
+      const [w, h] = fold.size || [375, 812], size = `${w}x${h}`, f = frame(w, h);
+      const what = `fold ${fold.url}`;
+      if (!(await load(f, rel(fold.url)))) { record(size, "fold", what, ["page did not load"]); f.remove(); continue; }
+      await clientHash(f); await sleep(250);
+      (docOf(f).scrollingElement || docOf(f).documentElement).scrollTop = 0;
+      const problems = [];
+      for (const k of fold.visible || []) {
+        const el = byCopy(docOf(f), winOf(f), k);
+        if (!el) { problems.push(`not shown: ${k}`); continue; }
+        const b = el.getBoundingClientRect();
+        if (b.top < 0 || b.bottom > h) problems.push(`below the fold: ${k} (bottom ${Math.round(b.bottom)} > ${h})`);
+      }
+      record(size, "fold", what, problems);
+      f.remove();
+    }
+  }
+
+  const c = results.counts;
+  show(`SUMMARY | flows: ${results.flows.length} | steps: ${c.steps} | pass: ${c.pass} | fail: ${c.fail}`);
+  finish("Flow tests: done", `Done: ${c.pass} pass, ${c.fail} fail.`);
+})();
+</script>
+</body>
+</html>

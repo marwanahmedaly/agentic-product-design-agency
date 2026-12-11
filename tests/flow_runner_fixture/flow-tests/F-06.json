@@ -1,0 +1,3 @@
+{"flow":"F-06","title":"SEEDED: missing control","start":"mockups/S-01.html","steps":[
+ {"do":"click","copy":"today.missing","expect":{"screen":"S-02"}},
+ {"do":"click","copy":"add.save"}]}

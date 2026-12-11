@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exceptions</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-14" data-req="R-054 R-055 R-056 R-028 R-022 R-021 R-050 R-061 R-066 R-067 R-068 R-069 R-071 R-075 R-081 R-083">
+<!-- uses P-08 (provisional), P-05. Snapshot E2 18:00: EX-101 open 1 day (NE-204780, step hub, last holder hub batch H-0412), conflict NE-204894, cash difference Omar Saleh 50, confirmed lost this month (own office) 2. Resolution starts with nothing selected. Conflict card and COD override card are separate. Headings in order h1, h2, h3 (A11Y-09). -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-14 (sample data, illustrative), snapshot E2 18:00, manager Samia Rashid</span>
+<a href="#state-default">default</a><a href="#state-open">resolve EX-101 (nothing selected)</a><a href="#state-error">error: list not loaded</a><a href="#state-error-resolution">error: no resolution</a><a href="#state-override">COD override</a><a href="#state-success">success: resolved</a><a href="#state-success-lost">success: confirmed lost</a><a href="#state-empty">empty</a><a href="#state-loading">loading</a><a href="#state-permission-denied">permission denied</a><a href="index.html">index</a></div></div>
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" aria-current="page" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page">
+<h1 data-copy="s14.title">Exceptions</h1>
+
+<section data-state="empty" id="state-empty">
+<div class="card"><p class="mb-0" data-copy="exc.empty">No open exceptions. New ones appear here when a count differs.</p></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="exc.loading">Loading exceptions...</span></p>
+<div aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span></div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="alert alert-error" role="alert"><p class="head" data-copy="exc.error">The list did not load. Check the connection, then retry.</p>
+<a class="btn btn-primary" href="S-14.html#state-default" data-copy="exc.retry">Retry</a></div>
+</section>
+
+<section data-state="permission-denied" id="state-permission-denied">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="exc.denied">You do not have access to this page. Ask your office manager.</p></div>
+</section>
+
+<section data-state="open" id="state-open">
+<div class="card stack">
+<h2 data-copy="exc.resolution.title">How was it resolved?</h2>
+<p class="mb-0"><span class="strong">EX-101</span> <a class="pid" href="S-05.html#state-manager">NE-204780</a></p>
+<p class="mb-0" data-copy-tpl="exc.holder">Last held by hub batch H-0412</p>
+<p class="muted" id="none-sel" data-copy="exc.resolution.none_selected">Nothing is selected yet. Choose how this was resolved.</p>
+<fieldset aria-describedby="none-sel"><legend class="sr-only" data-copy="exc.resolution.title">How was it resolved?</legend><div class="choice">
+<a class="opt" href="#state-open-found" data-copy="exc.resolution.found">Found</a><a class="opt" href="#state-open-lost" data-copy="exc.resolution.confirmed_lost">Confirmed lost</a><a class="opt" href="#state-open-other" data-copy="exc.resolution.other">Other</a></div></fieldset>
+<a class="btn btn-primary" href="#state-error-resolution" data-copy="exc.resolution.confirm">Save resolution</a></div>
+</section>
+
+<section data-state="open-found" id="state-open-found">
+<div class="card stack">
+<h2 data-copy="exc.resolution.title">How was it resolved?</h2>
+<p class="mb-0"><span class="strong">EX-101</span> <a class="pid" href="S-05.html#state-manager">NE-204780</a></p>
+<fieldset><legend class="sr-only" data-copy="exc.resolution.title">How was it resolved?</legend><div class="choice">
+<a class="opt is-selected" aria-current="true" href="#state-open-found" data-copy="exc.resolution.found">Found</a><a class="opt" href="#state-open-lost" data-copy="exc.resolution.confirmed_lost">Confirmed lost</a><a class="opt" href="#state-open-other" data-copy="exc.resolution.other">Other</a></div></fieldset>
+<a class="btn btn-primary" href="#state-success" data-copy="exc.resolution.confirm">Save resolution</a></div>
+</section>
+
+<section data-state="open-lost" id="state-open-lost">
+<div class="card stack">
+<h2 data-copy="exc.resolution.title">How was it resolved?</h2>
+<p class="mb-0"><span class="strong">EX-101</span> <a class="pid" href="S-05.html#state-manager">NE-204780</a></p>
+<fieldset><legend class="sr-only" data-copy="exc.resolution.title">How was it resolved?</legend><div class="choice">
+<a class="opt" href="#state-open-found" data-copy="exc.resolution.found">Found</a><a class="opt is-selected" aria-current="true" href="#state-open-lost" data-copy="exc.resolution.confirmed_lost">Confirmed lost</a><a class="opt" href="#state-open-other" data-copy="exc.resolution.other">Other</a></div></fieldset>
+<a class="btn btn-primary" href="#state-success-lost" data-copy="exc.resolution.confirm">Save resolution</a></div>
+</section>
+
+<section data-state="open-other" id="state-open-other">
+<div class="card stack">
+<h2 data-copy="exc.resolution.title">How was it resolved?</h2>
+<p class="mb-0"><span class="strong">EX-101</span> <a class="pid" href="S-05.html#state-manager">NE-204780</a></p>
+<fieldset><legend class="sr-only" data-copy="exc.resolution.title">How was it resolved?</legend><div class="choice">
+<a class="opt" href="#state-open-found" data-copy="exc.resolution.found">Found</a><a class="opt" href="#state-open-lost" data-copy="exc.resolution.confirmed_lost">Confirmed lost</a><a class="opt is-selected" aria-current="true" href="#state-open-other" data-copy="exc.resolution.other">Other</a></div></fieldset>
+<div class="field"><label for="note-o"><span data-copy="exc.resolution.note">Note</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><textarea class="input" id="note-o"></textarea></div>
+<a class="btn btn-primary" href="#state-error-note" data-copy="exc.resolution.confirm">Save resolution</a></div>
+</section>
+
+<section data-state="error-note" id="state-error-note">
+<div class="card stack">
+<h2 data-copy="exc.resolution.title">How was it resolved?</h2>
+<p class="mb-0"><span class="strong">EX-101</span> <a class="pid" href="S-05.html#state-manager">NE-204780</a></p>
+<div class="field"><label for="note-e"><span data-copy="exc.resolution.note">Note</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><textarea class="input" id="note-e" aria-invalid="true" aria-describedby="note-err"></textarea><p class="err" id="note-err" data-copy="exc.error.note_required">Add a note when you choose Other.</p></div>
+<a class="btn btn-primary" href="#state-success" data-copy="exc.resolution.confirm">Save resolution</a></div>
+</section>
+
+<section data-state="error-resolution" id="state-error-resolution">
+<div class="card stack">
+<h2 data-copy="exc.resolution.title">How was it resolved?</h2>
+<p class="mb-0"><span class="strong">EX-101</span> <a class="pid" href="S-05.html#state-manager">NE-204780</a></p>
+<div class="alert alert-error" role="alert" id="res-err"><p class="head mb-0" data-copy="exc.error.resolution_required">Choose how this was resolved.</p></div>
+<fieldset aria-describedby="res-err"><legend class="sr-only" data-copy="exc.resolution.title">How was it resolved?</legend><div class="choice">
+<a class="opt" href="#state-open-found" data-copy="exc.resolution.found">Found</a><a class="opt" href="#state-open-lost" data-copy="exc.resolution.confirmed_lost">Confirmed lost</a><a class="opt" href="#state-open-other" data-copy="exc.resolution.other">Other</a></div></fieldset></div>
+</section>
+
+<section data-state="override" id="state-override">
+<div class="card stack">
+<h2 data-copy="exc.override.title">Complete without the cash amount</h2>
+<p class="mb-0"><a class="pid" href="S-05.html#state-manager">NE-204893</a> <span class="muted">Laila Hosny, Ahmed Nabil</span></p>
+<div class="field"><label for="ov-reason"><span data-copy="exc.override.reason">Reason for completing without the cash amount</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><textarea class="input" id="ov-reason"></textarea></div>
+<div class="actions"><a class="btn btn-primary" href="S-14.html#state-success" data-copy="exc.override.confirm">Complete with reason</a></div></div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="exc.resolution.saved">Resolved. NE-204780 is off the open list.</p>
+<h2 data-copy="exc.open_list_title">Open exceptions</h2>
+<div class="card"><h3 data-copy-tpl="exc.conflict">Conflict on parcel NE-204894: Ahmed Nabil and Karim Wael both recorded it.</h3><p class="mb-0" data-copy="exc.conflict.both_kept">Both records are kept.</p></div>
+<p class="strong" data-copy-tpl="exc.lost_count">Confirmed lost this month: 2</p>
+</div>
+</section>
+
+<section data-state="success-lost" id="state-success-lost">
+<div class="stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="exc.resolution.saved_lost">Resolved as lost. This month's confirmed-lost count is now 3.</p>
+<h2 data-copy="exc.open_list_title">Open exceptions</h2>
+<div class="card"><h3 data-copy-tpl="exc.conflict">Conflict on parcel NE-204894: Ahmed Nabil and Karim Wael both recorded it.</h3><p class="mb-0" data-copy="exc.conflict.both_kept">Both records are kept.</p></div>
+<p class="strong" data-copy-tpl="exc.lost_count">Confirmed lost this month: 3</p>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="stack">
+<h2 data-copy="exc.open_list_title">Open exceptions</h2>
+<div class="card stack">
+<h3><span>EX-101</span> <a class="pid" href="S-05.html#state-manager">NE-204780</a></h3>
+<p class="mb-0" data-copy-tpl="exc.step">Step: Hub receipt</p>
+<p class="mb-0" data-copy-tpl="exc.holder">Last held by hub batch H-0412</p>
+<p class="mb-0 muted" data-copy="exc.age_one">Open for 1 day</p>
+<div class="actions"><a class="btn btn-primary" href="#state-open" data-copy="exc.resolve">Resolve</a></div></div>
+<div class="card stack">
+<h3 data-copy-tpl="exc.conflict">Conflict on parcel NE-204894: Ahmed Nabil and Karim Wael both recorded it.</h3>
+<p class="mb-0" data-copy="exc.conflict.both_kept">Both records are kept.</p>
+<p class="mb-0"><a class="pid" href="S-05.html#state-manager">NE-204894</a></p></div>
+<div class="card stack">
+<h3 data-copy-tpl="exc.cash_difference">Cash difference: Omar Saleh, 50 EGP</h3>
+<a class="link-btn" href="S-13.html" data-copy-tpl="cash.title">Cash from Omar Saleh</a></div>
+<div class="card stack">
+<h3 data-copy="exc.override.title">Complete without the cash amount</h3>
+<p class="mb-0"><a class="pid" href="S-05.html#state-manager">NE-204893</a> <span class="muted">Laila Hosny, Ahmed Nabil</span></p>
+<div class="actions"><a class="btn btn-quiet" href="#state-override" data-copy="exc.override.start">Complete for courier</a></div></div>
+<p class="strong" data-copy-tpl="exc.lost_count">Confirmed lost this month: 2</p>
+</div>
+</section>
+
+</main></div></div>
+</body>
+</html>

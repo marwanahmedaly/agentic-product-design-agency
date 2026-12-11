@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash reconciliation</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-12" data-req="R-029 R-034 R-035 R-036 R-037 R-038 R-039 R-040 R-041 R-042 R-043 R-061 R-067 R-068 R-069 R-071 R-072 R-073 R-075 R-080 R-081 R-083">
+<!-- uses P-05 (mismatches first, status in words), P-03. Snapshot E2 18:00. Totals never netted; a pending courier is "not yet handed in", never short. Real table with scope; cell labels shown on narrow screens only because the column headers exist on wide ones (A11Y-03). Close day is visible, inactive, with the blockers named. Hand-in is entered inline on the open row, empty. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-12 (sample data, illustrative), snapshot E2 18:00, manager Samia Rashid</span>
+<a href="#state-default">default</a><a href="#state-success-row">row saved</a><a href="#state-success-all">all 3 hand-ins saved, Close day active (illustrative)</a><a href="#state-error-row">error: invalid hand-in</a><a href="#state-error-close">error: close refused</a><a href="#state-success">success: day closed (after blockers cleared, illustrative)</a><a href="#state-error-closed">error: day closed</a><a href="#state-reopen">reopen</a><a href="#state-error-reopen">error: no reason</a><a href="#state-success-reopened">reopened</a><a href="#state-empty">empty: no COD</a><a href="#state-loading">loading</a><a href="#state-error">error: not loaded</a><a href="#state-permission-denied">permission denied</a><a href="index.html">index</a></div></div>
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" aria-current="page" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page">
+<h1 data-copy="s12.title">Cash reconciliation</h1>
+
+<section data-state="empty" id="state-empty">
+<div class="card stack"><p class="mb-0" data-copy="recon.empty_cod">No cash on delivery today. Expected is 0. You can close the day.</p>
+<a class="btn btn-primary" href="#state-success" data-copy="recon.close">Close day</a></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="recon.loading">Loading the day...</span></p>
+<div aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="alert alert-error" role="alert"><p class="head" data-copy="recon.error">The day did not load. Check the connection, then retry.</p>
+<a class="btn btn-primary" href="S-12.html#state-default" data-copy="recon.retry">Retry</a></div>
+</section>
+
+<section data-state="permission-denied" id="state-permission-denied">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="recon.denied">You do not have access to this page. Ask your office manager.</p></div>
+</section>
+
+<section data-state="error-close" id="state-error-close">
+<div class="stack">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="recon.close.refused">The day was not closed. Items still block it. Resolve the items listed, then try again.</p></div>
+<p class="strong" data-copy="recon.close.blocked">The day cannot close yet. Resolve these first:</p>
+<ul class="blockers" aria-label="Blocking items">
+<li data-copy="recon.blocker.pending_one">1 courier has not handed in.</li>
+<li data-copy-tpl="recon.blocker.unsynced">Ahmed Nabil has 2 records not sent.</li>
+<li data-copy="recon.blocker.no_outcome_one">1 parcel has no outcome yet.</li></ul>
+<a class="btn btn-quiet" href="S-12.html#state-default" data-copy="recon.open_first">Open first mismatch</a>
+</div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="stack">
+<p class="alert alert-ok" role="status" data-copy="recon.closed">Day closed. Figures are locked.</p>
+<a class="btn btn-quiet" href="#state-reopen" data-copy="recon.reopen">Reopen day</a>
+</div>
+</section>
+
+<section data-state="error-closed" id="state-error-closed">
+<div class="stack">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="recon.error.closed">This day is closed, so hand-ins cannot change. Reopen the day first.</p></div>
+<a class="btn btn-quiet" href="#state-reopen" data-copy="recon.reopen">Reopen day</a>
+</div>
+</section>
+
+<section data-state="reopen" id="state-reopen">
+<div class="card stack">
+<div class="field"><label for="reopen-reason"><span data-copy="recon.reopen.reason">Reason for reopening</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><textarea class="input" id="reopen-reason"></textarea></div>
+<a class="btn btn-primary" href="#state-error-reopen" data-copy="recon.reopen.confirm">Reopen and record reason</a>
+</div>
+</section>
+
+<section data-state="error-reopen" id="state-error-reopen">
+<div class="card stack">
+<div class="field"><label for="reopen-reason-e"><span data-copy="recon.reopen.reason">Reason for reopening</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><textarea class="input" id="reopen-reason-e" aria-invalid="true" aria-describedby="re-err"></textarea><p class="err" id="re-err" data-copy="recon.reopen.error_reason">Enter a reason to reopen the day.</p></div>
+<a class="btn btn-primary" href="#state-success-reopened" data-copy="recon.reopen.confirm">Reopen and record reason</a>
+</div>
+</section>
+
+<section data-state="success-reopened" id="state-success-reopened">
+<div class="stack">
+<p class="alert alert-ok" role="status" data-copy="recon.reopened">Day reopened. Your reason is recorded.</p>
+<a class="btn btn-primary" href="S-12.html#state-default" data-copy="recon.title">Cash reconciliation</a>
+</div>
+</section>
+
+<section data-state="error-row" id="state-error-row">
+<div class="stack">
+<p class="progress" role="status" data-copy-tpl="recon.progress">2 of 3 hand-ins recorded</p>
+<table class="table"><caption class="sr-only" data-copy="recon.title">Cash reconciliation</caption>
+<thead><tr><th scope="col" data-copy="recon.col.courier">Courier</th><th scope="col" class="num" data-copy="recon.col.expected">Expected</th><th scope="col" class="num" data-copy="recon.col.handed_in">Handed in</th><th scope="col" class="num" data-copy="recon.col.difference">Difference</th><th scope="col" data-copy="recon.col.status">Status</th><th scope="col"><span class="sr-only" data-copy="recon.row.save">Save</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="S-13.html">Omar Saleh</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>700 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span>650 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span>-50 EGP</td><td><span class="chip act" data-copy-tpl="recon.status.short">Short by 50 EGP</span></td><td></td></tr>
+<tr><th scope="row"><a href="S-13.html">Karim Wael</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>750 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span>780 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span>+30 EGP</td><td><span class="chip act" data-copy-tpl="recon.status.over">Over by 30 EGP</span></td><td></td></tr>
+<tr><th scope="row"><a href="S-13.html">Ahmed Nabil</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>400 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span></td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span></td><td><span class="chip act" data-copy="recon.status.not_handed_in">Not yet handed in</span><span class="line small" data-copy-tpl="recon.flag.unsynced">2 records not sent from the courier's phone</span><span class="line small" data-copy="recon.blocker.no_outcome_one">1 parcel has no outcome yet.</span></td>
+<td class="col-inputs"><label class="small" for="h-ahmed-e" data-copy-tpl="recon.row.field">Cash handed in by Ahmed Nabil (EGP)</label><input class="input short" id="h-ahmed-e" inputmode="numeric" value="4OO" aria-invalid="true" aria-describedby="h-err"><p class="err" id="h-err" data-copy="recon.error.invalid">Enter an amount of 0 or more, using digits only.</p><a class="btn btn-quiet" href="#state-success-all" data-copy="recon.row.save">Save</a></td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section data-state="success-row" id="state-success-row">
+<div class="stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="recon.row.saved">Omar Saleh: 650 EGP recorded, Short by 50 EGP.</p>
+<p class="progress" role="status" data-copy-tpl="recon.progress">2 of 3 hand-ins recorded</p>
+<table class="table"><caption class="sr-only" data-copy="recon.title">Cash reconciliation</caption>
+<thead><tr><th scope="col" data-copy="recon.col.courier">Courier</th><th scope="col" class="num" data-copy="recon.col.expected">Expected</th><th scope="col" class="num" data-copy="recon.col.handed_in">Handed in</th><th scope="col" class="num" data-copy="recon.col.difference">Difference</th><th scope="col" data-copy="recon.col.status">Status</th><th scope="col"><span class="sr-only" data-copy="recon.row.save">Save</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="S-13.html">Omar Saleh</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>700 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span>650 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span>-50 EGP</td><td><span class="chip act" data-copy-tpl="recon.status.short">Short by 50 EGP</span></td><td></td></tr>
+<tr><th scope="row"><a href="S-13.html">Karim Wael</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>750 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span>780 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span>+30 EGP</td><td><span class="chip act" data-copy-tpl="recon.status.over">Over by 30 EGP</span></td><td></td></tr>
+<tr><th scope="row"><a href="S-13.html">Ahmed Nabil</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>400 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span></td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span></td><td><span class="chip act" data-copy="recon.status.not_handed_in">Not yet handed in</span><span class="line small" data-copy-tpl="recon.flag.unsynced">2 records not sent from the courier's phone</span><span class="line small" data-copy="recon.blocker.no_outcome_one">1 parcel has no outcome yet.</span></td>
+<td class="col-inputs"><label class="small" for="h-ahmed-s" data-copy-tpl="recon.row.field">Cash handed in by Ahmed Nabil (EGP)</label><input class="input short" id="h-ahmed-s" inputmode="numeric"><a class="btn btn-quiet" href="#state-success-all" data-copy="recon.row.save">Save</a></td></tr>
+</tbody></table>
+</div>
+</section>
+
+<!-- W-201 (fix round 2): after Ahmed Nabil's hand-in is saved from any row, this state shows 3 of 3 recorded and an ACTIVE Close day that leads to the closed-day state. Illustrative: it assumes his 2 unsent records and 1 parcel without outcome were cleared meanwhile, so nothing blocks closing. The default state keeps Close day inactive with the reason beside it. -->
+<section data-state="success-all" id="state-success-all">
+<div class="stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="recon.row.saved">Ahmed Nabil: 400 EGP recorded, Balanced.</p>
+<div class="strip">
+<div><span class="figure" data-copy-tpl="recon.totals.expected">Expected: 1850 EGP</span></div>
+<div><span class="figure" data-copy-tpl="recon.totals.handed_in">Handed in: 1830 EGP</span></div>
+<div><span class="figure" data-copy-tpl="recon.totals.short">Short: 50 EGP</span></div>
+<div><span class="figure" data-copy-tpl="recon.totals.over">Over: 30 EGP</span></div></div>
+<p class="progress" role="status" data-copy-tpl="recon.progress">3 of 3 hand-ins recorded</p>
+<table class="table"><caption class="sr-only" data-copy="recon.title">Cash reconciliation</caption>
+<thead><tr><th scope="col" data-copy="recon.col.courier">Courier</th><th scope="col" class="num" data-copy="recon.col.expected">Expected</th><th scope="col" class="num" data-copy="recon.col.handed_in">Handed in</th><th scope="col" class="num" data-copy="recon.col.difference">Difference</th><th scope="col" data-copy="recon.col.status">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="S-13.html">Omar Saleh</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>700 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span>650 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span>-50 EGP</td><td><span class="chip act" data-copy-tpl="recon.status.short">Short by 50 EGP</span></td></tr>
+<tr><th scope="row"><a href="S-13.html">Karim Wael</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>750 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span>780 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span>+30 EGP</td><td><span class="chip act" data-copy-tpl="recon.status.over">Over by 30 EGP</span></td></tr>
+<tr><th scope="row"><a href="S-13.html">Ahmed Nabil</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>400 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span>400 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span>0 EGP</td><td><span class="chip ok" data-copy="recon.status.balanced">Balanced</span></td></tr>
+</tbody></table>
+<div class="card stack">
+<div class="actions"><a class="btn btn-primary" href="#state-success" data-copy="recon.close">Close day</a><a class="btn btn-quiet" href="S-13.html" data-copy="recon.open_first">Open first mismatch</a></div></div>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="stack">
+<div class="strip">
+<div><span class="figure" data-copy-tpl="recon.totals.expected">Expected: 1850 EGP</span></div>
+<div><span class="figure" data-copy-tpl="recon.totals.handed_in">Handed in: 1430 EGP</span></div>
+<div><span class="figure" data-copy-tpl="recon.totals.short">Short: 50 EGP</span></div>
+<div><span class="figure" data-copy-tpl="recon.totals.over">Over: 30 EGP</span></div></div>
+<p class="mb-0 strong" data-copy-tpl="recon.totals.pending_one">1 courier not yet handed in (400 EGP expected)</p>
+<p class="muted mb-0" data-copy="recon.progress.pending_note">Not yet handed in is not counted as short.</p>
+<p class="progress" role="status" data-copy-tpl="recon.progress">2 of 3 hand-ins recorded</p>
+<table class="table"><caption class="sr-only" data-copy="recon.title">Cash reconciliation</caption>
+<thead><tr><th scope="col" data-copy="recon.col.courier">Courier</th><th scope="col" class="num" data-copy="recon.col.expected">Expected</th><th scope="col" class="num" data-copy="recon.col.handed_in">Handed in</th><th scope="col" class="num" data-copy="recon.col.difference">Difference</th><th scope="col" data-copy="recon.col.status">Status</th><th scope="col"><span class="sr-only" data-copy="recon.row.save">Save</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="S-13.html">Omar Saleh</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>700 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span>650 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span>-50 EGP</td><td><span class="chip act" data-copy-tpl="recon.status.short">Short by 50 EGP</span></td><td></td></tr>
+<tr><th scope="row"><a href="S-13.html">Karim Wael</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>750 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span>780 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span>+30 EGP</td><td><span class="chip act" data-copy-tpl="recon.status.over">Over by 30 EGP</span></td><td></td></tr>
+<tr><th scope="row"><a href="S-13.html">Ahmed Nabil</a></th><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.expected">Expected</span>400 EGP</td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.handed_in">Handed in</span></td><td class="num"><span class="cell-lbl" aria-hidden="true" data-copy="recon.col.difference">Difference</span></td><td><span class="chip act" data-copy="recon.status.not_handed_in">Not yet handed in</span><span class="line small" data-copy-tpl="recon.flag.unsynced">2 records not sent from the courier's phone</span><span class="line small" data-copy="recon.blocker.no_outcome_one">1 parcel has no outcome yet.</span></td>
+<td class="col-inputs"><label class="small" for="h-ahmed" data-copy-tpl="recon.row.field">Cash handed in by Ahmed Nabil (EGP)</label><input class="input short" id="h-ahmed" inputmode="numeric"><a class="btn btn-quiet" href="#state-success-all" data-copy="recon.row.save">Save</a></td></tr>
+</tbody></table>
+<div class="card stack">
+<p class="strong mb-0" data-copy="recon.close.blocked">The day cannot close yet. Resolve these first:</p>
+<ul class="blockers" aria-label="Blocking items">
+<li data-copy="recon.blocker.pending_one">1 courier has not handed in.</li>
+<li data-copy-tpl="recon.blocker.unsynced">Ahmed Nabil has 2 records not sent.</li>
+<li data-copy="recon.blocker.no_outcome_one">1 parcel has no outcome yet.</li></ul>
+<div class="actions"><span class="btn btn-primary is-off" role="button" aria-disabled="true" tabindex="0" aria-describedby="why-close" data-copy="recon.close">Close day</span><a class="btn btn-quiet" href="S-13.html" data-copy="recon.open_first">Open first mismatch</a></div>
+<p class="reason-line mb-0" id="why-close" data-copy="recon.close.reason_line">Close day is off until the items above are resolved.</p></div>
+</div>
+</section>
+
+</main></div></div>
+</body>
+</html>

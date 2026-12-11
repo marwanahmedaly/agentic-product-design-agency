@@ -1,0 +1,15 @@
+{
+  "note": "Default spend budget per phase for a Product Design project (fix 10, 2026-12-07). usd is estimated from each task's tokens at list price; tokens are processed tokens (input, output, cache write and cache read). A phase over either figure shows red in the CRM; nothing in the run stops. The lead starts every task description with its phase tag, e.g. 'P7 Hero fix round 1'. Starting figures come from the first real run (todo app), repriced for the v3 models, with the hero and fix phases set lower than that run spent. Override per project in projects/<name>/budgets.json (same shape; phases you leave out keep these figures).",
+  "phases": {
+    "P3":  {"name": "Research, image board and research review", "usd": 8,  "tokens": 25000000},
+    "P4":  {"name": "Requirements",                 "usd": 1,  "tokens": 5000000},
+    "P5":  {"name": "UX flows, screens and copy",   "usd": 8,  "tokens": 20000000},
+    "P6":  {"name": "Brand, style tiles, visual directions and sketch note", "usd": 14, "tokens": 40000000},
+    "P7":  {"name": "Hero screens, flow tests and hero checks", "usd": 20, "tokens": 60000000},
+    "P8":  {"name": "Remaining screens",            "usd": 8,  "tokens": 15000000},
+    "P9":  {"name": "Reviews",                      "usd": 10, "tokens": 30000000},
+    "P10": {"name": "Fix rounds and re-walks",      "usd": 20, "tokens": 70000000},
+    "P11": {"name": "Developer spec, blind test and test kit", "usd": 5, "tokens": 10000000},
+    "P12": {"name": "Client review changes",        "usd": 8,  "tokens": 25000000}
+  }
+}

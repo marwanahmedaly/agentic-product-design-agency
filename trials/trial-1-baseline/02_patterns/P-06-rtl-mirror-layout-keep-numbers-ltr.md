@@ -1,0 +1,12 @@
+# P-06 RTL: mirror layout, keep numbers and phones left-to-right, isolate mixed text
+Problem it solves: Arabic and English both required, including right-to-left (D-09, A-07), with parcel numbers, phones and amounts mixed into Arabic text.
+Examples:
+- https://www.aramex.com/ae/ar/track/shipments (Aramex Arabic tracking page; the page language is ar and computed text direction is rtl on body and form fields; evidence: observed via browser script, 2026-12-03. I did not inspect number rendering.)
+- https://design.workday.com/globalization/rtl-and-bidi (Workday; mirror page layout and directional icons, do not mirror text or numbers, Latin numerals suggested for consistency; evidence: reported, via search summary, page fetch returned 404 and was not read directly)
+- https://m1.material.io/usability/bidirectionality.html (Material Design; layout, text and directional icons mirror; numbers and phone numbers are NOT mirrored and keep left-to-right order; numbers must be localized where the locale uses other numeral systems, including some Arabic-speaking locales; untranslated LTR text keeps its own direction inside RTL layout; clocks, media controls do not mirror; evidence: observed, primary guideline fetched directly 2026-12-03)
+- https://doc.wikimedia.org/codex/latest/style-guide/bidirectionality.html (Wikimedia Codex; phone numbers stay left-to-right; one version has a contradictory entry, so check against other versions; evidence: reported, via search summary)
+Why it seems to work: guidelines from different organisations agree on the same split. (inferred from 3 guideline sources)
+Where it fails or costs: the guidelines are general, not logistics; numeral choice (Western vs Eastern Arabic digits) is a product decision, and the client has not stated it. Mixed strings (Arabic name next to Latin tracking code) can display out of order unless isolated.
+Fit with our brief: D-09, A-07, A-18 (SMS language unknown); labels (A-04) must also handle Arabic.
+Verdict: adopt (the mirror and number rules are now read from one primary guideline; Workday and Wikimedia remain secondary summaries)   Reason: build direction as a switch from the start, mirror layout and directional icons, keep tracking numbers, phones and amounts as left-to-right runs, pick one numeral style and use it on screen, SMS and labels; test with mixed strings. Ask the client which digits (new Q).
+Confidence: medium (guidelines agree; only one real logistics product observed)

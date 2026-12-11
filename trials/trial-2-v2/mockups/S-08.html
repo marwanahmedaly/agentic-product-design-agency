@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-08 Printed label - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-screen="S-08" data-req="R-004 R-005 R-006 R-071 R-072 R-053">
+<!-- uses P-02 P-07. A6 label for NE-070440. Both languages print (D-82). Bars are a drawing, not a scannable symbology (OPEN). -->
+<div class="oh noprint"><div class="oh-right" style="padding:8px 16px;justify-content:space-between"><a class="link-dark" href="S-07.html"><span data-copy="common.back" data-ar="رجوع">Back</span></a><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button></div></div>
+<section class="state" data-state="default" id="state-default"><main class="label-sheet" dir="ltr">
+<svg class="bars" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 0h2v30H2zM6 0h1v30H6zM9 0h3v30H9zM14 0h1v30h-1zM17 0h2v30h-2zM22 0h1v30h-1zM25 0h4v30h-4zM31 0h1v30h-1zM34 0h2v30h-2zM39 0h3v30h-3zM44 0h1v30h-1zM47 0h2v30h-2zM51 0h1v30h-1zM54 0h3v30h-3zM60 0h2v30h-2zM64 0h1v30h-1zM67 0h4v30h-4zM73 0h1v30h-1zM76 0h2v30h-2zM80 0h3v30h-3zM85 0h1v30h-1zM89 0h2v30h-2zM93 0h1v30h-1zM96 0h3v30h-3zM101 0h2v30h-2zM105 0h1v30h-1zM108 0h4v30h-4zM115 0h2v30h-2z" /></svg>
+<h1 class="lid"><span class="fn"><span data-copy="label.id" data-ar="رقم الطرد">Parcel ID</span> <span lang="ar" dir="rtl" data-twin></span></span><bdi class="v-id" dir="ltr">NE-070440</bdi></h1>
+<div class="blk"><span class="fn"><span data-copy="label.field.recipient" data-ar="المستلم">Recipient</span> <span lang="ar" dir="rtl" data-twin></span></span><p dir="ltr">Youssef Nabil</p><p lang="ar" dir="rtl">يوسف نبيل</p></div>
+<div class="blk"><span class="fn"><span data-copy="label.field.address" data-ar="العنوان">Address</span> <span lang="ar" dir="rtl" data-twin></span></span><p dir="rtl"><bdi dir="ltr">Building B7</bdi>، <bdi dir="rtl">شارع النيل 14</bdi></p></div>
+<div class="blk"><span class="fn"><span data-copy="label.field.zone" data-ar="المنطقة">Zone</span> <span lang="ar" dir="rtl" data-twin></span></span><p data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="1" data-both>Zone {n}</p></div>
+<div class="blk"><span class="fn"><span data-copy="label.field.office" data-ar="مكتب الوجهة">Destination office</span> <span lang="ar" dir="rtl" data-twin></span></span><p><bdi dir="ltr">07</bdi></p></div>
+<div class="blk"><p data-copy="label.cod" data-ar="الدفع عند الاستلام: {amount} {currency}" data-v-amount="180.00" data-both>COD {amount} {currency}</p></div>
+</main></section>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov noprint" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv noprint"><summary>Review</summary><div class="rv-panel"><p><strong>S-08 states</strong></p><ul><li><a href="#state-default">default (print layout)</a></li></ul><p class="mut">SIMULATED client, sample data. The label always prints both languages; the switch changes only the screen controls and reading direction. The bars are a drawing, not a scannable code. Arabic name and street are provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false;
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){return t.replace(/\{amount\}\s\{currency\}/g,'<bdi class="money" dir="ltr">{amount} CUR</bdi>').replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);return v==null?m:'<bdi dir="ltr">'+v+'</bdi>'})}
+$$('[data-twin]').forEach(function(s){s.textContent=s.previousElementSibling.getAttribute('data-ar')});
+$$('[data-copy]').forEach(function(el){el.__en=el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML});
+/* label lines: English then Arabic, whatever the interface language */
+$$('.label-sheet .fn>[data-copy]').forEach(function(el){el.lang='en'});
+$$('[data-both]').forEach(function(el){el.innerHTML='<span lang="en" dir="ltr" style="display:block">'+fill(el.__en,el)+'</span><span lang="ar" dir="rtl" style="display:block">'+fill(el.getAttribute('data-ar'),el)+'</span>'});
+function render(el){if(el.closest('.label-sheet'))return;if(lang==='ar')el.textContent=el.getAttribute('data-ar');else el.innerHTML=el.__h}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&').filter(function(x){return!/^(client|ar)$/.test(x)}):[];if(client)t.push('client');if(lang==='ar')t.push('ar');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');p.hidden=l!=='ar';$('.oh').insertAdjacentElement('afterend',p);relink()}
+d.addEventListener('click',function(e){if(e.target.closest('[data-lang]'))setLang(lang==='ar'?'en':'ar')});
+var t=location.hash.slice(1).split('&');if(t.indexOf('client')>=0){client=true;d.body.classList.add('client')}if(t.indexOf('ar')>=0)setLang('ar');else relink();
+/* D-96, W-17: the label carries the typed recipient, address, zone and cash amount */
+var P={};t.forEach(function(x){if(x.indexOf('=')>0)P[x.slice(0,x.indexOf('='))]=decodeURIComponent(x.slice(x.indexOf('=')+1))});
+function both(el){el.innerHTML='<span lang="en" dir="ltr" style="display:block">'+fill(el.__en,el)+'</span><span lang="ar" dir="rtl" style="display:block">'+fill(el.getAttribute('data-ar'),el)+'</span>'}
+if(P.name){var blk=$$('.label-sheet .blk'),rec=$$('p',blk[0]);rec[0].textContent=P.name;rec[0].setAttribute('dir','auto');rec[1].hidden=true;
+var ad=$('p',blk[1]);ad.setAttribute('dir','auto');ad.textContent=P.address||'';
+var z=$('[data-both]',blk[2]);z.setAttribute('data-v-n',P.zone||'1');both(z);
+var c=$('[data-both]',blk[4]);if(P.cod){c.setAttribute('data-v-amount',P.cod)}else{c.setAttribute('data-copy','label.noCash');c.setAttribute('data-ar','لا يوجد مبلغ للتحصيل');c.__en='No cash to collect'}both(c);
+var bk=$('.oh a');bk.__u='S-07.html#state-default&name='+encodeURIComponent(P.name)+'&address='+encodeURIComponent(P.address||'')+'&zone='+(P.zone||'1')+'&cod='+(P.cod||'')+'&phone='+encodeURIComponent(P.phone||'');bk.setAttribute('href',url(bk.__u))}
+})();
+</script>
+</body>
+</html>

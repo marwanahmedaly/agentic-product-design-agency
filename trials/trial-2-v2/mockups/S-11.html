@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-11 Report parcel missing - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-screen="S-11" data-req="R-050 R-051 R-052 R-060 R-063 R-087 R-069 R-070 R-072 R-079 R-054 R-091">
+<!-- uses P-09. Sheet over S-09. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<div class="oh"><div class="oh-right" style="padding:8px 16px;justify-content:space-between"><a class="link-dark" href="S-09.html#state-unassigned"><span data-copy="common.dialog.closeSheet" data-ar="أغلق هذه اللوحة">Close this panel</span></a><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button></div></div>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="sheetwrap"><div class="sheet" role="dialog" aria-labelledby="sheet-title">
+<h1 id="sheet-title"data-copy="missing.title" data-ar="الإبلاغ عن فقدان الطرد {id}" data-v-id="NE-070435" data-p="id">Report parcel {id} missing</h1>
+<p><b data-copy="missing.holder" data-ar="الحامل الحالي: {holder}" data-v-holder="key:off">Current holder: {holder}</b></p>
+<form data-to="S-09.html#state-missing" novalidate>
+<div class="field"><label for="m1" data-copy="missing.handedOver" data-ar="من سلّمه آخر مرة، ومتى">Who last handed it over, and when</label><textarea class="in" id="m1" rows="2" dir="auto" autofocus data-af data-need="e-st"></textarea></div>
+<div class="field"><label for="m2" data-copy="missing.notReceived" data-ar="من لم يستلمه">Who did not receive it</label><textarea class="in" id="m2" rows="2" dir="auto" data-need="e-st"></textarea></div>
+<p class="msg" id="e-st" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="missing.error.statement" data-ar="عبّئ الإفادتين للمتابعة.">Fill in both statements to continue.</span></span></p>
+<p class="lede" data-copy="missing.neutralNote" data-ar="يتم تسجيل الإفادتين. ولا يُسمّى أي شخص مسؤولًا.">Both statements are recorded. No one is named as responsible.</p>
+<div class="actions"><button type="submit" class="btn btn-primary"><span data-copy="missing.submit" data-ar="بلّغ عن الفقدان">Report missing</span></button><a class="btn btn-secondary" href="S-09.html#state-unassigned"><span data-copy="missing.cancel" data-ar="إلغاء">Cancel</span></a></div>
+</form>
+</div></main></section>
+
+<section class="state" data-state="empty" data-base="default" id="state-empty" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="missing.title" data-ar="الإبلاغ عن فقدان الطرد {id}" data-v-id="NE-070435">Report parcel {id} missing</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="missing.error.statement" data-ar="عبّئ الإفادتين للمتابعة.">Fill in both statements to continue.</span></p></div>
+</div></main></section>
+
+<section class="state" data-state="error" data-base="default" id="state-error" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="missing.title" data-ar="الإبلاغ عن فقدان الطرد {id}" data-v-id="NE-070435">Report parcel {id} missing</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="missing.error.save" data-ar="لم يتم الحفظ. لم يضع شيء. أعد المحاولة.">Not saved. Nothing was lost. Try again.</span></p></div>
+</div></main></section>
+
+<section class="state" data-state="loading" data-base="default" data-mod="busy" id="state-loading" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="missing.title" data-ar="الإبلاغ عن فقدان الطرد {id}" data-v-id="NE-070435">Report parcel {id} missing</h1>
+<p role="status" data-copy="missing.saving" data-ar="جارٍ حفظ البلاغ...">Saving the report...</p>
+</div></main></section>
+
+<section class="state" data-state="offline" data-base="default" data-mod="off" id="state-offline" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="missing.title" data-ar="الإبلاغ عن فقدان الطرد {id}" data-v-id="NE-070435">Report parcel {id} missing</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="missing.offline" data-ar="لا يوجد اتصال. الإبلاغ يحتاج إلى اتصال. إفاداتك محفوظة.">No connection. Reporting needs a connection. Your statements are kept.</span></p></div>
+</div></main></section>
+
+<!-- C-24 found mode (R-091, variant F) -->
+<section class="state" data-state="found" id="state-found" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="found.title" data-ar="تسجيل العثور على الطرد {id}" data-v-id="NE-070435">Record parcel {id} as found</h1>
+<form class="found stack" data-to="S-09.html#state-success" novalidate>
+<div class="card stack"><h2 data-copy="found.original" data-ar="البلاغ الأصلي">Original report</h2>
+<p><bdi>Samir Adel</bdi>, <bdi dir="ltr">2026-12-04 16:10</bdi></p>
+<dl class="facts"><div><dt class="k" data-copy="missing.handedOver" data-ar="من سلّمه آخر مرة، ومتى">Who last handed it over, and when</dt><dd><bdi>last handed over by the hub driver with the 07:50 batch</bdi></dd></div><div><dt class="k" data-copy="missing.notReceived" data-ar="من لم يستلمه">Who did not receive it</dt><dd><bdi>not found on the Office 07 shelf at 16:00</bdi></dd></div></dl></div>
+<fieldset><legend data-copy="found.kind.label" data-ar="ماذا حدث؟">What happened?</legend><div class="seg"><div><input type="radio" id="fk1" name="kind" value="found"><label for="fk1" data-copy="found.kind.found" data-ar="عُثر عليه">Found</label></div><div><input type="radio" id="fk2" name="kind" value="err"><label for="fk2" data-copy="found.kind.inError" data-ar="أُبلغ عنه بالخطأ">Reported in error</label></div></div></fieldset>
+<p class="msg" data-err="kind" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="found.error.kind" data-ar="اختر &quot;عُثر عليه&quot; أو &quot;أُبلغ عنه بالخطأ&quot;.">Choose Found or Reported in error.</span></span></p>
+<fieldset><legend data-copy="found.holder.label" data-ar="من يحوزه الآن؟">Who holds it now?</legend><div class="seg"><div><input type="radio" id="fh1" name="holder" value="office"><label for="fh1" data-copy="found.holder.office" data-ar="هذا المكتب">This office</label></div><div><input type="radio" id="fh2" name="holder" value="courier"><label for="fh2" data-copy="found.holder.courier" data-ar="أحد المناديب">A courier</label></div></div></fieldset>
+<div class="field pick" hidden><label for="fc" data-copy="found.courier.pick" data-ar="اختر المندوب">Choose the courier</label><select class="in" id="fc" name="courier"><option value=""></option><option>Hany Reda</option><option>Omar Saleh</option><option>Tarek Yousef</option></select></div>
+<p class="msg" data-err="holder" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="found.error.holder" data-ar="اختر من يحوز الطرد الآن. إذا كان مندوبًا فاختر اسمه.">Choose who holds the parcel now. For a courier, pick a name.</span></span></p>
+<div class="field"><label for="fn" data-copy="found.note" data-ar="ملاحظة">Note</label><textarea class="in" id="fn" name="note" rows="2" dir="auto"></textarea></div>
+<p class="msg" data-err="note" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="found.error.note" data-ar="أضف ملاحظة للحفظ.">Add a note to save.</span></span></p>
+<p class="lede" data-copy="found.keepsReport" data-ar="يبقى البلاغ الأصلي في السجل.">The original report stays in the history.</p>
+<div class="actions"><button type="submit" class="btn btn-primary"><span data-copy="found.save" data-ar="احفظ">Save</span></button><a class="btn btn-secondary" href="S-09.html#state-missing"><span data-copy="missing.cancel" data-ar="إلغاء">Cancel</span></a></div>
+</form>
+</div></main></section>
+
+<section class="state" data-state="found-empty" data-base="found" id="state-found-empty" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="found.title" data-ar="تسجيل العثور على الطرد {id}" data-v-id="NE-070435">Record parcel {id} as found</h1>
+</div></main></section>
+
+<section class="state" data-state="found-loading" data-base="found" data-mod="busy" id="state-found-loading" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="found.title" data-ar="تسجيل العثور على الطرد {id}" data-v-id="NE-070435">Record parcel {id} as found</h1>
+<p role="status" data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</p>
+</div></main></section>
+
+<section class="state" data-state="found-error" data-base="found" id="state-found-error" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="found.title" data-ar="تسجيل العثور على الطرد {id}" data-v-id="NE-070435">Record parcel {id} as found</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="found.error.save" data-ar="لم يتم الحفظ. لم يتغير شيء وإدخالاتك محفوظة. أعد المحاولة.">Not saved. Nothing changed and your entries are kept. Try again.</span></p></div>
+</div></main></section>
+
+<section class="state" data-state="found-offline" data-base="found" data-mod="off" id="state-found-offline" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="found.title" data-ar="تسجيل العثور على الطرد {id}" data-v-id="NE-070435">Record parcel {id} as found</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="found.offline" data-ar="لا يوجد اتصال. الحفظ يحتاج إلى اتصال. إدخالاتك محفوظة.">No connection. Saving needs a connection. Your entries are kept.</span></p></div>
+</div></main></section>
+
+<section class="state" data-state="found-denied" id="state-found-denied" hidden><main class="page page-narrow stack">
+<h1 data-copy="denied.title" data-ar="هذه الصفحة غير متاحة لدورك">This is not available for your role</h1>
+<p data-copy="denied.body.found" data-ar="تسجيل العثور على طرد من مهام الموظفين ومدير المكتب. اطلب ذلك من أحدهم.">Recording a found parcel is for clerks and the office manager. Ask one of them.</p>
+<a class="btn btn-primary" href="S-27.html"><span data-copy="denied.home" data-ar="اذهب إلى صفحتي الرئيسية">Go to my home</span></a>
+</main></section>
+
+<section class="state" data-state="permission-denied" id="state-permission-denied" hidden><main class="page page-narrow stack">
+<h1 data-copy="denied.title" data-ar="هذه الصفحة غير متاحة لدورك">This is not available for your role</h1>
+<a class="btn btn-primary" href="S-27.html"><span data-copy="denied.home" data-ar="اذهب إلى صفحتي الرئيسية">Go to my home</span></a>
+</main></section>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-11 states</strong></p><ul><li><a href="#state-default">default</a></li><li><a href="#state-empty">statement missing</a></li><li><a href="#state-error">save failed</a></li><li><a href="#state-loading">saving</a></li><li><a href="#state-offline">offline</a></li><li><a href="#state-permission-denied">permission denied</a></li><li><a href="#state-found">record found (variant F)</a></li><li><a href="#state-found-empty">found: nothing chosen, refused</a></li><li><a href="#state-found-loading">found: saving</a></li><li><a href="#state-found-error">found: save failed</a></li><li><a href="#state-found-offline">found: offline</a></li><li><a href="#state-found-denied">found: courier refused</a></li></ul><p class="mut">SIMULATED client, sample data, NE-070435. Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false,D={off:['Office 07','المكتب 07']};
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);if(v==null)return m;if(v.indexOf('key:')===0)return D[v.slice(4)][lang==='ar'?1:0];return'<bdi dir="ltr">'+String(v).replace(/</g,'&lt;')+'</bdi>'})}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+function reg(el){el.__en=el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)}
+var SAVE='<span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span>',SAVE_=SAVE;
+function fcheck(f){var k=$$('input',f),kind=k.some(function(i){return/^kind/.test(i.name)&&i.checked}),h=k.filter(function(i){return/^holder/.test(i.name)&&i.checked})[0],c=$('select',f);$('.pick',f).hidden=!(h&&h.value==='courier');return{kind:kind,holder:!!h&&(h.value!=='courier'||!!c.value),note:!!$('textarea',f).value.trim()}}
+function flive(e){var f=e.target.form;if(!f||!f.classList.contains('found'))return false;var r=fcheck(f);$$('[data-err]',f).forEach(function(m){if(r[m.getAttribute('data-err')])m.hidden=true});return true}
+d.addEventListener('change',flive);
+$$('.state[data-base="found"]').forEach(function(s){var x='-'+s.getAttribute('data-state'),mod=s.getAttribute('data-mod'),k=$('#state-found form').cloneNode(true),empty=x==='-found-empty';
+$$('[id],[for],[name]',k).forEach(function(e){['id','for','name'].forEach(function(a){if(e.hasAttribute(a))e.setAttribute(a,e.getAttribute(a)+x)})});$('.sheet',s).appendChild(k);
+if(empty)$$('[data-err]',k).forEach(function(m){m.hidden=false});else{$('input[value="found"]',k).checked=true;$('input[value="office"]',k).checked=true;$('textarea',k).value='found behind shelf'}
+if(mod){$$('input,select,textarea',k).forEach(function(e){e.disabled=mod==='busy'});var b=$('.btn-primary',k);b.disabled=true;if(mod==='busy')b.innerHTML=SAVE_}});
+$$('.state[data-base="default"]').forEach(function(s){var dst=$('.sheet',s),x='-'+s.getAttribute('data-state'),mod=s.getAttribute('data-mod'),k=$('.state[data-state="default"] form').cloneNode(true);$$('[id],[for],[data-need]',k).forEach(function(e){['id','for','data-need'].forEach(function(a){if(e.hasAttribute(a))e.setAttribute(a,e.getAttribute(a)+x)});e.removeAttribute('autofocus');e.removeAttribute('data-af')});dst.appendChild(k);
+if(x==='-offline'){$('#m1-offline',k).value='last handed over by the hub driver with the 07:50 batch'}
+if(mod){var b=$('.btn-primary',k);b.disabled=true;if(mod==='busy'){b.innerHTML=SAVE;$$('textarea',k).forEach(function(t){t.disabled=true})}}});
+$$('[data-copy]').forEach(reg);
+function prov(){var p=$('.prov'),t=$('.oh');if(p&&t)t.insertAdjacentElement('afterend',p)}
+var mgr=false;function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar|mgr)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');if(mgr&&!/S-0[15]|S-27/.test(a[0]))t.push('mgr');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+function show(n){var S=$$('.state');if(!S.some(function(s){return s.getAttribute('data-state')===n}))n='default';S.forEach(function(s){s.hidden=s.getAttribute('data-state')!==n});var cl=$('.oh .link-dark');cl.__u=n.indexOf('found')===0?'S-09.html#state-missing':'S-09.html#state-unassigned';cl.setAttribute('href',url(cl.__u));prov();var f=$('.state:not([hidden]) [data-af]');if(f)f.focus({preventScroll:true})}
+function go(h){var a=d.createElement('a');a.href=url(h);d.body.appendChild(a);a.click()}
+function hash(first){var st=null,ar=false,id=null;location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true;else if(x==='mgr'){mgr=true;/* W-76 */var u=$('.oh-user');if(u&&u.hasAttribute('data-v-user')){u.setAttribute('data-v-user','Layla Karim');render(u)}}else if(x.indexOf('id=')===0)id=decodeURIComponent(x.slice(3))});if(id)$$('[data-p="id"]').forEach(function(e){e.setAttribute('data-v-id',id);render(e)});if(ar&&lang!=='ar')setLang('ar');else relink();if(st||first)show(st||'default')}
+function msg(f){var ok=$$('textarea',f).every(function(t){return t.value.trim()});if(ok){$$('textarea',f).forEach(function(t){t.removeAttribute('aria-invalid')});$('.msg',f).hidden=true}}
+d.addEventListener('input',function(e){if(flive(e))return;var f=e.target.form;if(f){if(e.target.value.trim())e.target.removeAttribute('aria-invalid');msg(f)}});
+d.addEventListener('submit',function(e){e.preventDefault();var f=e.target,bad=null;if(f.classList.contains('found')){var r=fcheck(f);$$('[data-err]',f).forEach(function(m){m.hidden=r[m.getAttribute('data-err')]});if(!(r.kind&&r.holder&&r.note))return;var p=$('.btn-primary',f);p.disabled=true;p.innerHTML=SAVE;reg(p.lastChild);var note=/* W-80 */encodeURIComponent($('textarea',f).value.trim().replace(/[&#]/g,' '));setTimeout(function(){go(f.getAttribute('data-to')+'&note='+note)},700);return}$$('textarea',f).forEach(function(t){if(t.value.trim())t.removeAttribute('aria-invalid');else{t.setAttribute('aria-invalid','true');bad=bad||t}});$('.msg',f).hidden=!bad;if(bad){bad.focus();return}var b=$('.btn-primary',f);b.disabled=true;b.innerHTML=SAVE;reg(b.lastChild);setTimeout(function(){go(f.getAttribute('data-to'))},700)});
+d.addEventListener('click',function(e){if(e.target.closest('[data-lang]'))setLang(lang==='ar'?'en':'ar')});
+addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel NE-204892</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-05" data-req="R-002 R-005 R-006 R-007 R-008 R-045 R-047 R-050 R-058 R-063 R-064 R-066 R-067 R-068 R-069 R-070 R-071 R-077 R-081 R-083">
+<!-- uses P-01 (provisional), P-07 (provisional), P-08 (provisional). Default = opened from lookup (T2, NE-204892, primary Reprint label, Back). "registered" = right after registering (T1n, NE-204900, primary Register next parcel). Clerk and manager chrome differ, so each state carries its own header; only the default state holds the real h1. No phone on the label. SMS failure shown once. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-05 (sample data, illustrative). Default and manager: snapshot T2 NE-204892. Registered and print states: T1n NE-204900</span>
+<a href="#state-default">default (from lookup)</a><a href="#state-manager">manager (from an id link)</a><a href="#state-registered">right after registering</a><a href="#state-success">success: label sent</a><a href="#state-error-print">error: label not printed</a><a href="#state-error-sms">error: SMS not sent</a><a href="#state-error">error: not loaded</a><a href="#state-loading">loading</a><a href="#state-permission-denied">other office</a><a href="index.html">index</a></div></div>
+
+<section data-state="manager" id="state-manager">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-m" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-m" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy-tpl="parcel.title">Parcel NE-204892</div>
+<a class="link-btn" href="S-11.html" data-copy="parcel.back">Back</a>
+<div class="grid2">
+<div class="card stack">
+<div class="row"><span class="chip prog" data-copy="lookup.status.out_for_delivery">Out for delivery</span><span class="chip" data-copy="parcel.label.printed">Label printed</span><span class="chip" data-copy="parcel.sms.sent">SMS sent</span></div>
+<dl class="kv"><dt data-copy="parcel.holder">Held by</dt><dd>Omar Saleh</dd><dt data-copy="parcel.price">Price</dt><dd>30 EGP</dd><dt data-copy="parcel.cod">Cash on delivery</dt><dd data-copy="parcel.cod_none">Not cash on delivery</dd><dt data-copy="parcel.phone">Recipient phone</dt><dd class="ltr">0000 000 0000</dd></dl>
+<div class="actions"><a class="btn btn-primary" href="#state-success" data-copy="parcel.reprint">Reprint label</a></div>
+<h2 data-copy="parcel.history.title">History</h2><p class="help" data-copy="parcel.history.note">History lines cannot be edited.</p>
+<ul class="history"><li data-copy-tpl="parcel.history.line">Registered, Mona Hassan, 07:40</li><li data-copy-tpl="parcel.history.line">Received at office, Mona Hassan, 07:55</li><li data-copy-tpl="parcel.history.line">Assigned to Omar Saleh, Samia Rashid, 08:32</li><li data-copy-tpl="parcel.history.line">Out for delivery, Samia Rashid, 08:50</li></ul></div>
+<div><h2 data-copy="parcel.label.preview_title">Label preview</h2><div class="label-preview"><span class="pid">NE-204892</span><div class="barcode" aria-hidden="true"></div><dl class="kv"><dt data-copy="parcel.label.recipient">Recipient</dt><dd>Samir Fouad</dd><dt data-copy="parcel.label.address">Address</dt><dd>31 Sample Street, Zone 2</dd><dt data-copy="parcel.label.office">Receiving office</dt><dd>Sample office</dd></dl></div></div>
+</div></main></div></div>
+</section>
+
+<section data-state="registered" id="state-registered">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-g" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-g" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" aria-current="page" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy-tpl="parcel.title">Parcel NE-204900</div>
+<div class="grid2">
+<div class="card stack">
+<div class="row"><span class="chip" data-copy="lookup.status.registered">Registered</span><span class="chip" data-copy="parcel.label.printed">Label printed</span><span class="chip" data-copy="parcel.sms.sent">SMS sent</span></div>
+<dl class="kv"><dt data-copy="parcel.holder">Held by</dt><dd>Sample office</dd><dt data-copy="parcel.price">Price</dt><dd>30 EGP</dd><dt data-copy="parcel.cod">Cash on delivery</dt><dd data-copy="parcel.cod_none">Not cash on delivery</dd><dt data-copy="parcel.phone">Recipient phone</dt><dd class="ltr">0000 000 0000</dd></dl>
+<div class="actions"><a class="btn btn-primary" href="S-04.html#state-empty" data-copy="parcel.next">Register next parcel</a><a class="btn btn-quiet" href="#state-success" data-copy="parcel.reprint">Reprint label</a></div>
+<h2 data-copy="parcel.history.title">History</h2><p class="help" data-copy="parcel.history.note">History lines cannot be edited.</p>
+<ul class="history"><li data-copy-tpl="parcel.history.line">Registered, Mona Hassan, 09:10</li><li data-copy-tpl="parcel.history.line">Label printed, Mona Hassan, 09:10</li></ul></div>
+<div><h2 data-copy="parcel.label.preview_title">Label preview</h2><div class="label-preview"><span class="pid">NE-204900</span><div class="barcode" aria-hidden="true"></div><dl class="kv"><dt data-copy="parcel.label.recipient">Recipient</dt><dd>Yasmin Ragab</dd><dt data-copy="parcel.label.address">Address</dt><dd>27 Sample Street, Zone 2</dd><dt data-copy="parcel.label.office">Receiving office</dt><dd>Sample office</dd></dl></div></div>
+</div></main></div></div>
+</section>
+
+<section data-state="success" id="state-success">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-s" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-s" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy-tpl="parcel.title">Parcel NE-204892</div>
+<p class="alert alert-ok" role="status" data-copy="parcel.print.success">Label sent to the printer.</p>
+<div class="card stack"><div class="row"><span class="chip prog" data-copy="lookup.status.out_for_delivery">Out for delivery</span><span class="chip" data-copy="parcel.label.printed">Label printed</span></div>
+<h2 data-copy="parcel.history.title">History</h2>
+<ul class="history"><li data-copy-tpl="parcel.history.line">Out for delivery, Samia Rashid, 08:50</li><li data-copy-tpl="parcel.history.line">Label reprinted, Mona Hassan, 13:05</li></ul>
+<a class="link-btn" href="S-02.html" data-copy="parcel.back">Back</a></div>
+</main></div></div>
+</section>
+
+<section data-state="error-print" id="state-error-print">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-p" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-p" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" aria-current="page" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy-tpl="parcel.title">Parcel NE-204900</div>
+<div class="alert alert-error" role="alert"><p class="head" data-copy="parcel.print.failed">Label not printed. The parcel is saved. Check the printer, then retry.</p><a class="btn btn-primary" href="#state-success" data-copy="parcel.print.retry">Retry print</a></div>
+<div class="card stack"><div class="row"><span class="chip" data-copy="lookup.status.registered">Registered</span><span class="chip act" data-copy="parcel.label.not_printed">Label not printed</span></div>
+<a class="btn btn-quiet" href="S-04.html#state-empty" data-copy="parcel.next">Register next parcel</a></div>
+</main></div></div>
+</section>
+
+<section data-state="error-sms" id="state-error-sms">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-q" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-q" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" aria-current="page" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy-tpl="parcel.title">Parcel NE-204900</div>
+<div class="card stack"><div class="row"><span class="chip" data-copy="lookup.status.registered">Registered</span><span class="chip" data-copy="parcel.label.printed">Label printed</span><span class="chip act" data-copy-tpl="parcel.sms.failed">SMS not sent. It failed at 09:11.</span></div>
+<a class="btn btn-primary" href="S-04.html#state-empty" data-copy="parcel.next">Register next parcel</a></div>
+</main></div></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-l" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-l" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy-tpl="parcel.title">Parcel NE-204892</div>
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="parcel.loading">Loading parcel...</span></p>
+<div aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span></div>
+</main></div>
+</section>
+
+<section data-state="error" id="state-error">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-r" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-r" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy-tpl="parcel.title">Parcel NE-204892</div>
+<div class="alert alert-error" role="alert"><p class="head" data-copy="parcel.error.load">This record did not load. Check the connection, then retry.</p><a class="btn btn-primary" href="S-05.html#state-default" data-copy="parcel.retry">Retry</a></div>
+</main></div>
+</section>
+
+<section data-state="permission-denied" id="state-permission-denied">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-d" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-d" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy-tpl="parcel.title">Parcel NE-209001</div>
+<div class="alert alert-info"><p class="mb-0" data-copy-tpl="parcel.denied">This parcel belongs to Office B. You cannot open its details. Ask your office manager.</p></div>
+<a class="link-btn" href="S-02.html#state-permission-denied" data-copy="parcel.back">Back</a>
+</main></div>
+</section>
+
+<section data-state="default" id="state-default">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<h1 data-copy-tpl="s05.title">Parcel NE-204892</h1>
+<a class="link-btn" href="S-02.html" data-copy="parcel.back">Back</a>
+<div class="grid2">
+<div class="card stack">
+<div class="row"><span class="chip prog" data-copy="lookup.status.out_for_delivery">Out for delivery</span><span class="chip" data-copy="parcel.label.printed">Label printed</span><span class="chip" data-copy="parcel.sms.sent">SMS sent</span></div>
+<dl class="kv"><dt data-copy="parcel.holder">Held by</dt><dd>Omar Saleh</dd><dt data-copy="parcel.price">Price</dt><dd>30 EGP</dd><dt data-copy="parcel.cod">Cash on delivery</dt><dd data-copy="parcel.cod_none">Not cash on delivery</dd><dt data-copy="parcel.phone">Recipient phone</dt><dd class="ltr">0000 000 0000</dd></dl>
+<div class="actions"><a class="btn btn-primary" href="#state-success" data-copy="parcel.reprint">Reprint label</a></div>
+<h2 data-copy="parcel.history.title">History</h2><p class="help" data-copy="parcel.history.note">History lines cannot be edited.</p>
+<ul class="history"><li data-copy-tpl="parcel.history.line">Registered, Mona Hassan, 07:40</li><li data-copy-tpl="parcel.history.line">Received at office, Mona Hassan, 07:55</li><li data-copy-tpl="parcel.history.line">Assigned to Omar Saleh, Samia Rashid, 08:32</li><li data-copy-tpl="parcel.history.line">Out for delivery, Samia Rashid, 08:50</li></ul></div>
+<div><h2 data-copy="parcel.label.preview_title">Label preview</h2><div class="label-preview"><span class="pid">NE-204892</span><div class="barcode" aria-hidden="true"></div><dl class="kv"><dt data-copy="parcel.label.recipient">Recipient</dt><dd>Samir Fouad</dd><dt data-copy="parcel.label.address">Address</dt><dd>31 Sample Street, Zone 2</dd><dt data-copy="parcel.label.office">Receiving office</dt><dd>Sample office</dd></dl></div></div>
+</div></main></div></div>
+</section>
+
+</body>
+</html>

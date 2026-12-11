@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assign parcels</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-09" data-req="R-012 R-013 R-016 R-017 R-077 R-052 R-061 R-067 R-068 R-069 R-071 R-072 R-075 R-058 R-081 R-082 R-083">
+<!-- uses P-02 (per-courier load in the chooser, filters). Snapshot T1 08:30: 6 unassigned NE-204890..204895; loads Omar 5, Ahmed 4, Karim 5. Assign keeps the manager here with a success line (R-082); "View who has what" opens S-11. Selection count follows the ticks shown in each state. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-09 (sample data, illustrative), snapshot T1 08:30, manager Samia Rashid</span>
+<a href="#state-default">default 0 selected</a><a href="#state-ready">3 selected, Omar chosen</a><a href="#state-all">6 selected</a><a href="#state-error-nothing">error: no courier chosen</a><a href="#state-error">error: assign failed</a><a href="#state-propose">proposed split</a><a href="#state-success">success</a><a href="#state-empty">empty</a><a href="#state-empty-no-couriers">empty: no couriers</a><a href="#state-loading">loading</a><a href="#state-permission-denied">permission denied</a><a href="index.html">index</a></div></div>
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" aria-current="page" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page">
+<h1 data-copy="s09.title">Assign parcels</h1>
+
+<section data-state="empty" id="state-empty">
+<div class="card stack"><p class="mb-0" data-copy="assign.empty.none_waiting">No parcels are waiting. New parcels appear here when they are registered or received.</p>
+<a class="btn btn-quiet" href="S-06.html#state-manager" data-copy="assign.check_hub">Check a hub batch</a></div>
+</section>
+
+<section data-state="empty-no-couriers" id="state-empty-no-couriers">
+<div class="card"><p class="mb-0" data-copy-tpl="assign.empty.no_couriers">No couriers are set up for this office, so parcels cannot be assigned yet. Ask the system owner to add couriers.</p></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="assign.loading">Loading parcels...</span></p>
+<div aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+</section>
+
+<section data-state="permission-denied" id="state-permission-denied">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="assign.denied">You do not have access to this page. Ask your office manager.</p></div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="alert alert-error" role="alert"><p class="head" data-copy="assign.error">Assign did not go through. Your selection is kept. Retry.</p>
+<a class="btn btn-primary" href="#state-success" data-copy="assign.retry">Retry</a></div>
+<p class="progress mt-3" role="status" data-copy-tpl="assign.selected_count">3 selected</p>
+<p class="muted" data-copy-tpl="assign.courier_load">Omar Saleh, 5 today</p>
+</section>
+
+<section data-state="error-nothing" id="state-error-nothing">
+<div class="alert alert-error" role="alert" id="e-nocourier"><p class="head mb-0" data-copy="assign.error.no_courier">Choose a courier.</p></div>
+<div class="grid2 mt-3">
+<div><p class="progress" role="status" data-copy-tpl="assign.selected_count">6 selected</p>
+<table class="table"><thead><tr><th scope="col"><span class="sr-only" data-copy="assign.select_all">Select all shown</span></th><th scope="col" data-copy="assign.col.id">Parcel ID</th><th scope="col" data-copy="assign.col.recipient">Recipient</th><th scope="col" data-copy="assign.col.zone">Zone</th><th scope="col" data-copy="assign.col.weight">Weight</th><th scope="col" data-copy="assign.col.cod">COD</th></tr></thead><tbody>
+<tr><td><input type="checkbox" aria-label="NE-204890" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204890</a></th><td>Tarek Zaki</td><td>Zone 1</td><td>1.5 kg</td><td><span class="chip" data-copy="assign.col.cod">COD</span></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204891" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204891</a></th><td>Mariam Adel</td><td>Zone 2</td><td>0.8 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204892" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204892</a></th><td>Samir Fouad</td><td>Zone 2</td><td>2.0 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204893" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204893</a></th><td>Laila Hosny</td><td>Zone 3</td><td>1.1 kg</td><td><span class="chip" data-copy="assign.col.cod">COD</span></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204894" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204894</a></th><td>Rania Saeed</td><td>Zone 1</td><td>0.5 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204895" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204895</a></th><td>Khaled Nour</td><td>Zone 3</td><td>3.2 kg</td><td></td></tr></tbody></table></div>
+<div class="card"><fieldset aria-describedby="e-nocourier"><legend data-copy="assign.courier">Courier</legend><div class="stack">
+<a class="opt" href="#state-all-omar" data-copy-tpl="assign.courier_load">Omar Saleh, 5 today</a>
+<a class="opt" href="#state-all-omar" data-copy-tpl="assign.courier_load">Ahmed Nabil, 4 today</a>
+<a class="opt" href="#state-all-omar" data-copy-tpl="assign.courier_load">Karim Wael, 5 today</a></div></fieldset>
+<a class="btn btn-primary btn-block" href="#state-error-nothing" data-copy-tpl="assign.button">Assign 6 parcels</a></div></div>
+</section>
+
+<section data-state="propose" id="state-propose">
+<div class="card stack"><h2 data-copy="assign.propose">Propose a split</h2>
+<ul class="list">
+<li class="item"><a class="pid" href="S-05.html#state-manager">NE-204890</a><span class="grow">Omar Saleh</span></li>
+<li class="item"><a class="pid" href="S-05.html#state-manager">NE-204891</a><span class="grow">Omar Saleh</span></li>
+<li class="item"><a class="pid" href="S-05.html#state-manager">NE-204892</a><span class="grow">Omar Saleh</span></li>
+<li class="item"><a class="pid" href="S-05.html#state-manager">NE-204893</a><span class="grow">Ahmed Nabil</span></li>
+<li class="item"><a class="pid" href="S-05.html#state-manager">NE-204894</a><span class="grow">Ahmed Nabil</span></li>
+<li class="item"><a class="pid" href="S-05.html#state-manager">NE-204895</a><span class="grow">Karim Wael</span></li></ul>
+<p class="muted" data-copy="assign.propose.note">Nothing is assigned until you accept.</p>
+<div class="actions"><a class="btn btn-primary" href="#state-success" data-copy="assign.propose.accept">Accept split</a><a class="btn btn-quiet" href="#state-default" data-copy="assign.propose.edit">Edit split</a></div></div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="assign.success.line">3 parcels assigned to Omar Saleh, now 8 today.</p>
+<div class="actions"><a class="btn btn-primary" href="S-11.html" data-copy="assign.view_day">View who has what</a><a class="btn btn-quiet" href="S-07.html#state-manager" data-copy="assign.handover_link">Hand over to courier</a></div>
+<div class="grid2">
+<div><p class="progress" role="status" data-copy-tpl="assign.selected_count">0 selected</p>
+<table class="table"><thead><tr><th scope="col"><span class="sr-only" data-copy="assign.select_all">Select all shown</span></th><th scope="col" data-copy="assign.col.id">Parcel ID</th><th scope="col" data-copy="assign.col.recipient">Recipient</th><th scope="col" data-copy="assign.col.zone">Zone</th><th scope="col" data-copy="assign.col.weight">Weight</th><th scope="col" data-copy="assign.col.cod">COD</th></tr></thead><tbody>
+<tr><td><input type="checkbox" aria-label="NE-204893"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204893</a></th><td>Laila Hosny</td><td>Zone 3</td><td>1.1 kg</td><td><span class="chip" data-copy="assign.col.cod">COD</span></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204894"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204894</a></th><td>Rania Saeed</td><td>Zone 1</td><td>0.5 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204895"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204895</a></th><td>Khaled Nour</td><td>Zone 3</td><td>3.2 kg</td><td></td></tr></tbody></table></div>
+<div class="card"><fieldset><legend data-copy="assign.courier">Courier</legend><div class="stack">
+<span class="opt" data-copy-tpl="assign.courier_load">Omar Saleh, 8 today</span>
+<span class="opt" data-copy-tpl="assign.courier_load">Ahmed Nabil, 4 today</span>
+<span class="opt" data-copy-tpl="assign.courier_load">Karim Wael, 5 today</span></div></fieldset>
+<span class="btn btn-primary btn-block is-off" role="button" aria-disabled="true" tabindex="0" aria-describedby="hint-s" data-copy="assign.button_zero">Assign parcels</span>
+<p class="help" id="hint-s" data-copy="assign.hint_zero">Select at least one parcel to assign.</p></div></div>
+</div>
+</section>
+
+<section data-state="all-omar" id="state-all-omar">
+<p class="progress" role="status" data-copy-tpl="assign.selected_count">6 selected</p>
+<div class="card"><p class="muted mb-0" data-copy-tpl="assign.courier_load">Omar Saleh, 5 today</p>
+<a class="btn btn-primary btn-block mt-3" href="#state-success" data-copy-tpl="assign.button">Assign 6 parcels</a></div>
+</section>
+
+<section data-state="all" id="state-all">
+<div class="grid2">
+<div><div class="row between"><p class="progress" role="status" data-copy-tpl="assign.selected_count">6 selected</p><a class="link-btn" href="#state-default" data-copy="assign.filter.clear">Clear filters</a></div>
+<table class="table"><thead><tr><th scope="col"><span class="sr-only" data-copy="assign.select_all">Select all shown</span></th><th scope="col" data-copy="assign.col.id">Parcel ID</th><th scope="col" data-copy="assign.col.recipient">Recipient</th><th scope="col" data-copy="assign.col.zone">Zone</th><th scope="col" data-copy="assign.col.weight">Weight</th><th scope="col" data-copy="assign.col.cod">COD</th></tr></thead><tbody>
+<tr><td><input type="checkbox" aria-label="NE-204890" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204890</a></th><td>Tarek Zaki</td><td>Zone 1</td><td>1.5 kg</td><td><span class="chip" data-copy="assign.col.cod">COD</span></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204891" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204891</a></th><td>Mariam Adel</td><td>Zone 2</td><td>0.8 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204892" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204892</a></th><td>Samir Fouad</td><td>Zone 2</td><td>2.0 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204893" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204893</a></th><td>Laila Hosny</td><td>Zone 3</td><td>1.1 kg</td><td><span class="chip" data-copy="assign.col.cod">COD</span></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204894" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204894</a></th><td>Rania Saeed</td><td>Zone 1</td><td>0.5 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204895" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204895</a></th><td>Khaled Nour</td><td>Zone 3</td><td>3.2 kg</td><td></td></tr></tbody></table></div>
+<div class="card"><fieldset><legend data-copy="assign.courier">Courier</legend><div class="stack">
+<a class="opt" href="#state-all-omar" data-copy-tpl="assign.courier_load">Omar Saleh, 5 today</a>
+<a class="opt" href="#state-all-omar" data-copy-tpl="assign.courier_load">Ahmed Nabil, 4 today</a>
+<a class="opt" href="#state-all-omar" data-copy-tpl="assign.courier_load">Karim Wael, 5 today</a></div></fieldset>
+<a class="btn btn-primary btn-block" href="#state-error-nothing" data-copy-tpl="assign.button">Assign 6 parcels</a></div></div>
+</section>
+
+<section data-state="ready" id="state-ready">
+<div class="grid2">
+<div><div class="row between"><p class="progress" role="status" data-copy-tpl="assign.selected_count">3 selected</p><a class="link-btn" href="#state-all" data-copy="assign.select_all">Select all shown</a></div>
+<table class="table"><thead><tr><th scope="col"><span class="sr-only" data-copy="assign.select_all">Select all shown</span></th><th scope="col" data-copy="assign.col.id">Parcel ID</th><th scope="col" data-copy="assign.col.recipient">Recipient</th><th scope="col" data-copy="assign.col.zone">Zone</th><th scope="col" data-copy="assign.col.weight">Weight</th><th scope="col" data-copy="assign.col.cod">COD</th></tr></thead><tbody>
+<tr class="is-selected"><td><input type="checkbox" aria-label="NE-204890" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204890</a></th><td>Tarek Zaki</td><td>Zone 1</td><td>1.5 kg</td><td><span class="chip" data-copy="assign.col.cod">COD</span></td></tr>
+<tr class="is-selected"><td><input type="checkbox" aria-label="NE-204891" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204891</a></th><td>Mariam Adel</td><td>Zone 2</td><td>0.8 kg</td><td></td></tr>
+<tr class="is-selected"><td><input type="checkbox" aria-label="NE-204892" checked></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204892</a></th><td>Samir Fouad</td><td>Zone 2</td><td>2.0 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204893"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204893</a></th><td>Laila Hosny</td><td>Zone 3</td><td>1.1 kg</td><td><span class="chip" data-copy="assign.col.cod">COD</span></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204894"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204894</a></th><td>Rania Saeed</td><td>Zone 1</td><td>0.5 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204895"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204895</a></th><td>Khaled Nour</td><td>Zone 3</td><td>3.2 kg</td><td></td></tr></tbody></table></div>
+<div class="card"><fieldset><legend data-copy="assign.courier">Courier</legend><div class="stack">
+<a class="opt is-selected" aria-current="true" href="#state-ready" data-copy-tpl="assign.courier_load">Omar Saleh, 5 today</a>
+<a class="opt" href="#state-ready" data-copy-tpl="assign.courier_load">Ahmed Nabil, 4 today</a>
+<a class="opt" href="#state-ready" data-copy-tpl="assign.courier_load">Karim Wael, 5 today</a></div></fieldset>
+<a class="btn btn-primary btn-block" href="#state-success" data-copy-tpl="assign.button">Assign 3 parcels</a>
+<a class="link-btn" href="#state-propose" data-copy="assign.propose">Propose a split</a></div></div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="grid2">
+<div>
+<div class="row">
+<div class="field"><label for="f-zone" data-copy="assign.filter.zone">Filter by zone</label><select class="input short" id="f-zone"><option data-copy="assign.filter.all">All</option><option>Zone 1</option><option>Zone 2</option><option>Zone 3</option></select></div>
+<div class="field"><label for="f-cod" data-copy="assign.filter.cod">Filter by cash on delivery</label><select class="input short" id="f-cod"><option data-copy="assign.filter.all">All</option><option data-copy="register.cod.yes">Yes</option><option data-copy="register.cod.no">No</option></select></div>
+<a class="link-btn" href="#state-default" data-copy="assign.filter.clear">Clear filters</a></div>
+<div class="row between"><p class="progress" role="status" data-copy-tpl="assign.selected_count">0 selected</p><a class="link-btn" href="#state-all" data-copy="assign.select_all">Select all shown</a></div>
+<table class="table"><thead><tr><th scope="col"><span class="sr-only" data-copy="assign.select_all">Select all shown</span></th><th scope="col" data-copy="assign.col.id">Parcel ID</th><th scope="col" data-copy="assign.col.recipient">Recipient</th><th scope="col" data-copy="assign.col.zone">Zone</th><th scope="col" data-copy="assign.col.weight">Weight</th><th scope="col" data-copy="assign.col.cod">COD</th></tr></thead><tbody>
+<tr><td><input type="checkbox" aria-label="NE-204890"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204890</a></th><td>Tarek Zaki</td><td>Zone 1</td><td>1.5 kg</td><td><span class="chip" data-copy="assign.col.cod">COD</span></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204891"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204891</a></th><td>Mariam Adel</td><td>Zone 2</td><td>0.8 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204892"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204892</a></th><td>Samir Fouad</td><td>Zone 2</td><td>2.0 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204893"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204893</a></th><td>Laila Hosny</td><td>Zone 3</td><td>1.1 kg</td><td><span class="chip" data-copy="assign.col.cod">COD</span></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204894"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204894</a></th><td>Rania Saeed</td><td>Zone 1</td><td>0.5 kg</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="NE-204895"></td><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204895</a></th><td>Khaled Nour</td><td>Zone 3</td><td>3.2 kg</td><td></td></tr></tbody></table></div>
+<div class="card"><fieldset><legend data-copy="assign.courier">Courier</legend><div class="stack">
+<a class="opt" href="#state-ready" data-copy-tpl="assign.courier_load">Omar Saleh, 5 today</a>
+<a class="opt" href="#state-ready" data-copy-tpl="assign.courier_load">Ahmed Nabil, 4 today</a>
+<a class="opt" href="#state-ready" data-copy-tpl="assign.courier_load">Karim Wael, 5 today</a></div></fieldset>
+<span class="btn btn-primary btn-block is-off" role="button" aria-disabled="true" tabindex="0" aria-describedby="hint-d" data-copy="assign.button_zero">Assign parcels</span>
+<p class="help" id="hint-d" data-copy="assign.hint_zero">Select at least one parcel to assign.</p>
+<a class="link-btn" href="S-07.html#state-manager" data-copy="assign.handover_link">Hand over to courier</a></div></div>
+</section>
+
+</main></div></div>
+</body>
+</html>

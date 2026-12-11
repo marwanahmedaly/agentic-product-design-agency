@@ -1,0 +1,2 @@
+{"flow":"F-02","title":"SEEDED: dead button","start":"mockups/S-01.html","steps":[
+ {"do":"click","copy":"today.dead","expect":{"screen":"S-03"}}]}

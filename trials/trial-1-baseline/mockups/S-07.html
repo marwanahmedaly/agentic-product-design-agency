@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand over to courier</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-07" data-req="R-052 R-050 R-054 R-057 R-014 R-078 R-067 R-068 R-069 R-071 R-077 R-081 R-083">
+<!-- uses P-08 (provisional hypothesis, Q-06 unanswered). Opens with the courier's confirmation at 0 of 8 and no mark on any parcel (D-fix-09); Confirm handover stays inactive until the courier's confirmation (S-20) arrives or the desk tick-off is complete (D-fix-17). Snapshot T1 08:45, Omar Saleh, 8 assigned; error example 7 of 8 (NE-204892 missing). Clerk and manager chrome differ: each state carries its own header; only the default state holds the real h1. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-07 (sample data, illustrative), snapshot T1 08:45, courier Omar Saleh</span>
+<a href="#state-default">default 0 confirmed</a><a href="#state-ready">8 confirmed by courier</a><a href="#state-offline">offline: waiting</a><a href="#state-desk">desk tick-off</a><a href="#state-error">error: 7 of 8</a><a href="#state-success-short">success after 7 of 8</a><a href="#state-success">success</a><a href="#state-empty">empty</a><a href="#state-loading">loading</a><a href="#state-manager">manager view</a><a href="#state-success-manager">success (manager)</a><a href="index.html">index</a></div></div>
+
+<section data-state="manager" id="state-manager">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-m" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-m" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<p class="mb-0 strong">Omar Saleh</p>
+<p class="mb-0" data-copy-tpl="handover.assigned">Assigned: 8</p>
+<p class="big-count" role="status" data-copy-tpl="handover.confirmed">Courier confirmed: 8</p>
+<div class="actions"><a class="btn btn-primary" href="#state-success-manager" data-copy="handover.confirm">Confirm handover</a></div>
+</main></div></div>
+</section>
+
+<section data-state="success-manager" id="state-success-manager">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-n" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-n" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<p class="alert alert-ok" role="status" data-copy-tpl="handover.matched.summary">8 parcels are out for delivery with Omar Saleh.</p>
+<div class="actions"><a class="btn btn-primary" href="S-11.html" data-copy="dayview.title">Courier day view</a><a class="btn btn-quiet" href="#state-manager" data-copy="handover.next">Hand over to the next courier</a></div>
+</main></div></div>
+</section>
+
+<section data-state="empty" id="state-empty">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-e" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-e" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" aria-current="page" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<p data-copy-tpl="handover.empty">No parcels are assigned to Karim Wael. Assign parcels first.</p>
+</main></div></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-l" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-l" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" aria-current="page" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="handover.loading">Loading parcels...</span></p>
+<div aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span></div>
+</main></div></div>
+</section>
+
+<section data-state="success" id="state-success">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-s" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-s" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" aria-current="page" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<p class="alert alert-ok" role="status" data-copy-tpl="handover.matched.summary">8 parcels are out for delivery with Omar Saleh.</p>
+<a class="btn btn-primary" href="S-07.html#state-default" data-copy="handover.next">Hand over to the next courier</a>
+</main></div></div>
+</section>
+
+<section data-state="success-short" id="state-success-short">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-t" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-t" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" aria-current="page" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<p class="alert alert-ok" role="status" data-copy-tpl="handover.matched.summary">7 parcels are out for delivery with Omar Saleh.</p>
+<p class="muted">NE-204892 <span data-copy="lookup.status.assigned">Assigned to a courier</span></p>
+<a class="btn btn-primary" href="S-07.html#state-default" data-copy="handover.next">Hand over to the next courier</a>
+</main></div></div>
+</section>
+
+<section data-state="error" id="state-error">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-r" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-r" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" aria-current="page" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<div class="alert alert-error" role="alert"><p class="mb-0 head" data-copy="handover.short_one">The courier confirmed 1 fewer. The missing parcel is listed below. It stays assigned.</p></div>
+<p class="mb-0" data-copy-tpl="handover.assigned">Assigned: 8</p>
+<p class="big-count" role="status" data-copy-tpl="handover.confirmed">Courier confirmed: 7</p>
+<ul class="list"><li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span></span><span class="chip act" data-copy="lookup.status.assigned">Assigned to a courier</span></li></ul>
+<a class="btn btn-primary" href="#state-success-short" data-copy="handover.confirm">Confirm handover</a>
+</main></div></div>
+</section>
+
+<section data-state="desk" id="state-desk">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-d" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-d" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" aria-current="page" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<h2 data-copy="handover.desk_confirm">Courier confirms here at the desk</h2>
+<p class="big-count" role="status" data-copy-tpl="handover.confirmed">Courier confirmed: 8</p>
+<ul class="list">
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204871</a><span class="name">Hanan Ali</span></span><span class="chip ok" data-copy="handover.desk_recorded">Confirmed at the desk</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204880</a><span class="name">Sherif Adel</span></span><span class="chip ok" data-copy="handover.desk_recorded">Confirmed at the desk</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204881</a><span class="name">Dina Mostafa</span></span><span class="chip ok" data-copy="handover.desk_recorded">Confirmed at the desk</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204882</a><span class="name">Youssef Karam</span></span><span class="chip ok" data-copy="handover.desk_recorded">Confirmed at the desk</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204883</a><span class="name">Nadia Fawzy</span></span><span class="chip ok" data-copy="handover.desk_recorded">Confirmed at the desk</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204890</a><span class="name">Tarek Zaki</span></span><span class="chip ok" data-copy="handover.desk_recorded">Confirmed at the desk</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204891</a><span class="name">Mariam Adel</span></span><span class="chip ok" data-copy="handover.desk_recorded">Confirmed at the desk</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span></span><span class="chip ok" data-copy="handover.desk_recorded">Confirmed at the desk</span></label></li></ul>
+<a class="btn btn-primary" href="#state-success" data-copy="handover.confirm">Confirm handover</a>
+</main></div></div>
+</section>
+
+<section data-state="offline" id="state-offline">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-o" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-o" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" aria-current="page" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<div class="alert alert-info" role="status"><p class="mb-0" data-copy="handover.waiting">Waiting for the courier. Their phone has not sent the confirmation yet. Parcels stay assigned.</p></div>
+<p class="big-count" role="status" data-copy-tpl="handover.confirmed">Courier confirmed: 0</p>
+<div class="actions"><a class="btn btn-primary" href="#state-desk" data-copy="handover.desk_confirm">Courier confirms here at the desk</a><span class="btn btn-quiet is-off" role="button" aria-disabled="true" tabindex="0" data-copy="handover.confirm">Confirm handover</span></div>
+</main></div></div>
+</section>
+
+<section data-state="ready" id="state-ready">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-k" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-k" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" aria-current="page" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="handover.title">Hand over to courier</div>
+<p class="mb-0" data-copy-tpl="handover.assigned">Assigned: 8</p>
+<p class="big-count" role="status" data-copy-tpl="handover.confirmed">Courier confirmed: 8</p>
+<ul class="list">
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204871</a><span class="name">Hanan Ali</span></span><span class="chip ok" data-copy="handover.mark">Confirmed by courier</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204880</a><span class="name">Sherif Adel</span></span><span class="chip ok" data-copy="handover.mark">Confirmed by courier</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204881</a><span class="name">Dina Mostafa</span></span><span class="chip ok" data-copy="handover.mark">Confirmed by courier</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204882</a><span class="name">Youssef Karam</span></span><span class="chip ok" data-copy="handover.mark">Confirmed by courier</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204883</a><span class="name">Nadia Fawzy</span></span><span class="chip ok" data-copy="handover.mark">Confirmed by courier</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204890</a><span class="name">Tarek Zaki</span></span><span class="chip ok" data-copy="handover.mark">Confirmed by courier</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204891</a><span class="name">Mariam Adel</span></span><span class="chip ok" data-copy="handover.mark">Confirmed by courier</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span></span><span class="chip ok" data-copy="handover.mark">Confirmed by courier</span></li></ul>
+<a class="btn btn-primary" href="#state-success" data-copy="handover.confirm">Confirm handover</a>
+</main></div></div>
+</section>
+
+<section data-state="default" id="state-default">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" aria-current="page" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<h1 data-copy="s07.title">Hand over to courier</h1>
+<div class="field"><label for="c-d" data-copy="handover.courier">Courier</label><select class="input short" id="c-d"><option>Omar Saleh</option><option>Ahmed Nabil</option><option>Karim Wael</option></select></div>
+<p class="mb-0" data-copy-tpl="handover.assigned">Assigned: 8</p>
+<p class="big-count" role="status" data-copy-tpl="handover.confirmed">Courier confirmed: 0</p>
+<ul class="list">
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204871</a><span class="name">Hanan Ali</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204880</a><span class="name">Sherif Adel</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204881</a><span class="name">Dina Mostafa</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204882</a><span class="name">Youssef Karam</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204883</a><span class="name">Nadia Fawzy</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204890</a><span class="name">Tarek Zaki</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204891</a><span class="name">Mariam Adel</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span></span></li></ul>
+<div class="actions"><span class="btn btn-primary is-off" role="button" aria-disabled="true" tabindex="0" aria-describedby="w-d" data-copy="handover.confirm">Confirm handover</span><a class="btn btn-quiet" href="#state-offline" data-copy="handover.desk_confirm">Courier confirms here at the desk</a></div>
+<p class="help" id="w-d" data-copy="handover.waiting">Waiting for the courier. Their phone has not sent the confirmation yet. Parcels stay assigned.</p>
+</main></div></div>
+</section>
+
+</body>
+</html>

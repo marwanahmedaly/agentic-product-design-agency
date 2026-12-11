@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm parcels received</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-20" data-req="R-052 R-050 R-057 R-018 R-030 R-031 R-025 R-067 R-068 R-069 R-075 R-078 R-084">
+<!-- Fix round 2 (W-301): ticks are native checkboxes but the count is static (no JavaScript). Click path: default (tick rows) -> Confirm received -> "8 of 8 ticked" state (sample count shown, rows ticked) -> Confirm received -> success -> S-15. The nothing-ticked warning (zero) and 7 of 8 (short) stay reachable from the reviewer bar only; a real build decides by the actual ticks. -->
+<!-- uses P-08 (provisional hypothesis, Q-06 unanswered), P-03. Opens at 0 of 8 with nothing ticked (D-fix-09); confirming with 0 ticked is not "all received". Snapshot T1, courier Omar Saleh, 8 assigned. No Arabic twin yet (Q-21). -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-20 (sample data, illustrative), snapshot T1 08:45, Omar Saleh, 8 assigned. Provisional custody check (P-08)</span>
+<a href="#state-default">default 0 of 8</a><a href="#state-zero">confirm with 0 ticked</a><a href="#state-short">7 of 8 ticked</a><a href="#state-ready">8 of 8 ticked</a><a href="#state-loading">loading</a><a href="#state-error">error</a><a href="#state-offline">offline</a><a href="#state-success">success 8 of 8</a><a href="#state-success-short">success 7 of 8</a><a href="index.html">index</a></div></div>
+<header class="appbar"><div class="appbar-in"><a href="S-15.html#state-confirm"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-copy="receive.back">Back</span></a><h1 data-copy="s20.title">Confirm parcels received</h1></div></header>
+<main class="phone-body">
+
+<section data-state="zero" id="state-zero">
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="receive.count">0 of 8 received</p>
+<div class="alert alert-error" role="alert"><p class="mb-0" data-copy="receive.zero_warning">Nothing is ticked. Tick the parcels you hold, then confirm.</p></div>
+<ul class="list">
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204890</span><span class="name">Tarek Zaki</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204891</span><span class="name">Mariam Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204871</span><span class="name">Hanan Ali</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204880</span><span class="name">Sherif Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204881</span><span class="name">Dina Mostafa</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204882</span><span class="name">Youssef Karam</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204883</span><span class="name">Nadia Fawzy</span></span><span data-copy="receive.tick">Received</span></label></li>
+</ul>
+<a class="btn btn-primary btn-block" href="#state-ready" data-copy="receive.confirm">Confirm received</a>
+</div>
+</section>
+
+<section data-state="short" id="state-short">
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="receive.count">7 of 8 received</p>
+<div class="alert alert-error" role="alert"><p class="mb-0" data-copy="receive.short_warning">You ticked fewer than assigned. Your manager will be told which parcels are missing.</p></div>
+<ul class="list">
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204890</span><span class="name">Tarek Zaki</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204891</span><span class="name">Mariam Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204871</span><span class="name">Hanan Ali</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204880</span><span class="name">Sherif Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204881</span><span class="name">Dina Mostafa</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204882</span><span class="name">Youssef Karam</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204883</span><span class="name">Nadia Fawzy</span></span><span data-copy="receive.tick">Received</span></label></li>
+</ul>
+<a class="btn btn-primary btn-block" href="#state-success-short" data-copy="receive.confirm">Confirm received</a>
+</div>
+</section>
+
+<section data-state="ready" id="state-ready">
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="receive.count">8 of 8 received</p>
+<ul class="list">
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204890</span><span class="name">Tarek Zaki</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204891</span><span class="name">Mariam Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204871</span><span class="name">Hanan Ali</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204880</span><span class="name">Sherif Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204881</span><span class="name">Dina Mostafa</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204882</span><span class="name">Youssef Karam</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204883</span><span class="name">Nadia Fawzy</span></span><span data-copy="receive.tick">Received</span></label></li>
+</ul>
+<a class="btn btn-primary btn-block" href="#state-success" data-copy="receive.confirm">Confirm received</a>
+</div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<div class="page phone stack">
+<p class="big-count" data-copy-tpl="receive.count">8 of 8 received</p>
+<span class="btn btn-primary btn-block is-off" role="button" aria-disabled="true" aria-busy="true" tabindex="0"><span class="spinner" aria-hidden="true"></span><span data-copy="receive.loading">Saving...</span></span>
+</div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="receive.count">8 of 8 received</p>
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="receive.error">Not confirmed. Your ticks are kept. Try again.</p></div>
+<ul class="list">
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204890</span><span class="name">Tarek Zaki</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204891</span><span class="name">Mariam Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204871</span><span class="name">Hanan Ali</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204880</span><span class="name">Sherif Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204881</span><span class="name">Dina Mostafa</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204882</span><span class="name">Youssef Karam</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><span class="pid">NE-204883</span><span class="name">Nadia Fawzy</span></span><span data-copy="receive.tick">Received</span></label></li>
+</ul>
+<a class="btn btn-primary btn-block" href="#state-success" data-copy="receive.confirm">Confirm received</a>
+</div>
+</section>
+
+<section data-state="offline" id="state-offline">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.offline">Offline. Your list is saved on this phone.</span><span data-copy-tpl="courier.pending">1 waiting to send</span></div></div>
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="receive.count">8 of 8 received</p>
+<p class="alert alert-ok" role="status" data-copy="receive.offline">Saved on this phone. It will send when you are online. Parcels stay assigned until then.</p>
+<a class="btn btn-primary btn-block" href="S-15.html#state-confirm" data-copy="receive.back">Back</a>
+</div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="page phone stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="receive.success">You confirmed 8 of 8.</p>
+<a class="btn btn-primary btn-block" href="S-15.html#state-success-confirm" data-copy="s15.title">My parcels</a>
+</div>
+</section>
+
+<section data-state="success-short" id="state-success-short">
+<div class="page phone stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="receive.success">You confirmed 7 of 8.</p>
+<p data-copy="receive.waiting_desk">Some parcels were not confirmed. The office will check them.</p>
+<a class="btn btn-primary btn-block" href="S-15.html" data-copy="s15.title">My parcels</a>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="receive.count">0 of 8 received</p>
+<ul class="list">
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204890</span><span class="name">Tarek Zaki</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204891</span><span class="name">Mariam Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204871</span><span class="name">Hanan Ali</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204880</span><span class="name">Sherif Adel</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204881</span><span class="name">Dina Mostafa</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204882</span><span class="name">Youssef Karam</span></span><span data-copy="receive.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><span class="pid">NE-204883</span><span class="name">Nadia Fawzy</span></span><span data-copy="receive.tick">Received</span></label></li>
+</ul>
+<a class="btn btn-primary btn-block" href="#state-ready" data-copy="receive.confirm">Confirm received</a>
+</div>
+</section>
+
+</main>
+</body>
+</html>

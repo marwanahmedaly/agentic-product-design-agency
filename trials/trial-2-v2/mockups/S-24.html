@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-24 Monthly figures - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="mgr" data-screen="S-24" data-req="R-054 R-040 R-088 R-052 R-090 R-091 R-063 R-069 R-070 R-072">
+<!-- uses P-05. No chart (D-12). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<header class="oh"><div class="oh-in">
+<a class="brand" href="S-14.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect class="wm-bg" width="40" height="40" rx="10" /><path class="wm-wave" d="M7 24c4.2-7 8.4-7 12.6 0s8.4 7 12.6 0" /><circle class="wm-dot" cx="29.5" cy="12" r="3.6" /></svg><span><span class="brand-name" data-copy="signin.brand" data-ar="Nile Express">Nile Express</span><span class="brand-sub" data-copy="common.header.office" data-ar="المكتب {office}">Office {office}</span></span></a>
+<form class="lookup" role="search" action="S-10.html" method="get"><label class="sr" for="q" data-copy="lookup.label" data-ar="ابحث عن طرد">Find a parcel</label><input id="q" type="search" autocomplete="off" dir="auto" data-copy="lookup.placeholder" data-ar="رقم الطرد أو رقم الهاتف" placeholder="Parcel ID or phone number"><button type="submit" class="btn-dark"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search" /></svg><span data-copy="lookup.submit" data-ar="بحث">Search</span></button></form>
+<div class="oh-right"><span class="oh-user" data-copy="common.header.user" data-ar="تم تسجيل الدخول باسم {user}" data-v-user="Layla Karim">Signed in as {user}</span><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button><a class="link-dark" href="S-01.html#state-success"><span data-copy="common.signout" data-ar="تسجيل الخروج">Sign out</span></a></div>
+</div></header>
+<nav class="mnav" aria-labelledby="mn"><span class="sr" id="mn" data-copy="mgr.nav.label" data-ar="تنقل المدير">Manager navigation</span><div class="mnav-in"><a href="S-06.html"><span data-copy="mgr.nav.register" data-ar="تسجيل طرد">Register a parcel</span></a><a href="S-12.html"><span data-copy="mgr.nav.hub" data-ar="استلام شحنة من المركز الرئيسي">Receive a hub batch</span></a><a href="S-15.html"><span data-copy="mgr.nav.assign" data-ar="إسناد الطرود">Assign parcels</span></a><a href="S-16.html"><span data-copy="mgr.nav.couriers" data-ar="المناديب">Couriers</span></a><a href="S-20.html"><span data-copy="mgr.nav.cash" data-ar="تسوية النقد">Cash reconciliation</span></a><a href="S-13.html"><span data-copy="mgr.nav.returns" data-ar="تأكيد المرتجعات">Confirm returns</span></a><a href="S-24.html" aria-current="page"><span data-copy="mgr.nav.monthly" data-ar="الأرقام الشهرية">Monthly figures</span></a><a href="S-26.html"><span data-copy="mgr.nav.cover" data-ar="تغطية دور المدير">Cover for the manager</span></a></div></nav>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="page page-narrow stack">
+<h1 data-copy="monthly.title" data-ar="الأرقام الشهرية">Monthly figures</h1>
+<div class="field narrowform"><label for="mo" data-copy="monthly.month" data-ar="الشهر">Month</label><input class="in" id="mo" type="month" value="2026-12" dir="ltr"></div>
+<div class="panel stack is-danger"><p data-copy="monthly.missing" data-ar="مفقودة ولم يُعثر عليها: {n}" data-v-n="1">Missing and not found: {n}</p><p data-copy="monthly.laterFound" data-ar="أُبلغ عن فقدانها ثم عُثر عليها: {n}" data-v-n="0">Reported missing, later found: {n}</p><p data-copy="monthly.shortfallUnits" data-ar="طرود ناقصة من شحنات المركز الرئيسي لم تُستلم: {n}" data-v-n="2">Hub shortfall parcels not received: {n}</p><p class="status-word"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg> <span data-copy="monthly.lostTotal" data-ar="إجمالي المفقود: {n}" data-v-n="3">Lost total: {n}</span></p><p class="mut" data-copy="monthly.lostTotal.note" data-ar="المفقودة التي لم يُعثر عليها، مضافًا إليها نواقص شحنات المركز الرئيسي.">Missing and not found, plus hub shortfall parcels not received.</p></div>
+<h2 data-copy="monthly.durations" data-ar="مدة التسوية في كل يوم">Reconciliation time per day</h2>
+<ul class="rows"><li><a class="row" href="S-22.html"><span class="grow" data-skel data-copy="monthly.durations.row" data-ar="{date}: بدأت {start}، أُغلقت {end}، المدة {n} دقيقة" data-v-date="2026-12-04" data-v-start="17:48" data-v-end="18:04" data-v-n="16">{date}: started {start}, closed {end}, {n} min</span></a></li></ul>
+</main></section>
+
+<section class="state" data-state="found" id="state-found" hidden><main class="page page-narrow stack">
+<h1 data-copy="monthly.title" data-ar="الأرقام الشهرية">Monthly figures</h1>
+<div class="field narrowform"><label for="mo-f" data-copy="monthly.month" data-ar="الشهر">Month</label><input class="in" id="mo-f" type="month" value="2026-12" dir="ltr"></div>
+<div class="panel stack is-danger"><p data-copy="monthly.missing" data-ar="مفقودة ولم يُعثر عليها: {n}" data-v-n="0">Missing and not found: {n}</p><p data-copy="monthly.laterFound" data-ar="أُبلغ عن فقدانها ثم عُثر عليها: {n}" data-v-n="1">Reported missing, later found: {n}</p><p data-copy="monthly.shortfallUnits" data-ar="طرود ناقصة من شحنات المركز الرئيسي لم تُستلم: {n}" data-v-n="2">Hub shortfall parcels not received: {n}</p><p class="status-word"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg> <span data-copy="monthly.lostTotal" data-ar="إجمالي المفقود: {n}" data-v-n="2">Lost total: {n}</span></p><p class="mut" data-copy="monthly.lostTotal.note" data-ar="المفقودة التي لم يُعثر عليها، مضافًا إليها نواقص شحنات المركز الرئيسي.">Missing and not found, plus hub shortfall parcels not received.</p></div>
+<h2 data-copy="monthly.durations" data-ar="مدة التسوية في كل يوم">Reconciliation time per day</h2>
+<ul class="rows"><li><a class="row" href="S-22.html"><span class="grow" data-copy="monthly.durations.row" data-ar="{date}: بدأت {start}، أُغلقت {end}، المدة {n} دقيقة" data-v-date="2026-12-04" data-v-start="17:48" data-v-end="18:04" data-v-n="16">{date}: started {start}, closed {end}, {n} min</span></a></li></ul>
+</main></section>
+
+<section class="state" data-state="empty" id="state-empty" hidden><main class="page page-narrow stack">
+<h1 data-copy="monthly.title" data-ar="الأرقام الشهرية">Monthly figures</h1>
+<div class="field narrowform"><label for="mo-e" data-copy="monthly.month" data-ar="الشهر">Month</label><input class="in" id="mo-e" type="month" value="2026-11" dir="ltr"></div>
+<div class="card"><p data-copy="monthly.empty" data-ar="لا توجد أرقام لهذا الشهر.">No figures for this month.</p></div>
+</main></section>
+
+<section class="state" data-state="loading" id="state-loading" hidden><main class="page page-narrow stack">
+<h1 data-copy="monthly.title" data-ar="الأرقام الشهرية">Monthly figures</h1>
+<div class="field narrowform"><label for="mo-l" data-copy="monthly.month" data-ar="الشهر">Month</label><input class="in" id="mo-l" type="month" value="2026-12" dir="ltr" disabled></div>
+<p role="status" data-copy="monthly.loading" data-ar="جارٍ تحميل الأرقام...">Loading figures...</p>
+<div class="panel"><span class="skel"></span></div>
+<h2 data-copy="monthly.durations" data-ar="مدة التسوية في كل يوم">Reconciliation time per day</h2>
+<ul class="rows"><li><div class="row"><span class="skel"></span></div></li></ul>
+</main></section>
+
+<section class="state" data-state="error" id="state-error" hidden><main class="page page-narrow stack">
+<h1 data-copy="monthly.title" data-ar="الأرقام الشهرية">Monthly figures</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="monthly.error" data-ar="تعذّر تحميل الأرقام الشهرية. أعد المحاولة.">Monthly figures could not load. Try again.</span></p><a class="btn btn-primary" href="S-24.html"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></a></div></div>
+</main></section>
+
+<section class="state" data-state="offline" id="state-offline" hidden><main class="page page-narrow stack">
+<h1 data-copy="monthly.title" data-ar="الأرقام الشهرية">Monthly figures</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="monthly.error" data-ar="تعذّر تحميل الأرقام الشهرية. أعد المحاولة.">Monthly figures could not load. Try again.</span></p><a class="btn btn-primary" href="S-24.html"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></a></div></div>
+</main></section>
+
+<section class="state" data-state="permission-denied" id="state-permission-denied" hidden><main class="page page-narrow stack">
+<h1 data-copy="denied.title" data-ar="هذه الصفحة غير متاحة لدورك">This is not available for your role</h1>
+<a class="btn btn-primary" href="S-05.html"><span data-copy="denied.home" data-ar="اذهب إلى صفحتي الرئيسية">Go to my home</span></a>
+</main></section>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-24 states</strong></p><ul><li><a href="#state-default">default</a></li><li><a href="#state-found">parcel later found (variant F)</a></li><li><a href="#state-empty">empty</a></li><li><a href="#state-loading">loading</a></li><li><a href="#state-error">error</a></li><li><a href="#state-offline">offline</a></li><li><a href="#state-permission-denied">permission denied</a></li></ul><p class="mut">SIMULATED client, sample data. Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false;
+var DEF={office:'07'},LTR={n:1,date:1,start:1,end:1,office:1};
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);if(v===null)v=DEF[k];return v==null?m:'<bdi'+(LTR[k]?' dir="ltr"':'')+'>'+v+'</bdi>'})}
+function field(el){return el.tagName==='INPUT'}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(field(el)){el.setAttribute('placeholder',t);return}if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+$$('[data-copy]').forEach(function(el){el.__en=field(el)?el.getAttribute('placeholder'):el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)});
+function prov(){var p=$('.prov'),t=$('.mnav');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar|mgr)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');if(!/S-0[15]/.test(a[0]))t.push('mgr');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+function show(n){var S=$$('.state');if(!S.some(function(s){return s.getAttribute('data-state')===n}))n='default';S.forEach(function(s){s.hidden=s.getAttribute('data-state')!==n});prov()}
+function go(h){var a=d.createElement('a');a.href=url(h);d.body.appendChild(a);a.click()}
+function hash(first){var st=null,ar=false;location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true});if(ar&&lang!=='ar')setLang('ar');else relink();if(st||first)show(st||'default')}
+function look(f){var i=$('input',f),v=i.value.trim();if(!v){i.focus();return}var m=v.toUpperCase().replace(/\s/g,'').match(/^(NE-?)?(\d{6})$/),k={'070411':'not-received','070418':window.KEEP&&/^door=.*~/.test(KEEP.door)?'doorstep':'default','070435':'unassigned','070412':'sms-failed','070440':'new','110218':'other-office'};
+if(m)go(k[m[2]]?'S-09.html#state-'+k[m[2]]:'S-10.html#state-empty&value=NE-'+m[2]);else go((/5550142$/.test(v.replace(/\D/g,''))||/reed|mona/i.test(v)?'S-10.html#state-default':'S-10.html#state-empty')+'&value='+encodeURIComponent(v))}
+/* A11Y-02: the month field being used moves into the state that is shown and keeps focus */
+function keep(i,n){var t=$('.state[data-state="'+n+'"] input[type="'+i.type+'"]');if(t&&t!==i){var a=i.closest('.field'),b=t.closest('.field'),m=d.createTextNode('');a.parentNode.insertBefore(m,a);b.parentNode.insertBefore(a,b);m.parentNode.insertBefore(b,m);m.parentNode.removeChild(m)}show(n);i.focus({preventScroll:true})}
+d.addEventListener('change',function(e){var i=e.target;if(i.type!=='month'||!i.value)return;keep(i,i.value==='2026-12'?'default':'empty')});
+d.addEventListener('submit',function(e){e.preventDefault();look(e.target)});
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-lang'))setLang(lang==='ar'?'en':'ar');else{var f=b.closest('.lookup');if(f&&matchMedia('(max-width: 760px)').matches&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');$('input',f).focus()}}});
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

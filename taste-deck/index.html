@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste deck: this or that</title>
+<style>
+  :root { --ink:#222; --mute:#555; --line:#d4d4d4; --bg:#f4f4f2; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1000px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:28px; margin:0 0 8px; }
+  .how { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:16px; margin:16px 0 32px; }
+  .how p { margin:0 0 8px; }
+  .how code { background:#eee; padding:2px 6px; border-radius:3px; }
+  section.pair { margin:0 0 48px; }
+  section.pair h2 { font-size:20px; margin:0 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .row { display:grid; grid-template-columns:1fr; gap:16px; }
+  @media (min-width:800px) { .row { grid-template-columns:1fr 1fr; } }
+  figure.card { margin:0; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:12px; }
+  figure.card img { display:block; width:100%; max-width:390px; height:auto; margin:0 auto; background:#e8e8e8; }
+  figcaption { margin-top:10px; font-size:14px; }
+  figcaption .label { font-size:20px; font-weight:700; margin:0 0 4px; }
+  figcaption .source { margin:0; color:var(--mute); font-size:13px; }
+  figcaption .source a { color:#0b4f9e; }
+  details.key { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:12px 16px; }
+  details.key summary { cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center; }
+  details.key li { margin:4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>This or that</h1>
+  <div class="how">
+    <p>Ten pairs of real app screens. For each pair, pick the one you like looking at more. Do not worry about the product, the subject or what the screen says: look at how it feels.</p>
+    <p>Answer with one letter per pair, like <code>1A, 2B, 3 either</code>. Say "either" when neither feels right or you like both the same.</p>
+  </div>
+
+  <section class="pair" id="pair-1"><h2>Pair 1</h2><div class="row">
+    <figure class="card" id="img-01a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2e/6d/72/2e6d725b-c69b-23bf-a1d4-56ff00a0983c/iPhone_14_Pro_Max_-_2.png/1290x2796bb.png" alt="Things 3, Today list on a blue background: bold Today heading, a grey event box, plain checkbox rows with small grey project names, a blue add button bottom right" width="390" loading="lazy">
+      <figcaption><p class="label">1A</p><p class="source"><a href="https://apps.apple.com/us/app/things-3/id904237743">Things 3, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-01b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/48/d7/b7/48d7b711-f8b1-e709-a697-fdc31acb2213/2.jpg/1290x2796bb.png" alt="Bloomberg, Markets screen in dark mode: a grid of six red and green index tiles, a large S&P 500 figure in monospaced numbers, a white line chart with axis values and a tab bar of five labels" width="390" loading="lazy">
+      <figcaption><p class="label">1B</p><p class="source"><a href="https://apps.apple.com/us/app/bloomberg-business-news-daily/id281941097">Bloomberg, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="pair" id="pair-2"><h2>Pair 2</h2><div class="row">
+    <figure class="card" id="img-02a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b4/cb/42/b4cb4297-f32a-f81f-abce-d62e6b9d995d/1_APP_IPHONE_55_1.jpg/1290x2796bb.png" alt="Booking.com, store frame on white: bold black heading Find the perfect place to stay, a phone with a dark blue Booking.com header, a yellow-outlined search field and hotel result cards with photos, star ratings and blue score badges, one card with a red heart" width="390" loading="lazy">
+      <figcaption><p class="label">2A</p><p class="source"><a href="https://apps.apple.com/us/app/booking-com-hotels-travel/id367003839">Booking.com, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-02b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a5/10/a4/a510a406-55b8-4cd3-d30c-e1dafa5794aa/1_APP_IPHONE_67_1.jpg/1290x2796bb.png" alt="Airbnb, Home screen on a warm cream background: a rounded search pill, filter chips, rows of hotel and home photos with terracotta, red and orange tones, prices and ratings beneath" width="390" loading="lazy">
+      <figcaption><p class="label">2B</p><p class="source"><a href="https://apps.apple.com/us/app/airbnb/id401626263">Airbnb, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="pair" id="pair-3"><h2>Pair 3</h2><div class="row">
+    <figure class="card" id="img-03a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e8/ca/ee/e8caee25-4118-702c-c751-02a9ce6b8c66/iPhone_social_large_02.jpg/1290x2796bb.png" alt="Finch, store frame on pale sky blue: rounded dark-blue heading Build habits with friends by your side, a phone showing a forest scene with a grey bird and a pink bird, and a Goal Buddies list with three habit rows (drink water, stretch, eat veggies) and round check circles" width="390" loading="lazy">
+      <figcaption><p class="label">3A</p><p class="source"><a href="https://apps.apple.com/us/app/finch-self-care-pet/id1528595748">Finch, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-03b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c7/bd/6d/c7bd6d9f-e52e-7349-ce50-727cb9e65959/04_Apple_1242x2208.png/1290x2796bb.png" alt="Wealthfront, store frame on pale lavender-white: bold indigo heading The Wealthfront Portfolio with two check-mark lines, a phone showing a portfolio value of $316,897.50, a thin purple line chart and an allocation list in small type" width="390" loading="lazy">
+      <figcaption><p class="label">3B</p><p class="source"><a href="https://apps.apple.com/us/app/wealthfront-save-and-invest/id816020992">Wealthfront, App Store listing, screenshot 4</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="pair" id="pair-4"><h2>Pair 4</h2><div class="row">
+    <figure class="card" id="img-04a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2a/b8/98/2ab89876-ed27-710e-47fd-6201c14004e3/V2_iOS6.5_02.jpg/1290x2796bb.png" alt="Duolingo, lesson screen: a green progress bar, four white answer cards with a raised grey bottom edge showing tea, milk, cheese and juice illustrations, milk selected in light blue, a purple slab with the words fun, bite-sized lessons" width="390" loading="lazy">
+      <figcaption><p class="label">4A</p><p class="source"><a href="https://apps.apple.com/us/app/duolingo-learn-languages/id570060128">Duolingo, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-04b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/09/46/e7/0946e754-7c24-d440-c339-79a5a9dc636b/iOS_1284x2778_01.png/1290x2796bb.png" alt="Monzo, store frame on a coral red background: a phone showing a flat red balance card with 1,234.56, then a white activity list of payments with amounts at the right and a four-item tab bar" width="390" loading="lazy">
+      <figcaption><p class="label">4B</p><p class="source"><a href="https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659">Monzo, App Store listing, screenshot 1</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="pair" id="pair-5"><h2>Pair 5</h2><div class="row">
+    <figure class="card" id="img-05a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f4/a3/a7/f4a3a754-0bf3-b0fe-532a-7c21cc9e59fa/en-US-iphone-6.9-03.png/1290x2796bb.png" alt="Day One, store frame on a pale blue-grey background: dark heading More Than Words, a phone with a soft purple header, text tabs and a grid of dated photos of a skyline, a book and a coffee cup" width="390" loading="lazy">
+      <figcaption><p class="label">5A</p><p class="source"><a href="https://apps.apple.com/us/app/day-one-daily-journal-diary/id1044867788">Day One, App Store listing, screenshot 3</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-05b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c8/db/c4/c8dbc4a2-076f-5cee-b092-b399c870162e/US_MoneyMove_iPhone6.5__01.png/1290x2796bb.png" alt="Cash App, store frame in saturated bright green: large black headline The app for every money move, a phone with white cards for cash balance, savings and bitcoin, two black pill buttons" width="390" loading="lazy">
+      <figcaption><p class="label">5B</p><p class="source"><a href="https://apps.apple.com/us/app/cash-app/id711923939">Cash App, App Store listing, screenshot 1</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="pair" id="pair-6"><h2>Pair 6</h2><div class="row">
+    <figure class="card" id="img-06a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/ec/6b/29/ec6b2916-bb06-9bf9-19aa-db83f1137c87/fd8e8c3a-290b-4e97-81cf-5d714f5ebeca_5.5_Display_01.png/1290x2796bb.png" alt="TeuxDeux, store frame on near-white: a thin two-line heading Easy as paper, but more flexible, a phone with a plain white day list under an uppercase date heading, small square checkboxes, hairline row dividers and a flat purple bottom bar" width="390" loading="lazy">
+      <figcaption><p class="label">6A</p><p class="source"><a href="https://apps.apple.com/us/app/teuxdeux-daily-checklist-to-do/id384291782">TeuxDeux, App Store listing, screenshot 1</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-06b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/52/32/41/523241b2-24f6-565e-b2c3-e85cab79ec09/4_iphone_workspace.png/1290x2796bb.png" alt="Todoist, store frame on pale green: a small hand illustration, the heading A home for your team's tasks, a phone with a rounded profile chip, round icon buttons and white rounded list groups for Inbox, Today, Upcoming, projects and a team folder" width="390" loading="lazy">
+      <figcaption><p class="label">6B</p><p class="source"><a href="https://apps.apple.com/us/app/todoist-to-do-list-calendar/id572688855">Todoist, App Store listing, screenshot 4</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="pair" id="pair-7"><h2>Pair 7</h2><div class="row">
+    <figure class="card" id="img-07a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/e0/c5/52e0c588-54d4-7f85-d6a9-c6b7c29f6bea/IOS_-_6.5_-_S01_-_EN_-_US.png/1290x2796bb.png" alt="Spotify, store frame with a pink panel on a teal background: black capital headline Music, Podcasts and Audiobooks in one place, a dark phone home with green and coloured cover art tiles" width="390" loading="lazy">
+      <figcaption><p class="label">7A</p><p class="source"><a href="https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580">Spotify, App Store listing, screenshot 1</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-07b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4e/9c/7b/4e9c7b5a-4e44-af47-6389-1fce93ffc6de/NotionLabs_Notion_iOS-6.9_US_Screenshots_250924_01.png/1290x2796bb.png" alt="Notion, store frame in black and white on white: bold black headline Your life, beautifully organized, and a hand-drawn black line illustration of a woman typing on a laptop with three small blue strokes" width="390" loading="lazy">
+      <figcaption><p class="label">7B</p><p class="source"><a href="https://apps.apple.com/us/app/notion-notes-tasks-ai/id1232780281">Notion, App Store listing, screenshot 1</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="pair" id="pair-8"><h2>Pair 8</h2><div class="row">
+    <figure class="card" id="img-08a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9e/c0/df/9ec0df94-c84b-cc62-9ba0-ec474d09785b/Today_-_6.9_Mobile_-_App_Store_Screenshot.png/1290x2796bb.png" alt="Reuters, store frame on pale peach: a black sans-serif heading Be the first to know with breaking news in orange, a phone showing a news front page with a bold sans-serif headline about an eclipse, an eclipse photo and a five-item tab bar with orange icons" width="390" loading="lazy">
+      <figcaption><p class="label">8A</p><p class="source"><a href="https://apps.apple.com/us/app/reuters-breaking-world-news/id602660809">Reuters, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-08b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9d/8b/b5/9d8bb571-2dc9-be6d-afdb-2136ba4a7e3e/iPhone_Slide-2.png/1290x2796bb.png" alt="The Atlantic, store frame on pale pink-peach: a small red typewriter-style label, a serif heading Explore curated picks on politics, culture, and more, a phone showing an italic serif masthead, an illustrated tree on a hill and a serif article title with a byline" width="390" loading="lazy">
+      <figcaption><p class="label">8B</p><p class="source"><a href="https://apps.apple.com/us/app/the-atlantic-magazine/id397599894">The Atlantic, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="pair" id="pair-9"><h2>Pair 9</h2><div class="row">
+    <figure class="card" id="img-09a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/75/02/4175024b-516c-40d9-5527-f662e0fc47eb/2.png/1290x2796bb.png" alt="Headspace, store frame on yellow and orange waves: heading Your lifelong guide to better mental health and six rounded tiles (Meditate, Sleep, Breathe, Focus, Move, Mental Health) with flat drawn shapes and no photographs" width="390" loading="lazy">
+      <figcaption><p class="label">9A</p><p class="source"><a href="https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008">Headspace, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-09b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1c/36/f1/1c36f166-d25e-8f5e-b3ad-62cd13a81d80/screenshots.1.png/1290x2796bb.png" alt="Halide, store frame on black: a collage of photographs (sunset sea, a woman in a red top, seabirds, a night street), award laurels, the app icon and the words The number 1 app for natural shots" width="390" loading="lazy">
+      <figcaption><p class="label">9B</p><p class="source"><a href="https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368">Halide Mark III, App Store listing, screenshot 1</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="pair" id="pair-10"><h2>Pair 10</h2><div class="row">
+    <figure class="card" id="img-10a">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4b/fb/30/4bfb3044-2423-eaf5-2bca-cbe1ce13f851/46dfbfb5-3626-4d0a-9752-ad25cc245962_fake55.png/1290x2796bb.png" alt="Overcast, plain app screen on white with no frame or headline: a centred title, two rows of small episode cards, four round coloured playlist buttons, then a text list of podcasts with small square covers and grey chevrons" width="390" loading="lazy">
+      <figcaption><p class="label">10A</p><p class="source"><a href="https://apps.apple.com/us/app/overcast-podcast-app/id888422857">Overcast, App Store listing, screenshot 1</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+    <figure class="card" id="img-10b">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/1b/4f/401b4faa-3404-d98f-b7c1-0ee69b72b51c/2.png/1290x2796bb.png" alt="Pocket Casts, store frame on near-white: a short grey heading A folder for every kind of podcast, a phone showing a grid of twelve colourful podcast cover artworks in teal, yellow, red and blue, a mini player and a five-item tab bar" width="390" loading="lazy">
+      <figcaption><p class="label">10B</p><p class="source"><a href="https://apps.apple.com/us/app/pocket-casts-podcast-player/id414834813">Pocket Casts, App Store listing, screenshot 2</a> | viewed 2026-12-08</p></figcaption>
+    </figure>
+  </div></section>
+
+  <details class="key">
+    <summary>Team key (not for the client)</summary>
+    <p>Each pair isolates one axis. The pole picked is listed first. Full notes and image sources are in sources.md.</p>
+    <ol>
+      <li>1A airy / 1B dense</li>
+      <li>2A cool / 2B warm</li>
+      <li>3A playful / 3B serious</li>
+      <li>4A tactile / 4B flat</li>
+      <li>5A quiet / 5B loud</li>
+      <li>6A sharp / 6B rounded</li>
+      <li>7A colourful / 7B monochrome</li>
+      <li>8A utility type / 8B editorial type</li>
+      <li>9A illustrated / 9B photographic</li>
+      <li>10A minimal / 10B rich</li>
+    </ol>
+  </details>
+</main>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-29 Courier parcel - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="courier" data-screen="S-29" data-req="R-021 R-022 R-024 R-025 R-031 R-032 R-092 R-057 R-087 R-065 R-076 R-069 R-070 R-071 R-072">
+<!-- uses P-03 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<div class="phone">
+<header class="tb"><div class="tb-in"><a class="btn-dark" href="S-27.html#state-confirmed"><svg class="ic flip" aria-hidden="true" focusable="false"><use href="#i-arrow-left" /></svg><span data-copy="common.back" data-ar="رجوع">Back</span></a><div class="tb-right"><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button><a class="btn-dark" href="S-01.html#state-success"><span data-copy="common.signout" data-ar="تسجيل الخروج">Sign out</span></a></div></div></header>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="cpage cstack">
+<h1 data-copy="cp.title" data-ar="الطرد {id}" data-v-id="NE-070418" data-p="id">Parcel {id}</h1>
+<dl class="facts">
+<div><dt class="k" data-copy="cp.field.recipient" data-ar="المستلم">Recipient</dt><dd><b><bdi data-p="name">Mona Adel</bdi></b></dd></div>
+<div><dt class="k" data-copy="cp.field.address" data-ar="العنوان">Address</dt><dd><bdi data-p="address">12 Garden St, Building B7, Zone 2</bdi></dd></div>
+<div><dt class="k" data-copy="cp.field.phone" data-ar="الهاتف">Phone</dt><dd><bdi dir="ltr">+99 1 555 0142</bdi></dd></div>
+<div><dt class="k" data-copy="cp.field.cod" data-ar="المبلغ المطلوب تحصيله">Cash to collect</dt><dd class="bignum"><span data-copy="common.amount" data-ar="{amount} {currency}" data-v-amount="250.00" data-p="amount">{amount} {currency}</span></dd></div>
+</dl>
+<div class="outcomes" data-only>
+<a class="btn btn-primary btn-xl o" href="S-30.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="cp.outcome.delivered" data-ar="تم التسليم">Delivered</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;outcome=key:cp.outcome.absent"><span data-copy="cp.outcome.absent" data-ar="المستلم غائب">Recipient absent</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;outcome=key:cp.outcome.refused"><span data-copy="cp.outcome.refused" data-ar="رُفض الاستلام">Refused</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;outcome=key:cp.outcome.wrongAddress"><span data-copy="cp.outcome.wrongAddress" data-ar="العنوان خاطئ">Wrong address</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-other"><span data-copy="cp.outcome.other" data-ar="أخرى">Other</span></a>
+</div>
+</main></section>
+
+<section class="state" data-state="offline" data-base="default" id="state-offline" hidden><main class="cpage cstack">
+<h1 data-copy="cp.title" data-ar="الطرد {id}" data-v-id="NE-070418" data-p="id">Parcel {id}</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="cour.banner.offline" data-ar="لا يوجد اتصال. قائمتك محفوظة ويمكنك متابعة حفظ النتائج.">No connection. Your list is kept and you can keep saving outcomes.</span></p></div>
+<div class="outcomes">
+<a class="btn btn-primary btn-xl o" href="S-30.html#state-offline"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="cp.outcome.delivered" data-ar="تم التسليم">Delivered</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;outcome=key:cp.outcome.absent"><span data-copy="cp.outcome.absent" data-ar="المستلم غائب">Recipient absent</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;outcome=key:cp.outcome.refused"><span data-copy="cp.outcome.refused" data-ar="رُفض الاستلام">Refused</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;outcome=key:cp.outcome.wrongAddress"><span data-copy="cp.outcome.wrongAddress" data-ar="العنوان خاطئ">Wrong address</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-other"><span data-copy="cp.outcome.other" data-ar="أخرى">Other</span></a>
+</div>
+</main></section>
+
+<section class="state" data-state="non-cod" data-base="default" id="state-non-cod" hidden><main class="cpage cstack">
+<h1 data-copy="cp.title" data-ar="الطرد {id}" data-v-id="NE-070413" data-p="id">Parcel {id}</h1>
+<div class="outcomes">
+<a class="btn btn-primary btn-xl o" href="S-30.html#state-non-cod"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="cp.outcome.delivered" data-ar="تم التسليم">Delivered</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;outcome=key:cp.outcome.absent"><span data-copy="cp.outcome.absent" data-ar="المستلم غائب">Recipient absent</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;outcome=key:cp.outcome.refused"><span data-copy="cp.outcome.refused" data-ar="رُفض الاستلام">Refused</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;outcome=key:cp.outcome.wrongAddress"><span data-copy="cp.outcome.wrongAddress" data-ar="العنوان خاطئ">Wrong address</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-other"><span data-copy="cp.outcome.other" data-ar="أخرى">Other</span></a>
+</div>
+</main></section>
+
+<section class="state" data-state="success" data-base="default" id="state-success" hidden><main class="cpage cstack">
+<h1 data-copy="cp.title" data-ar="الطرد {id}" data-v-id="NE-070418" data-p="id">Parcel {id}</h1>
+<div class="sum"><p class="big-text" data-copy="cp.outcome.recorded" data-ar="النتيجة: {outcome} في {time}" data-v-outcome="key:cp.outcome.delivered" data-v-time="12:20" data-p="outcome">Outcome: {outcome} at {time}</p><p class="marks"><span class="chip chip-prov"><span data-copy="cour.row.notSent" data-ar="لم يُرسل">Not sent</span></span></p></div>
+<button type="button" class="btn btn-primary btn-lg" data-show="correcting"><span data-copy="cp.correct" data-ar="صحّح النتيجة">Correct outcome</span></button>
+</main></section>
+
+<section class="state" data-state="correcting" data-base="default" id="state-correcting" hidden><main class="cpage cstack">
+<h1 data-copy="cp.title" data-ar="الطرد {id}" data-v-id="NE-070418" data-p="id">Parcel {id}</h1>
+<p class="mode-note"><span data-copy="cp.correct" data-ar="صحّح النتيجة">Correct outcome</span></p>
+<div class="outcomes">
+<a class="btn btn-primary btn-xl o" href="S-30.html#state-correction"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="cp.outcome.delivered" data-ar="تم التسليم">Delivered</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;fix=1&amp;outcome=key:cp.outcome.absent"><span data-copy="cp.outcome.absent" data-ar="المستلم غائب">Recipient absent</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;fix=1&amp;outcome=key:cp.outcome.refused"><span data-copy="cp.outcome.refused" data-ar="رُفض الاستلام">Refused</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-absent&amp;fix=1&amp;outcome=key:cp.outcome.wrongAddress"><span data-copy="cp.outcome.wrongAddress" data-ar="العنوان خاطئ">Wrong address</span></a>
+<a class="btn btn-secondary btn-lg o" href="S-30.html#state-other&amp;fix=1"><span data-copy="cp.outcome.other" data-ar="أخرى">Other</span></a>
+</div>
+</main></section>
+
+<section class="state" data-state="attempt" id="state-attempt" hidden><main class="cpage cstack">
+<h1 data-copy="cp.title" data-ar="الطرد {id}" data-v-id="NE-070415">Parcel {id}</h1>
+<p class="mode-note"><b data-copy="cp.attempt" data-ar="محاولة التسليم رقم {n}" data-v-n="2">Delivery attempt {n}</b></p>
+<dl class="facts">
+<div><dt class="k" data-copy="cp.field.recipient" data-ar="المستلم">Recipient</dt><dd><b><bdi>Mahmoud Ali</bdi></b></dd></div>
+<div><dt class="k" data-copy="cp.field.address" data-ar="العنوان">Address</dt><dd><bdi>31 River Rd, Zone 3</bdi></dd></div>
+<div><dt class="k" data-copy="cp.field.phone" data-ar="الهاتف">Phone</dt><dd><bdi dir="ltr">+99 1 555 0142</bdi></dd></div>
+<div><dt class="k" data-copy="cp.field.cod" data-ar="المبلغ المطلوب تحصيله">Cash to collect</dt><dd class="bignum"><span data-copy="common.amount" data-ar="{amount} {currency}" data-v-amount="150.00">{amount} {currency}</span></dd></div>
+</dl>
+<div class="outcomes">
+<a class="btn btn-primary btn-xl" href="S-30.html#state-default&amp;id=NE-070415&amp;amount=150.00"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="cp.outcome.delivered" data-ar="تم التسليم">Delivered</span></a>
+<a class="btn btn-secondary btn-lg" href="S-30.html#state-absent&amp;id=NE-070415&amp;amount=150.00&amp;outcome=key:cp.outcome.absent"><span data-copy="cp.outcome.absent" data-ar="المستلم غائب">Recipient absent</span></a>
+<a class="btn btn-secondary btn-lg" href="S-30.html#state-absent&amp;id=NE-070415&amp;amount=150.00&amp;outcome=key:cp.outcome.refused"><span data-copy="cp.outcome.refused" data-ar="رُفض الاستلام">Refused</span></a>
+<a class="btn btn-secondary btn-lg" href="S-30.html#state-absent&amp;id=NE-070415&amp;amount=150.00&amp;outcome=key:cp.outcome.wrongAddress"><span data-copy="cp.outcome.wrongAddress" data-ar="العنوان خاطئ">Wrong address</span></a>
+<a class="btn btn-secondary btn-lg" href="S-30.html#state-other&amp;id=NE-070415"><span data-copy="cp.outcome.other" data-ar="أخرى">Other</span></a>
+</div>
+</main></section>
+
+<section class="state" data-state="carried" id="state-carried" hidden><main class="cpage cstack">
+<h1 data-copy="cp.title" data-ar="الطرد {id}" data-v-id="NE-070438">Parcel {id}</h1>
+<p class="mode-note"><b data-copy="cp.carried" data-ar="مُرحَّل من {date}" data-v-date="2026-12-04">Carried over from {date}</b></p>
+<dl class="facts">
+<div><dt class="k" data-copy="cp.field.recipient" data-ar="المستلم">Recipient</dt><dd><b><bdi>Rasha Kamel</bdi></b></dd></div>
+<div><dt class="k" data-copy="cp.field.address" data-ar="العنوان">Address</dt><dd><bdi>6 Cedar St, Zone 1</bdi></dd></div>
+<div><dt class="k" data-copy="cp.field.phone" data-ar="الهاتف">Phone</dt><dd><bdi dir="ltr">+99 1 555 0142</bdi></dd></div>
+<div><dt class="k" data-copy="cp.field.cod" data-ar="المبلغ المطلوب تحصيله">Cash to collect</dt><dd><b data-copy="cp.noCod" data-ar="لا يوجد مبلغ للتحصيل">No cash to collect</b></dd></div>
+</dl>
+<div class="outcomes">
+<a class="btn btn-primary btn-xl" href="S-30.html#state-non-cod&amp;id=NE-070438"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="cp.outcome.delivered" data-ar="تم التسليم">Delivered</span></a>
+<a class="btn btn-secondary btn-lg" href="S-30.html#state-absent&amp;id=NE-070438&amp;outcome=key:cp.outcome.absent"><span data-copy="cp.outcome.absent" data-ar="المستلم غائب">Recipient absent</span></a>
+<a class="btn btn-secondary btn-lg" href="S-30.html#state-absent&amp;id=NE-070438&amp;outcome=key:cp.outcome.refused"><span data-copy="cp.outcome.refused" data-ar="رُفض الاستلام">Refused</span></a>
+<a class="btn btn-secondary btn-lg" href="S-30.html#state-absent&amp;id=NE-070438&amp;outcome=key:cp.outcome.wrongAddress"><span data-copy="cp.outcome.wrongAddress" data-ar="العنوان خاطئ">Wrong address</span></a>
+<a class="btn btn-secondary btn-lg" href="S-30.html#state-other&amp;id=NE-070438"><span data-copy="cp.outcome.other" data-ar="أخرى">Other</span></a>
+</div>
+</main></section>
+
+<section class="state" data-state="day-closed" id="state-day-closed" hidden><main class="cpage cstack">
+<h1 data-copy="cp.title" data-ar="الطرد {id}" data-v-id="NE-070418">Parcel {id}</h1>
+<div class="sum"><p class="big-text" data-copy="cp.outcome.recorded" data-ar="النتيجة: {outcome} في {time}" data-v-outcome="key:cp.outcome.delivered" data-v-time="12:20">Outcome: {outcome} at {time}</p></div>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="cp.error.dayClosed" data-ar="أُغلق اليوم، فلا يمكن تغيير هذه النتيجة. راجع مديرك.">The day is closed, so this outcome cannot change. Ask your manager.</span></p></div>
+</main></section>
+
+<section class="state" data-state="error" data-base="default" id="state-error" hidden><main class="cpage cstack">
+<h1 data-copy="cp.title" data-ar="الطرد {id}" data-v-id="NE-070426" data-p="id">Parcel {id}</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="cp.error.reassigned" data-ar="لم يعد هذا الطرد لك. تمت إعادة إسناده. لا يمكنك تغييره.">This parcel is no longer yours. It was reassigned. You cannot change it.</span></p></div>
+</main></section>
+</div>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-29 states</strong></p><ul><li><a href="#state-default">default</a></li><li><a href="#state-offline">offline</a></li><li><a href="#state-non-cod">no cash</a></li><li><a href="#state-success">outcome recorded</a></li><li><a href="#state-correcting">correcting</a></li><li><a href="#state-attempt">new delivery attempt (variant R)</a></li><li><a href="#state-carried">carried over (variant K, Tarek)</a></li><li><a href="#state-day-closed">day closed, no correction</a></li><li><a href="#state-error">reassigned</a></li></ul><p class="mut">SIMULATED client, sample data. Parcel NE-070418, Omar Saleh. A parcel opened from the list passes its sample details in the address. Phone number is the same sample for every parcel. Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false,role={},P={},D=window.DICT||{'cp.outcome.delivered':['Delivered','تم التسليم'],'cp.outcome.absent':['Recipient absent','المستلم غائب'],'cp.outcome.refused':['Refused','رُفض الاستلام'],'cp.outcome.wrongAddress':['Wrong address','العنوان خاطئ']};
+var DEF={currency:'CUR',office:'07'},LTR={id:1,ids:1,time:1,n:1,m:1,office:1,date:1,start:1,end:1,limit:1,hours:1,minutes:1,seconds:1,kg:1,expected:1,handed:1,phoneExample:1};
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function pick(k){return D[k]?D[k][lang==='ar'?1:0]:k}
+function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function fill(t,el){t=t.replace(/\{amount\}\s\{currency\}/g,'<bdi class="money" dir="ltr">{amount} {currency}</bdi>').replace(/(\S+) \{(n|m|time|id|office|date)\}/g,'<span class="nw">$1 {$2}</span>');
+return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);if(v===null)v=DEF[k];if(v==null)return m;
+if(v.indexOf('key:')===0)return pick(v.slice(4));if(k==='amount'||k==='currency')return esc(v);
+return'<bdi'+(LTR[k]?' dir="ltr"':'')+' class="v-'+k+'">'+esc(v)+'</bdi>'})}
+function field(el){return/^(INPUT|TEXTAREA)$/.test(el.tagName)}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(field(el)){el.setAttribute('placeholder',t);return}
+if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+function reg(el){el.__en=field(el)?el.getAttribute('placeholder'):el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)}
+function set(el,k,v){el.setAttribute('data-v-'+k,v);render(el)}
+$$('.state[data-base]').forEach(function(s){var src=$('.state[data-state="'+s.getAttribute('data-base')+'"] main'),dst=$('main',s),ref=$('h1',dst).nextSibling,own=[].slice.call(dst.children);
+var k=$('.facts',src).cloneNode(true);if(s.getAttribute('data-state')==='non-cod'){k.lastElementChild.innerHTML='<dt class="k" data-copy="cp.field.cod" data-ar="المبلغ المطلوب تحصيله">Cash to collect</dt><dd><b data-copy="cp.noCod" data-ar="لا يوجد مبلغ للتحصيل">No cash to collect</b></dd>'}
+dst.insertBefore(k,(/offline|error/.test(s.getAttribute('data-state'))?own[2]:own[1])||null)});
+$$('[data-copy]').forEach(reg);
+/* D-96: one parcel table, same data as the S-27 list (SIMULATED) */
+var T={411:['Karim Fathy','4 Palm St, Zone 1','0111',''],412:['Hassan Nour','7 Canal Rd, Zone 2','0112','100.00'],413:['Dina Sami','18 Garden St, Zone 2','0113',''],414:['Aya Mostafa','2 Market Sq, Zone 1','0114',''],415:['Mahmoud Ali','31 River Rd, Zone 3','0115','150.00'],416:['Salma Ezz','9 Station St, Zone 1','0116',''],417:['Tamer Zaki','15 Olive Lane, Zone 3','0117','200.00'],418:['Mona Adel','12 Garden St, Building B7, Zone 2','0142','250.00'],419:['Rana Magdy','22 Bridge St, Zone 2','0119',''],420:['Ehab Rizk','5 Harbour Rd, Zone 3','0120','120.00'],425:['Noha Kamal','40 Garden St, Zone 2','0125','75.00'],426:['Waleed Amin','8 Mill St, Zone 1','0126',''],438:['Rasha Kamel','6 Cedar St, Zone 1','0138','']};
+function parcel(s,k){var p=T[k],f=$('.facts',s),h=$('h1',s);if(!p)return;set(h,'id','NE-070'+k);if(!f)return;var dd=$$('dd',f);dd[0].innerHTML='<b><bdi></bdi></b>';$('bdi',dd[0]).textContent=p[0];dd[1].innerHTML='<bdi></bdi>';$('bdi',dd[1]).textContent=p[1];dd[2].innerHTML='<bdi dir="ltr">+99 1 555 '+p[2]+'</bdi>';
+var c=f.children[3];c.innerHTML='<dt class="k" data-copy="cp.field.cod" data-ar="المبلغ المطلوب تحصيله">Cash to collect</dt>'+(p[3]?'<dd class="bignum"><span data-copy="common.amount" data-ar="{amount} {currency}" data-v-amount="'+p[3]+'">{amount} {currency}</span></dd>':'<dd><b data-copy="cp.noCod" data-ar="لا يوجد مبلغ للتحصيل">No cash to collect</b></dd>');$$('[data-copy]',c).forEach(reg)}
+$$('[data-p]',$('.state[data-state="error"]')).forEach(function(e){e.removeAttribute('data-p')});
+parcel($('.state[data-state="error"]'),'426');parcel($('.state[data-state="non-cod"]'),'413');parcel($('.state[data-state="attempt"]'),'415');parcel($('.state[data-state="carried"]'),'438');
+var FIXED=/^(error|attempt|carried|day-closed)$/;
+function keep(){return['done','hc','ls','nr','sent'].filter(function(k){return P[k]}).map(function(k){return'&'+k+'='+P[k]}).join('')}
+function links(){var key=(P.id||'').slice(-3);
+$$('.state').forEach(function(s){var n=s.getAttribute('data-state'),fixed=FIXED.test(n),k=fixed?{attempt:'415',carried:'438'}[n]:T[key]?key:n==='non-cod'?'413':'418';if(!k)return;if(!fixed)parcel(s,k);var p=T[k];
+$$('.outcomes a',s).forEach(function(a){if(a.__o==null)a.__o=a.getAttribute('href');var parts=a.__o.split('#'),t=parts[1]?parts[1].split('&'):['state-default'];t=t.filter(function(x){return!/^(id|amount|nocod)=/.test(x)});if(!p[3]&&t[0]==='state-default')t[0]='state-non-cod';
+a.__u=parts[0]+'#'+t.join('&')+'&id=NE-070'+k+(p[3]?'&amount='+p[3]:'&nocod=1')+keep();a.setAttribute('href',url(a.__u))})});
+var b=$('.tb a.btn-dark');b.__u='S-27.html'+(P.ls?'#state-'+P.ls+keep():P.done?'#state-recorded'+keep():'');b.setAttribute('href',url(b.__u))}
+function prov(){var p=$('.prov'),t=$('.tb');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+function show(n){var S=$$('.state');if(!S.some(function(s){return s.getAttribute('data-state')===n}))n='default';S.forEach(function(s){s.hidden=s.getAttribute('data-state')!==n});prov()}
+function hash(first){var st=null,ar=false;location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true;else{var i=x.indexOf('=');if(i>0)P[x.slice(0,i)]=decodeURIComponent(x.slice(i+1).replace(/\+/g,' '))}});
+var o=$('.state[data-state="success"] [data-copy="cp.outcome.recorded"]');if(P.outcome)set(o,'outcome',P.outcome);/* W-91: the same time per parcel as the unsent list on S-33 */var tm={411:'11:05',426:'11:45',412:'11:58',413:'12:08',414:'12:14',418:'12:20',415:'12:31',416:'12:40',419:'12:52',425:'13:03'};if(P.id)set(o,'time',tm[P.id.slice(-3)]||'09:02');if(P.sent)$$('.state[data-state="success"] .marks').forEach(function(m){m.hidden=true});
+if(ar&&lang!=='ar')setLang('ar');links();relink();if(st||first)show(st||'default')}
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-lang'))setLang(lang==='ar'?'en':'ar');else if(b.hasAttribute('data-show')){show(b.getAttribute('data-show'));scrollTo(0,0)}});
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

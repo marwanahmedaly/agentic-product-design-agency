@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-01" data-req="R-030 R-031 R-060 R-062 R-067 R-068 R-069 R-071 R-073 R-084">
+<!-- uses P-06 (language switch). Role comes from the account (D-fix-01): one product "Sign in" button; the three sample accounts live in the reviewer bar. No form element, no field values in any URL (W-102). Bilingual by the language switch; no Arabic sign-in strings exist in the deck beyond the language names (Q-21). -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-01 (sample data, illustrative). Sample sign-ins:</span>
+<a href="S-02.html">clerk Mona Hassan to S-02</a><a href="S-09.html">manager Samia Rashid to S-09</a><a href="S-15.html#state-confirm">courier Omar Saleh to S-15 (T1)</a>
+<span class="where">States:</span><a href="#state-default">default</a><a href="#state-loading">loading</a><a href="#state-error">error: wrong credentials</a><a href="#state-error-fields">error: fields empty</a><a href="#state-error-session">error: session ended</a><a href="#state-offline">offline</a><a href="#state-offline-courier">offline: courier with stored list</a><a href="#state-success">success after session ended</a><a href="index.html">index</a></div></div>
+<main class="signin-wrap">
+<div class="signin-brand"><span class="brand"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></span></div>
+<h1 data-copy="s01.title">Sign in</h1>
+
+<section data-state="loading" id="state-loading">
+<div class="card stack">
+<div class="lang-switch"><span class="opt is-selected" lang="en">English</span><span class="opt" lang="ar">العربية</span></div>
+<div class="field"><label for="n-load" data-copy="signin.name">Name</label><input class="input" id="n-load" value="Mona Hassan" disabled></div>
+<div class="field"><label for="p-load" data-copy="signin.password">Password</label><input class="input" id="p-load" type="password" disabled></div>
+<span class="btn btn-primary btn-block is-off" role="button" aria-disabled="true" aria-busy="true" tabindex="0"><span class="spinner" aria-hidden="true"></span><span data-copy="signin.loading">Signing in...</span></span>
+</div>
+</section>
+
+<section data-state="error-fields" id="state-error-fields">
+<div class="card stack">
+<div class="field"><label for="n-ef"><span data-copy="signin.name">Name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="n-ef" aria-invalid="true" aria-describedby="n-ef-err" autocomplete="username"><p class="err" id="n-ef-err" data-copy="signin.error.name_required">Enter your name.</p></div>
+<div class="field"><label for="p-ef"><span data-copy="signin.password">Password</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="p-ef" type="password" aria-invalid="true" aria-describedby="p-ef-err" autocomplete="current-password"><p class="err" id="p-ef-err" data-copy="signin.error.password_required">Enter your password.</p></div>
+<a class="btn btn-primary btn-block" href="S-02.html" data-copy="signin.button">Sign in</a>
+</div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="card stack">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="signin.error.wrong">Name or password is not right. Check both and try again.</p></div>
+<div class="field"><label for="n-err"><span data-copy="signin.name">Name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="n-err" value="Mona Hassan" autocomplete="username"></div>
+<div class="field"><label for="p-err"><span data-copy="signin.password">Password</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="p-err" type="password" autocomplete="current-password"></div>
+<a class="btn btn-primary btn-block" href="S-02.html" data-copy="signin.button">Sign in</a>
+</div>
+</section>
+
+<section data-state="error-session" id="state-error-session">
+<div class="card stack">
+<div class="alert alert-info" role="alert"><p data-copy-tpl="signin.error.session_ended">You were signed out after 15 minutes without activity. Sign in again.</p><p class="mb-0" data-copy="signin.session_ended.kept">Your typed work is kept. Sign in to carry on.</p></div>
+<div class="field"><label for="n-ses"><span data-copy="signin.name">Name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="n-ses" value="Mona Hassan" autocomplete="username"></div>
+<div class="field"><label for="p-ses"><span data-copy="signin.password">Password</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="p-ses" type="password" autocomplete="current-password"></div>
+<a class="btn btn-primary btn-block" href="#state-success" data-copy="signin.button">Sign in</a>
+</div>
+</section>
+
+<section data-state="offline" id="state-offline">
+<div class="card stack">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="signin.offline">Sign in needs a connection. Check your connection and try again.</p></div>
+<div class="field"><label for="n-off" data-copy="signin.name">Name</label><input class="input" id="n-off" value="Mona Hassan"></div>
+<div class="field"><label for="p-off" data-copy="signin.password">Password</label><input class="input" id="p-off" type="password"></div>
+<a class="btn btn-primary btn-block" href="S-01.html#state-default" data-copy="signin.button">Sign in</a>
+</div>
+</section>
+
+<section data-state="offline-courier" id="state-offline-courier">
+<div class="card stack">
+<div class="alert alert-info" role="status"><p class="mb-0" data-copy="signin.offline.courier_stored">No connection. Your list is stored on this phone, so you can carry on without signing in again.</p></div>
+<a class="btn btn-primary btn-block" href="S-15.html#state-offline" data-copy="courier.list.title">My parcels</a>
+</div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="card stack">
+<p class="alert alert-ok" role="status" data-copy="signin.returning">Signed in. Restoring your screen...</p>
+<a class="btn btn-primary btn-block" href="S-04.html#state-restored" data-copy="nav.register">Register parcel</a>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="card stack">
+<div class="lang-switch"><span class="sr-only" data-copy="signin.language">Language</span><a class="opt is-selected" href="#state-default" lang="en" aria-current="true" data-copy="signin.language.en">English</a><a class="opt" href="#state-default" lang="ar" data-copy="signin.language.ar">العربية</a></div>
+<p class="help" data-copy="signin.required">Both fields are required.</p>
+<div class="field"><label for="n-def"><span data-copy="signin.name">Name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="n-def" autocomplete="username" required aria-required="true"></div>
+<div class="field"><label for="p-def"><span data-copy="signin.password">Password</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="p-def" type="password" autocomplete="current-password" required aria-required="true"></div>
+<a class="btn btn-primary btn-block" href="S-02.html" data-copy="signin.button">Sign in</a>
+</div>
+</section>
+
+</main>
+</body>
+</html>

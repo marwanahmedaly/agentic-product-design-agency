@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نتيجة الطرد</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-18" data-req="R-019 R-020 R-021 R-023 R-025 R-029 R-030 R-031 R-032 R-033 R-058 R-059 R-063 R-064 R-065 R-067 R-068 R-069 R-075 R-077 R-079 R-084">
+<!-- Arabic twin of S-17 (P-06): nothing selected at opening, empty amount, "use the expected amount" control. Ids, amounts and phones are left-to-right islands; Western digits (Q-02); currency is the Arabic label of the same currency (W-113). Arabic copy not native-reviewed. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-18 Arabic twin of S-17 (sample data, illustrative), snapshot T2, parcel NE-204890, COD 50</span>
+<a href="#state-default">default (none chosen)</a><a href="#state-error">error: choose</a><a href="#state-delivered">delivered, empty amount</a><a href="#state-filled">amount filled</a><a href="#state-error-amount">error: amount required</a><a href="#state-difference">amount differs</a><a href="#state-error-difference">error: confirm difference</a><a href="#state-difference-ok">difference confirmed</a><a href="#state-absent">absent</a><a href="#state-loading">loading</a><a href="#state-offline">offline T2b</a><a href="#state-success">success</a><a href="#state-done">done parcel</a><a href="#state-error-closed">error: day closed</a><a href="S-17.html">English (S-17)</a><a href="index.html">index</a></div></div>
+<header class="appbar"><div class="appbar-in"><a href="S-16.html"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-copy="s18.back">رجوع</span></a><h1 data-copy="s18.title">نتيجة الطرد</h1></div></header>
+<main class="phone-body">
+
+<section data-state="error" id="state-error">
+<div class="page phone stack">
+<div class="alert alert-error" role="alert" id="e-choose"><p class="head mb-0" data-copy="s18.error.choose">اختر نتيجة واحدة أولًا.</p></div>
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><span class="addr">8 شارع العينة، المنطقة 1</span><p class="mb-0 mt-2"><span class="ltr">0000 000 0000</span></p><p class="mb-0 strong" data-copy-tpl="s18.cod_label">الدفع عند التسليم: <span class="ltr">50 ج.م</span></p></div>
+<fieldset aria-describedby="e-choose"><legend data-copy="s18.group_label">النتيجة</legend><div class="outcome-grid">
+<a class="opt" href="#state-delivered" data-copy="s18.delivered">تم التسليم</a><a class="opt" href="#state-absent" data-copy="s18.absent">المستلم غائب</a><a class="opt" href="#state-absent" data-copy="s18.refused">رفض الاستلام</a><a class="opt" href="#state-absent" data-copy="s18.wrong_address">العنوان خاطئ</a></div></fieldset>
+<span class="btn btn-primary btn-block is-off" role="button" aria-disabled="true" tabindex="0" data-copy="s18.save">حفظ النتيجة</span>
+</div>
+</section>
+
+<section data-state="delivered" id="state-delivered">
+<div class="page phone stack">
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><span class="addr">8 شارع العينة، المنطقة 1</span><p class="mb-0 mt-2"><span class="ltr">0000 000 0000</span></p><p class="mb-0 strong" data-copy-tpl="s18.cod_label">الدفع عند التسليم: <span class="ltr">50 ج.م</span></p></div>
+<fieldset><legend data-copy="s18.group_label">النتيجة</legend><div class="outcome-grid">
+<a class="opt is-selected" aria-current="true" href="#state-delivered" data-copy="s18.delivered">تم التسليم</a><a class="opt" href="#state-absent" data-copy="s18.absent">المستلم غائب</a><a class="opt" href="#state-absent" data-copy="s18.refused">رفض الاستلام</a><a class="opt" href="#state-absent" data-copy="s18.wrong_address">العنوان خاطئ</a></div></fieldset>
+<div class="field"><label for="amt-delivered"><span data-copy-tpl="s18.amount">المبلغ المحصّل (ج.م)</span> <span class="req" data-copy="form.required_marker">*</span></label>
+<input class="input" id="amt-delivered" inputmode="numeric" dir="ltr" autocomplete="off" required aria-required="true">
+<p class="expected mt-2" data-copy-tpl="s18.expected">المبلغ المطلوب: <span class="ltr">50 ج.م</span></p>
+<a class="btn btn-quiet" href="#state-filled" data-copy="s18.use_expected">استخدم المبلغ المطلوب</a></div>
+<a class="btn btn-primary btn-block" href="#state-error-amount" data-copy="s18.save">حفظ النتيجة</a>
+</div>
+</section>
+
+<section data-state="filled" id="state-filled">
+<div class="page phone stack">
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><span class="addr">8 شارع العينة، المنطقة 1</span><p class="mb-0 mt-2"><span class="ltr">0000 000 0000</span></p><p class="mb-0 strong" data-copy-tpl="s18.cod_label">الدفع عند التسليم: <span class="ltr">50 ج.م</span></p></div>
+<fieldset><legend data-copy="s18.group_label">النتيجة</legend><div class="outcome-grid">
+<a class="opt is-selected" aria-current="true" href="#state-delivered" data-copy="s18.delivered">تم التسليم</a><a class="opt" href="#state-absent" data-copy="s18.absent">المستلم غائب</a><a class="opt" href="#state-absent" data-copy="s18.refused">رفض الاستلام</a><a class="opt" href="#state-absent" data-copy="s18.wrong_address">العنوان خاطئ</a></div></fieldset>
+<div class="field"><label for="amt-filled"><span data-copy-tpl="s18.amount">المبلغ المحصّل (ج.م)</span> <span class="req" data-copy="form.required_marker">*</span></label>
+<input class="input" id="amt-filled" inputmode="numeric" dir="ltr" autocomplete="off" required aria-required="true" value="50">
+<p class="expected mt-2" data-copy-tpl="s18.expected">المبلغ المطلوب: <span class="ltr">50 ج.م</span></p>
+<a class="btn btn-quiet" href="#state-difference" data-copy="s18.use_expected">استخدم المبلغ المطلوب</a></div>
+<a class="btn btn-primary btn-block" href="S-16.html#state-success" data-copy="s18.save">حفظ النتيجة</a>
+</div>
+</section>
+
+<section data-state="error-amount" id="state-error-amount">
+<div class="page phone stack">
+<div class="alert alert-error" role="alert" id="e-amount"><p class="head mb-0" data-copy="s18.error.amount_required">اكتب المبلغ الذي حصّلته. الطرد المدفوع عند التسليم يحتاج إلى مبلغ.</p></div>
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><p class="mb-0 strong mt-2" data-copy-tpl="s18.cod_label">الدفع عند التسليم: <span class="ltr">50 ج.م</span></p></div>
+<fieldset><legend data-copy="s18.group_label">النتيجة</legend><div class="outcome-grid">
+<a class="opt is-selected" aria-current="true" href="#state-delivered" data-copy="s18.delivered">تم التسليم</a><a class="opt" href="#state-absent" data-copy="s18.absent">المستلم غائب</a><a class="opt" href="#state-absent" data-copy="s18.refused">رفض الاستلام</a><a class="opt" href="#state-absent" data-copy="s18.wrong_address">العنوان خاطئ</a></div></fieldset>
+<div class="field">
+<label for="amt-error"><span data-copy-tpl="s18.amount">المبلغ المحصّل (ج.م)</span> <span class="req" data-copy="form.required_marker">*</span></label>
+<input class="input" id="amt-error" inputmode="numeric" dir="ltr" autocomplete="off" required aria-required="true" aria-invalid="true" aria-describedby="e-amount">
+<p class="expected mt-2" data-copy-tpl="s18.expected">المبلغ المطلوب: <span class="ltr">50 ج.م</span></p>
+<a class="btn btn-quiet" href="#state-filled" data-copy="s18.use_expected">استخدم المبلغ المطلوب</a></div>
+<a class="btn btn-primary btn-block" href="#state-error-amount" data-copy="s18.save">حفظ النتيجة</a>
+</div>
+</section>
+
+<section data-state="error-difference" id="state-error-difference">
+<div class="page phone stack">
+<div class="alert alert-error" role="alert" id="e-diff"><p class="head mb-0" data-copy="s18.error.difference_unconfirmed">أكّد المبلغ المختلف قبل الحفظ.</p></div>
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><p class="mb-0 strong mt-2" data-copy-tpl="s18.cod_label">الدفع عند التسليم: <span class="ltr">50 ج.م</span></p></div>
+<div class="field">
+<label for="amt-diff-e"><span data-copy-tpl="s18.amount">المبلغ المحصّل (ج.م)</span> <span class="req" data-copy="form.required_marker">*</span></label>
+<input class="input" id="amt-diff-e" inputmode="numeric" dir="ltr" required aria-required="true" value="40">
+<p class="expected mt-2" data-copy-tpl="s18.expected">المبلغ المطلوب: <span class="ltr">50 ج.م</span></p></div>
+<div class="alert alert-error"><p data-copy-tpl="s18.difference.confirm">المبلغ يختلف عن المطلوب بمقدار <span class="ltr">10</span>. أكّد أنه صحيح.</p>
+<a class="opt is-check" aria-describedby="e-diff" href="#state-difference-ok" data-copy-tpl="s18.difference.tick">نعم، حصّلت <span class="ltr">40 ج.م</span></a></div>
+<a class="btn btn-primary btn-block" href="#state-error-difference" data-copy="s18.save">حفظ النتيجة</a>
+</div>
+</section>
+
+<section data-state="difference" id="state-difference">
+<div class="page phone stack">
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><p class="mb-0 strong mt-2" data-copy-tpl="s18.cod_label">الدفع عند التسليم: <span class="ltr">50 ج.م</span></p></div>
+<div class="field">
+<label for="amt-diff"><span data-copy-tpl="s18.amount">المبلغ المحصّل (ج.م)</span> <span class="req" data-copy="form.required_marker">*</span></label>
+<input class="input" id="amt-diff" inputmode="numeric" dir="ltr" required aria-required="true" value="40">
+<p class="expected mt-2" data-copy-tpl="s18.expected">المبلغ المطلوب: <span class="ltr">50 ج.م</span></p></div>
+<div class="alert alert-error"><p data-copy-tpl="s18.difference.confirm">المبلغ يختلف عن المطلوب بمقدار <span class="ltr">10</span>. أكّد أنه صحيح.</p>
+<a class="opt is-check" href="#state-difference-ok" data-copy-tpl="s18.difference.tick">نعم، حصّلت <span class="ltr">40 ج.م</span></a></div>
+<a class="btn btn-primary btn-block" href="#state-error-difference" data-copy="s18.save">حفظ النتيجة</a>
+</div>
+</section>
+
+<section data-state="difference-ok" id="state-difference-ok">
+<div class="page phone stack">
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><p class="mb-0 strong mt-2" data-copy-tpl="s18.cod_label">الدفع عند التسليم: <span class="ltr">50 ج.م</span></p></div>
+<div class="field">
+<label for="amt-diff-ok"><span data-copy-tpl="s18.amount">المبلغ المحصّل (ج.م)</span> <span class="req" data-copy="form.required_marker">*</span></label>
+<input class="input" id="amt-diff-ok" inputmode="numeric" dir="ltr" required aria-required="true" value="40">
+<p class="expected mt-2" data-copy-tpl="s18.expected">المبلغ المطلوب: <span class="ltr">50 ج.م</span></p></div>
+<div class="alert alert-error"><p data-copy-tpl="s18.difference.confirm">المبلغ يختلف عن المطلوب بمقدار <span class="ltr">10</span>. أكّد أنه صحيح.</p>
+<a class="opt is-selected is-check" aria-current="true" href="#state-difference" data-copy-tpl="s18.difference.tick">نعم، حصّلت <span class="ltr">40 ج.م</span></a></div>
+<a class="btn btn-primary btn-block" href="S-16.html#state-success" data-copy="s18.save">حفظ النتيجة</a>
+</div>
+</section>
+
+<section data-state="absent" id="state-absent">
+<div class="page phone stack">
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><span class="addr">8 شارع العينة، المنطقة 1</span></div>
+<fieldset><legend data-copy="s18.group_label">النتيجة</legend><div class="outcome-grid">
+<a class="opt" href="#state-delivered" data-copy="s18.delivered">تم التسليم</a><a class="opt is-selected" aria-current="true" href="#state-absent" data-copy="s18.absent">المستلم غائب</a><a class="opt" href="#state-absent" data-copy="s18.refused">رفض الاستلام</a><a class="opt" href="#state-absent" data-copy="s18.wrong_address">العنوان خاطئ</a></div></fieldset>
+<div class="field"><label for="note-absent" data-copy="s18.note">ملاحظة (اختياري)</label><textarea class="input" id="note-absent" maxlength="140"></textarea><p class="help" data-copy="s18.note.hint">حتى 140 حرفًا</p></div>
+<a class="btn btn-primary btn-block" href="S-16.html#state-success" data-copy="s18.save">حفظ النتيجة</a>
+</div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<div class="page phone stack">
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span></div>
+<span class="btn btn-primary btn-block is-off" role="button" aria-disabled="true" aria-busy="true" tabindex="0"><span class="spinner" aria-hidden="true"></span><span data-copy="s18.loading">جارٍ الحفظ...</span></span>
+</div>
+</section>
+
+<section data-state="offline" id="state-offline">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="s16.offline">بلا اتصال. قائمتك محفوظة على هذا الهاتف.</span><span data-copy-tpl="s16.pending">2 بانتظار الإرسال</span></div></div>
+<div class="page phone stack">
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><p class="mb-0 mt-2"><span class="chip ok" data-copy="s18.delivered">تم التسليم</span></p></div>
+<p class="alert alert-ok" role="status" data-copy="s18.saved_offline">حُفظت على هذا الهاتف وستُرسل عند عودة الاتصال.</p>
+<a class="btn btn-primary btn-block" href="S-16.html#state-success" data-copy="s18.back">رجوع</a>
+</div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="page phone stack">
+<p class="alert alert-ok" role="status" data-copy="s18.success">تم حفظ النتيجة.</p>
+<a class="btn btn-primary btn-block" href="S-16.html#state-success" data-copy="s16.title">طرودي</a>
+</div>
+</section>
+
+<section data-state="error-closed" id="state-error-closed">
+<div class="page phone stack">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="s18.error.closed">تم إغلاق هذا اليوم ولا يمكن تغيير النتيجة. اسأل مدير المكتب.</p></div>
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204880</span></h2><span class="name">شريف عادل</span><p class="mb-0 mt-2"><span class="chip ok" data-copy="s18.delivered">تم التسليم</span></p></div>
+<a class="btn btn-quiet btn-block" href="S-16.html" data-copy="s18.back">رجوع</a>
+</div>
+</section>
+
+<section data-state="done" id="state-done">
+<div class="page phone stack">
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204880</span></h2><span class="name">شريف عادل</span><span class="addr">22 شارع العينة، المنطقة 3</span><p class="mb-0 strong mt-2" data-copy-tpl="s18.cod_label">الدفع عند التسليم: <span class="ltr">350 ج.م</span></p></div>
+<fieldset><legend data-copy="s18.group_label">النتيجة</legend><div class="outcome-grid">
+<a class="opt is-selected" aria-current="true" href="#state-done" data-copy="s18.delivered">تم التسليم</a><a class="opt" href="#state-absent" data-copy="s18.absent">المستلم غائب</a><a class="opt" href="#state-absent" data-copy="s18.refused">رفض الاستلام</a><a class="opt" href="#state-absent" data-copy="s18.wrong_address">العنوان خاطئ</a></div></fieldset>
+<div class="field">
+<label for="amt-done"><span data-copy-tpl="s18.amount">المبلغ المحصّل (ج.م)</span> <span class="req" data-copy="form.required_marker">*</span></label>
+<input class="input" id="amt-done" inputmode="numeric" dir="ltr" required aria-required="true" value="300">
+<p class="expected mt-2" data-copy-tpl="s18.expected">المبلغ المطلوب: <span class="ltr">350 ج.م</span></p></div>
+<div class="alert alert-error"><p data-copy-tpl="s18.difference.confirm">المبلغ يختلف عن المطلوب بمقدار <span class="ltr">50</span>. أكّد أنه صحيح.</p>
+<a class="opt is-selected is-check" aria-current="true" href="#state-done" data-copy-tpl="s18.difference.tick">نعم، حصّلت <span class="ltr">300 ج.م</span></a></div>
+<a class="btn btn-primary btn-block" href="S-16.html#state-success" data-copy="s18.save">حفظ النتيجة</a>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="page phone stack">
+<div class="card tight"><h2 data-copy-tpl="s18.parcel">الطرد <span class="ltr">NE-204890</span></h2><span class="name">طارق زكي</span><span class="addr">8 شارع العينة، المنطقة 1</span><p class="mb-0 mt-2"><span class="ltr">0000 000 0000</span></p><p class="mb-0 strong" data-copy-tpl="s18.cod_label">الدفع عند التسليم: <span class="ltr">50 ج.م</span></p></div>
+<fieldset><legend data-copy="s18.group_label">النتيجة</legend><div class="outcome-grid">
+<a class="opt" href="#state-delivered" data-copy="s18.delivered">تم التسليم</a><a class="opt" href="#state-absent" data-copy="s18.absent">المستلم غائب</a><a class="opt" href="#state-absent" data-copy="s18.refused">رفض الاستلام</a><a class="opt" href="#state-absent" data-copy="s18.wrong_address">العنوان خاطئ</a></div></fieldset>
+<a class="btn btn-primary btn-block" href="#state-error" data-copy="s18.save">حفظ النتيجة</a>
+</div>
+</section>
+
+</main>
+</body>
+</html>

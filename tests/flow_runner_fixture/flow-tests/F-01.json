@@ -1,0 +1,7 @@
+{"flow":"F-01","title":"CLEAN: add a title-only task","start":"mockups/S-01.html","steps":[
+ {"do":"click","copy":"today.add","expect":{"screen":"S-02","state":"default","visible":["add.title_label"]}},
+ {"do":"type","copy":"add.title_field","text":"Buy milk"},
+ {"do":"click","copy":"add.save","expect":{"screen":"S-01","state":"success","visible":["add.saved"],"text":"Buy milk"}},
+ {"do":"go","url":"mockups/S-01.html"},
+ {"do":"click","copy":"row.tick_ok","expect":{"screen":"S-01","noScroll":true,"text":"Ticked"}}],
+ "fold":[{"url":"mockups/S-01.html","size":[375,812],"visible":["today.heading","today.add"]}]}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-04 Unsupported browser - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-screen="S-04" data-req="R-082 R-069 R-070 R-072 R-079">
+<!-- uses P-08. Shown before sign-in. No action button by design. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<header class="auth" style="padding-bottom:0"><div class="auth-top"><span class="brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect class="wm-bg" width="40" height="40" rx="10" /><path class="wm-wave" d="M7 24c4.2-7 8.4-7 12.6 0s8.4 7 12.6 0" /><circle class="wm-dot" cx="29.5" cy="12" r="3.6" /></svg><span class="brand-name" data-copy="signin.brand" data-ar="Nile Express">Nile Express</span></span><button type="button" class="btn btn-secondary" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button></div></header>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="auth stack" style="padding-top:0">
+<h1 data-copy="browser.title" data-ar="هذا المتصفح غير مدعوم">This browser is not supported</h1>
+<div class="alert alert-warn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.warning" data-ar="تنبيه">Warning</span> <span data-copy="browser.body" data-ar="أنت تستخدم {browser}. قد لا يعمل Nile Express فيه بشكل صحيح." data-v-browser="Internet Explorer 11">You are using {browser}. Nile Express may not work correctly in it.</span></p></div>
+<p data-copy="browser.supported" data-ar="المدعوم: الإصدار الحالي والسابق من Chrome وEdge وFirefox على الحاسوب. وعلى الهاتف: المتصفح الافتراضي أو Chrome.">Supported: the current and previous versions of Chrome, Edge and Firefox on a computer. On a phone: the default browser or Chrome.</p>
+<p><b data-copy="browser.next" data-ar="افتح هذه الصفحة في متصفح مدعوم.">Open this page in a supported browser.</b></p>
+</main></section>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-04 states</strong></p><ul><li><a href="#state-default">default</a></li></ul><p class="mut">SIMULATED client. The browser name is a sample. The supported list is a provisional default (Q-18). The first language follows the browser language. Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false;
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);return v==null?m:'<bdi dir="ltr">'+v+'</bdi>'})}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+$$('[data-copy]').forEach(function(el){el.__en=el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)});
+function prov(){var p=$('.prov'),t=$('header.auth');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov()}
+var t=location.hash.slice(1).split('&');if(t.indexOf('client')>-1)d.body.classList.add('client');
+if(t.indexOf('ar')>-1||/^ar/i.test(navigator.language||''))setLang('ar');
+d.addEventListener('click',function(e){if(e.target.closest('[data-lang]'))setLang(lang==='ar'?'en':'ar')});
+})();
+</script>
+</body>
+</html>

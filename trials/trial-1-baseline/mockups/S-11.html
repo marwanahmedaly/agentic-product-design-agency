@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courier day view</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-11" data-req="R-014 R-015 R-018 R-032 R-039 R-061 R-067 R-068 R-069 R-071 R-075 R-077 R-081 R-082 R-083">
+<!-- uses P-02, P-05. Snapshot T2 13:00: Omar 8 as 3/3/2, Ahmed 6 as 2/4/0, Karim 6 as 4/2/0. After the move of NE-204894: Ahmed 5 (2/3/0), Karim 7 (4/3/0). No charts. Collapsible rows are details without overflow clipping (A11Y-02). -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-11 (sample data, illustrative), snapshot T2 13:00, manager Samia Rashid</span>
+<a href="#state-default">default (before move)</a><a href="#state-success">success (after move)</a><a href="#state-empty">empty: office</a><a href="#state-empty-courier">empty: one courier</a><a href="#state-loading">loading</a><a href="#state-error">error</a><a href="#state-permission-denied">permission denied</a><a href="index.html">index</a>
+<span class="note">Prototype limit: every "Move" opens the S-10 sample parcel NE-204894.</span></div></div>
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" aria-current="page" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page">
+<h1 data-copy="s11.title">Courier day view</h1>
+
+<section data-state="empty" id="state-empty">
+<div class="card stack"><p class="mb-0" data-copy="dayview.empty_office">No parcels are assigned yet today. Assign parcels to start.</p>
+<a class="btn btn-primary" href="S-09.html" data-copy="dayview.assign_more">Assign more</a></div>
+</section>
+
+<section data-state="empty-courier" id="state-empty-courier">
+<div class="card"><p class="mb-0" data-copy-tpl="dayview.empty">Nothing assigned to Karim Wael.</p></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="dayview.loading">Loading couriers...</span></p>
+<div aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="alert alert-error" role="alert"><p class="head" data-copy="dayview.error">The list did not load. Check the connection, then retry.</p>
+<a class="btn btn-primary" href="S-11.html#state-default" data-copy="dayview.retry">Retry</a></div>
+</section>
+
+<section data-state="permission-denied" id="state-permission-denied">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="dayview.denied">You do not have access to this page. Ask your office manager.</p></div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="stack">
+<div class="alert alert-ok" role="status"><p class="mb-0" data-copy-tpl="dayview.move.success">NE-204894 moved to Karim Wael.</p><p class="mb-0" data-copy-tpl="reassign.counts">Ahmed Nabil now 5. Karim Wael now 7.</p></div>
+<ul class="list">
+<li><details class="courier"><summary><span class="grow"><span class="name">Omar Saleh</span><span class="muted" data-copy-tpl="dayview.count">8 parcels</span><span class="muted small" data-copy-tpl="dayview.split">Delivered 3. Out for delivery 3. Not delivered 2.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary></details></li>
+<li><details class="courier"><summary><span class="grow"><span class="name">Ahmed Nabil</span><span class="muted" data-copy-tpl="dayview.count">5 parcels</span><span class="muted small" data-copy-tpl="dayview.split">Delivered 2. Out for delivery 3. Not delivered 0.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary></details></li>
+<li><details class="courier" open><summary><span class="grow"><span class="name">Karim Wael</span><span class="muted" data-copy-tpl="dayview.count">7 parcels</span><span class="muted small" data-copy-tpl="dayview.split">Delivered 4. Out for delivery 3. Not delivered 0.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+<ul class="inner">
+<li class="item is-selected"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204894</a><span class="name">Rania Saeed</span><span class="chips"><span class="chip prog" data-copy="dayview.status.out_for_delivery">Out for delivery</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 13:02</span></span><a class="btn btn-quiet" href="S-10.html"><span data-copy="dayview.move">Move</span><span class="sr-only"> NE-204894</span></a></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204895</a><span class="name">Khaled Nour</span><span class="chips"><span class="chip prog" data-copy="dayview.status.out_for_delivery">Out for delivery</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 08:50</span></span><a class="btn btn-quiet" href="S-10.html"><span data-copy="dayview.move">Move</span><span class="sr-only"> NE-204895</span></a></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204854</a><span class="name">Salma Gaber</span><span class="chips"><span class="chip prog" data-copy="dayview.status.out_for_delivery">Out for delivery</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 08:50</span></span><a class="btn btn-quiet" href="S-10.html"><span data-copy="dayview.move">Move</span><span class="sr-only"> NE-204854</span></a></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204850</a><span class="name">Hana Lotfy</span><span class="chips"><span class="chip ok" data-copy="dayview.status.delivered">Delivered</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 09:40</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204851</a><span class="name">Walid Sami</span><span class="chips"><span class="chip ok" data-copy="dayview.status.delivered">Delivered</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 10:15</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204852</a><span class="name">Reem Yehia</span><span class="chips"><span class="chip ok" data-copy="dayview.status.delivered">Delivered</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 11:05</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204853</a><span class="name">Adham Fathy</span><span class="chips"><span class="chip ok" data-copy="dayview.status.delivered">Delivered</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 11:45</span></span></li>
+</ul></details></li>
+</ul>
+<div class="actions"><a class="btn btn-primary" href="S-09.html" data-copy="dayview.assign_more">Assign more</a><a class="btn btn-quiet" href="S-07.html#state-manager" data-copy="dayview.handover_link">Hand over to courier</a></div>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="stack">
+<ul class="list">
+<li><details class="courier"><summary><span class="grow"><span class="name">Omar Saleh</span><span class="muted" data-copy-tpl="dayview.count">8 parcels</span><span class="muted small" data-copy-tpl="dayview.split">Delivered 3. Out for delivery 3. Not delivered 2.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary></details></li>
+<li><details class="courier" open><summary><span class="grow"><span class="name">Ahmed Nabil</span><span class="muted" data-copy-tpl="dayview.count">6 parcels</span><span class="muted small" data-copy-tpl="dayview.split">Delivered 2. Out for delivery 4. Not delivered 0.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+<ul class="inner">
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204894</a><span class="name">Rania Saeed</span><span class="chips"><span class="chip prog" data-copy="dayview.status.out_for_delivery">Out for delivery</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 08:50</span></span><a class="btn btn-quiet" href="S-10.html"><span data-copy="dayview.move">Move</span><span class="sr-only"> NE-204894</span></a></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204893</a><span class="name">Laila Hosny</span><span class="chips"><span class="chip prog" data-copy="dayview.status.out_for_delivery">Out for delivery</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 08:50</span></span><a class="btn btn-quiet" href="S-10.html"><span data-copy="dayview.move">Move</span><span class="sr-only"> NE-204893</span></a></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204862</a><span class="name">Hoda Farid</span><span class="chips"><span class="chip prog" data-copy="dayview.status.out_for_delivery">Out for delivery</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 08:50</span></span><a class="btn btn-quiet" href="S-10.html"><span data-copy="dayview.move">Move</span><span class="sr-only"> NE-204862</span></a></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204863</a><span class="name">Magdy Ezzat</span><span class="chips"><span class="chip prog" data-copy="dayview.status.out_for_delivery">Out for delivery</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 08:50</span></span><a class="btn btn-quiet" href="S-10.html"><span data-copy="dayview.move">Move</span><span class="sr-only"> NE-204863</span></a></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204860</a><span class="name">Amira Saad</span><span class="chips"><span class="chip ok" data-copy="dayview.status.delivered">Delivered</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 09:55</span></span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204861</a><span class="name">Bassem Taha</span><span class="chips"><span class="chip ok" data-copy="dayview.status.delivered">Delivered</span></span><span class="muted small" data-copy-tpl="dayview.updated">Last status 10:30</span></span></li>
+</ul></details></li>
+<li><details class="courier"><summary><span class="grow"><span class="name">Karim Wael</span><span class="muted" data-copy-tpl="dayview.count">6 parcels</span><span class="muted small" data-copy-tpl="dayview.split">Delivered 4. Out for delivery 2. Not delivered 0.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary></details></li>
+</ul>
+<div class="actions"><a class="btn btn-primary" href="S-09.html" data-copy="dayview.assign_more">Assign more</a><a class="btn btn-quiet" href="S-07.html#state-manager" data-copy="dayview.handover_link">Hand over to courier</a></div>
+</div>
+</section>
+
+</main></div></div>
+</body>
+</html>

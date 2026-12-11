@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home</title>
+<link rel="stylesheet" href="../design-system/tokens.css"><style>body{color:var(--color-text);background:var(--color-bg)}a.btn{background:var(--color-primary);color:var(--color-on-primary);min-height:var(--tap-min)}</style></head>
+<body data-screen="S-01" data-req="R-001 R-002">
+<nav><a href="#state-default">default</a> <a href="#state-empty">empty</a> <a href="#state-loading">loading</a> <a href="#state-error">error</a></nav>
+<section data-state="default" id="state-default"><main><h1 data-copy="home.title">Your appointments</h1><a class="btn" href="S-02.html" data-copy="home.book">Book appointment</a></main></section>
+<section data-state="empty" id="state-empty"><main><h1>Your appointments</h1><p data-copy="home.empty">No appointments yet. Book your first one.</p></main></section>
+<section data-state="loading" id="state-loading"><main><h1>Your appointments</h1><p aria-live="polite">Loading</p></main></section>
+<section data-state="error" id="state-error"><main><h1>Your appointments</h1><p role="alert">Something went wrong</p></main></section>
+</body></html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طرودي</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-16" data-req="R-018 R-024 R-025 R-026 R-027 R-030 R-031 R-059 R-058 R-052 R-067 R-068 R-069 R-075 R-077 R-084">
+<!-- Arabic twin of S-15 (P-06: mirrored layout, logical properties, ids/phones/amounts isolated left-to-right). Links to S-19 and S-20 lead to English screens (Q-21). Arabic copy not native-reviewed. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-16 Arabic twin of S-15 (sample data, illustrative). Default T2, offline T2b, confirm T1. S-19 and S-20 are English only (Q-21)</span>
+<a href="#state-default">default T2</a><a href="#state-empty">empty</a><a href="#state-loading">loading</a><a href="#state-error">error</a><a href="#state-offline">offline T2b</a><a href="#state-success">success after an outcome</a><a href="#state-confirm">T1 confirm banner</a><a href="S-15.html">English (S-15)</a><a href="index.html">index</a></div></div>
+<header class="appbar"><div class="appbar-in"><h1 data-copy="s16.title">طرودي</h1></div></header>
+<main class="phone-body">
+
+<section data-state="empty" id="state-empty">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="s16.online">متصل</span><span data-copy-tpl="s16.pending">0 بانتظار الإرسال</span><a class="link-btn" href="S-19.html" data-copy="s16.cashlink">النقد والإرسال</a></div></div>
+<div class="page phone stack"><div class="card"><p class="mb-0" data-copy="s16.empty">لا توجد طرود مسندة إليك بعد. اسأل مدير المكتب.</p></div></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="s16.online">متصل</span><span data-copy-tpl="s16.pending">0 بانتظار الإرسال</span><a class="link-btn" href="S-19.html" data-copy="s16.cashlink">النقد والإرسال</a></div></div>
+<div class="page phone"><p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="s16.loading">جارٍ تحميل طرودك...</span></p>
+<div class="mt-3" aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div></div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="s16.offline">بلا اتصال. قائمتك محفوظة على هذا الهاتف.</span><span data-copy-tpl="s16.pending">0 بانتظار الإرسال</span><a class="link-btn" href="S-19.html#state-offline" data-copy="s16.cashlink">النقد والإرسال</a></div></div>
+<div class="page phone stack"><div class="alert alert-error" role="alert"><p class="head" data-copy="s16.error">تعذّر تحميل قائمتك. تحقق من الاتصال ثم أعد المحاولة.</p>
+<a class="btn btn-primary btn-block" href="S-16.html#state-default" data-copy="s16.retry">إعادة المحاولة</a></div></div>
+</section>
+
+<section data-state="offline" id="state-offline">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="s16.offline">بلا اتصال. قائمتك محفوظة على هذا الهاتف.</span><span data-copy-tpl="s16.pending">2 بانتظار الإرسال</span><a class="link-btn" href="S-19.html#state-offline" data-copy="s16.cashlink">النقد والإرسال</a></div></div>
+<div class="page phone stack">
+<p class="muted" data-copy="s16.session.kept">تبقى مسجّل الدخول حتى تُرسل سجلاتك.</p>
+<ul class="list">
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204892</span><span class="name">سمير فؤاد</span><span class="addr">31 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip prog" data-copy="s16.status.out_for_delivery">خرج للتسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul>
+<details class="done-group"><summary data-copy-tpl="s16.done_today">تم اليوم (7)</summary>
+<ul class="list">
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204890</span><span class="name">طارق زكي</span><span class="addr">8 شارع العينة، المنطقة 1</span><span class="chips"><span class="chip ok" data-copy="s16.status.delivered">تم التسليم</span><span class="chip" data-copy="s16.status.pending_send">محفوظ على الهاتف</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204891</span><span class="name">مريم عادل</span><span class="addr">19 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip ok" data-copy="s16.status.delivered">تم التسليم</span><span class="chip" data-copy="s16.status.pending_send">محفوظ على الهاتف</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204871</span><span class="name">حنان علي</span><span class="addr">14 شارع العينة، المنطقة 1</span><span class="chips"><span class="chip ok" data-copy="s16.status.delivered">تم التسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204880</span><span class="name">شريف عادل</span><span class="addr">22 شارع العينة، المنطقة 3</span><span class="chips"><span class="chip ok" data-copy="s16.status.delivered">تم التسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204881</span><span class="name">دينا مصطفى</span><span class="addr">5 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip" data-copy="s16.status.absent">غائب</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204882</span><span class="name">يوسف كرم</span><span class="addr">9 شارع العينة، المنطقة 1</span><span class="chips"><span class="chip ok" data-copy="s16.status.delivered">تم التسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204883</span><span class="name">نادية فوزي</span><span class="addr">40 شارع العينة، المنطقة 3</span><span class="chips"><span class="chip" data-copy="s16.status.refused">رفض</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul></details>
+</div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="s16.offline">بلا اتصال. قائمتك محفوظة على هذا الهاتف.</span><span data-copy-tpl="s16.pending">2 بانتظار الإرسال</span><a class="link-btn" href="S-19.html#state-offline" data-copy="s16.cashlink">النقد والإرسال</a></div></div>
+<div class="page phone stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="s16.saved_line">حُفظت على هذا الهاتف. 2 بانتظار الإرسال.</p>
+<p class="muted" data-copy="s16.session.kept">تبقى مسجّل الدخول حتى تُرسل سجلاتك.</p>
+<ul class="list">
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204892</span><span class="name">سمير فؤاد</span><span class="addr">31 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip prog" data-copy="s16.status.out_for_delivery">خرج للتسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul>
+<p><a class="btn btn-quiet" href="S-16.html#state-offline" data-copy-tpl="s16.done_today">تم اليوم (7)</a></p>
+</div>
+</section>
+
+<section data-state="confirm" id="state-confirm">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="s16.online">متصل</span><span data-copy-tpl="s16.pending">0 بانتظار الإرسال</span><a class="link-btn" href="S-19.html" data-copy="s16.cashlink">النقد والإرسال</a></div></div>
+<div class="page phone stack">
+<a class="banner-link" href="S-20.html"><span data-copy="s16.confirm_banner">أكّد استلام الطرود</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<ul class="list">
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204890</span><span class="name">طارق زكي</span><span class="addr">8 شارع العينة، المنطقة 1</span><span class="chips"><span class="chip" data-copy="s16.status.assigned">مُسند</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204891</span><span class="name">مريم عادل</span><span class="addr">19 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip" data-copy="s16.status.assigned">مُسند</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204892</span><span class="name">سمير فؤاد</span><span class="addr">31 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip" data-copy="s16.status.assigned">مُسند</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204871</span><span class="name">حنان علي</span><span class="addr">14 شارع العينة، المنطقة 1</span><span class="chips"><span class="chip" data-copy="s16.status.assigned">مُسند</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204880</span><span class="name">شريف عادل</span><span class="addr">22 شارع العينة، المنطقة 3</span><span class="chips"><span class="chip" data-copy="s16.status.assigned">مُسند</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204881</span><span class="name">دينا مصطفى</span><span class="addr">5 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip" data-copy="s16.status.assigned">مُسند</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204882</span><span class="name">يوسف كرم</span><span class="addr">9 شارع العينة، المنطقة 1</span><span class="chips"><span class="chip" data-copy="s16.status.assigned">مُسند</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204883</span><span class="name">نادية فوزي</span><span class="addr">40 شارع العينة، المنطقة 3</span><span class="chips"><span class="chip" data-copy="s16.status.assigned">مُسند</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="s16.online">متصل</span><span data-copy-tpl="s16.pending">0 بانتظار الإرسال</span><a class="link-btn" href="S-19.html" data-copy="s16.cashlink">النقد والإرسال</a></div></div>
+<div class="page phone stack">
+<ul class="list">
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204890</span><span class="name">طارق زكي</span><span class="addr">8 شارع العينة، المنطقة 1</span><span class="chips"><span class="chip prog" data-copy="s16.status.out_for_delivery">خرج للتسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<div class="item"><a class="btn btn-quiet" href="tel:00000000000" data-copy-tpl="s16.call">اتصل بـ طارق زكي</a><span class="ltr">0000 000 0000</span></div></li>
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204891</span><span class="name">مريم عادل</span><span class="addr">19 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip prog" data-copy="s16.status.out_for_delivery">خرج للتسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<div class="item"><a class="btn btn-quiet" href="tel:00000000000" data-copy-tpl="s16.call">اتصل بـ مريم عادل</a><span class="ltr">0000 000 0000</span></div></li>
+<li><a class="item" href="S-18.html"><span class="grow"><span class="pid">NE-204892</span><span class="name">سمير فؤاد</span><span class="addr">31 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip prog" data-copy="s16.status.out_for_delivery">خرج للتسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<div class="item"><a class="btn btn-quiet" href="tel:00000000000" data-copy-tpl="s16.call">اتصل بـ سمير فؤاد</a><span class="ltr">0000 000 0000</span></div></li>
+</ul>
+<details class="done-group"><summary data-copy-tpl="s16.done_today">تم اليوم (5)</summary>
+<ul class="list">
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204871</span><span class="name">حنان علي</span><span class="addr">14 شارع العينة، المنطقة 1</span><span class="chips"><span class="chip ok" data-copy="s16.status.delivered">تم التسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204880</span><span class="name">شريف عادل</span><span class="addr">22 شارع العينة، المنطقة 3</span><span class="chips"><span class="chip ok" data-copy="s16.status.delivered">تم التسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204881</span><span class="name">دينا مصطفى</span><span class="addr">5 شارع العينة، المنطقة 2</span><span class="chips"><span class="chip" data-copy="s16.status.absent">غائب</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204882</span><span class="name">يوسف كرم</span><span class="addr">9 شارع العينة، المنطقة 1</span><span class="chips"><span class="chip ok" data-copy="s16.status.delivered">تم التسليم</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-18.html#state-done"><span class="grow"><span class="pid">NE-204883</span><span class="name">نادية فوزي</span><span class="addr">40 شارع العينة، المنطقة 3</span><span class="chips"><span class="chip" data-copy="s16.status.refused">رفض</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul></details>
+</div>
+</section>
+
+</main>
+</body>
+</html>

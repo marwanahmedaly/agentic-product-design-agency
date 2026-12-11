@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My parcels</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-15" data-req="R-018 R-024 R-025 R-026 R-027 R-030 R-031 R-059 R-058 R-052 R-067 R-068 R-069 R-075 R-077 R-084">
+<!-- uses P-04 (offline and pending always visible), P-03. 360px phone, one column. Identifiers are plain text (no lookup, R-059). Id, name and address on their own lines; chips on their own line (W-100). No inactivity sign-out and no session warning here (R-084). -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-15 (sample data, illustrative). Courier Omar Saleh. Default = T2, offline and success = T2b, confirm states = T1</span>
+<a href="#state-default">default T2</a><a href="#state-empty">empty</a><a href="#state-loading">loading</a><a href="#state-error">error</a><a href="#state-offline">offline T2b</a><a href="#state-success">success after an outcome</a><a href="#state-confirm">T1 confirm banner</a><a href="#state-success-confirm">success after confirm</a><a href="S-16.html">Arabic (S-16)</a><a href="index.html">index</a></div></div>
+<header class="appbar"><div class="appbar-in"><h1 data-copy="s15.title">My parcels</h1></div></header>
+<main class="phone-body">
+
+<section data-state="empty" id="state-empty">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.online">Online</span><span data-copy-tpl="courier.pending">0 waiting to send</span><a class="link-btn" href="S-19.html" data-copy="courier.cashlink">Cash and sync</a></div></div>
+<div class="page phone stack"><div class="card"><p class="mb-0" data-copy="courier.list.empty">Nothing assigned yet. Ask your manager.</p></div></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.online">Online</span><span data-copy-tpl="courier.pending">0 waiting to send</span><a class="link-btn" href="S-19.html" data-copy="courier.cashlink">Cash and sync</a></div></div>
+<div class="page phone"><p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="courier.list.loading">Loading your parcels...</span></p>
+<div class="mt-3" aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div></div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.offline">Offline. Your list is saved on this phone.</span><span data-copy-tpl="courier.pending">0 waiting to send</span><a class="link-btn" href="S-19.html#state-offline" data-copy="courier.cashlink">Cash and sync</a></div></div>
+<div class="page phone stack"><div class="alert alert-error" role="alert"><p class="head" data-copy="courier.list.error">Your list did not load. Check the connection, then retry.</p>
+<a class="btn btn-primary btn-block" href="S-15.html#state-default" data-copy="courier.list.retry">Retry</a></div></div>
+</section>
+
+<section data-state="offline" id="state-offline">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.offline">Offline. Your list is saved on this phone.</span><span data-copy-tpl="courier.pending">2 waiting to send</span><a class="link-btn" href="S-19.html#state-offline" data-copy="courier.cashlink">Cash and sync</a></div></div>
+<div class="page phone stack">
+<p class="muted" data-copy="courier.session.kept">You stay signed in until your records are sent.</p>
+<ul class="list">
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span><span class="addr">31 Sample Street, Zone 2</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul>
+<details class="done-group"><summary data-copy-tpl="courier.done_today">Done today (7)</summary>
+<ul class="list">
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204890</span><span class="name">Tarek Zaki</span><span class="addr">8 Sample Street, Zone 1</span><span class="chips"><span class="chip ok" data-copy="courier.parcel.status.delivered">Delivered</span><span class="chip" data-copy="courier.parcel.status.pending_send">Saved on phone</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204891</span><span class="name">Mariam Adel</span><span class="addr">19 Sample Street, Zone 2</span><span class="chips"><span class="chip ok" data-copy="courier.parcel.status.delivered">Delivered</span><span class="chip" data-copy="courier.parcel.status.pending_send">Saved on phone</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204871</span><span class="name">Hanan Ali</span><span class="addr">14 Sample Street, Zone 1</span><span class="chips"><span class="chip ok" data-copy="courier.parcel.status.delivered">Delivered</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204880</span><span class="name">Sherif Adel</span><span class="addr">22 Sample Street, Zone 3</span><span class="chips"><span class="chip ok" data-copy="courier.parcel.status.delivered">Delivered</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204881</span><span class="name">Dina Mostafa</span><span class="addr">5 Sample Street, Zone 2</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.absent">Absent</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204882</span><span class="name">Youssef Karam</span><span class="addr">9 Sample Street, Zone 1</span><span class="chips"><span class="chip ok" data-copy="courier.parcel.status.delivered">Delivered</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204883</span><span class="name">Nadia Fawzy</span><span class="addr">40 Sample Street, Zone 3</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.refused">Refused</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul></details>
+</div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.offline">Offline. Your list is saved on this phone.</span><span data-copy-tpl="courier.pending">2 waiting to send</span><a class="link-btn" href="S-19.html#state-offline" data-copy="courier.cashlink">Cash and sync</a></div></div>
+<div class="page phone stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="courier.saved_line">Saved on this phone. 2 waiting to send.</p>
+<p class="muted" data-copy="courier.session.kept">You stay signed in until your records are sent.</p>
+<ul class="list">
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span><span class="addr">31 Sample Street, Zone 2</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul>
+<p><a class="btn btn-quiet" href="S-15.html#state-offline" data-copy-tpl="courier.done_today">Done today (7)</a></p>
+</div>
+</section>
+
+<section data-state="success-confirm" id="state-success-confirm">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.online">Online</span><span data-copy-tpl="courier.pending">0 waiting to send</span><a class="link-btn" href="S-19.html" data-copy="courier.cashlink">Cash and sync</a></div></div>
+<div class="page phone stack">
+<p class="alert alert-ok" role="status" data-copy-tpl="receive.success">You confirmed 8 of 8.</p>
+<ul class="list">
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204890</span><span class="name">Tarek Zaki</span><span class="addr">8 Sample Street, Zone 1</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204891</span><span class="name">Mariam Adel</span><span class="addr">19 Sample Street, Zone 2</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span><span class="addr">31 Sample Street, Zone 2</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204871</span><span class="name">Hanan Ali</span><span class="addr">14 Sample Street, Zone 1</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204880</span><span class="name">Sherif Adel</span><span class="addr">22 Sample Street, Zone 3</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204881</span><span class="name">Dina Mostafa</span><span class="addr">5 Sample Street, Zone 2</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204882</span><span class="name">Youssef Karam</span><span class="addr">9 Sample Street, Zone 1</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204883</span><span class="name">Nadia Fawzy</span><span class="addr">40 Sample Street, Zone 3</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul>
+</div>
+</section>
+
+<section data-state="confirm" id="state-confirm">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.online">Online</span><span data-copy-tpl="courier.pending">0 waiting to send</span><a class="link-btn" href="S-19.html" data-copy="courier.cashlink">Cash and sync</a></div></div>
+<div class="page phone stack">
+<a class="banner-link" href="S-20.html"><span data-copy="courier.confirm_banner">Confirm parcels received</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<ul class="list">
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204890</span><span class="name">Tarek Zaki</span><span class="addr">8 Sample Street, Zone 1</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.assigned">Assigned</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204891</span><span class="name">Mariam Adel</span><span class="addr">19 Sample Street, Zone 2</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.assigned">Assigned</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span><span class="addr">31 Sample Street, Zone 2</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.assigned">Assigned</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204871</span><span class="name">Hanan Ali</span><span class="addr">14 Sample Street, Zone 1</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.assigned">Assigned</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204880</span><span class="name">Sherif Adel</span><span class="addr">22 Sample Street, Zone 3</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.assigned">Assigned</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204881</span><span class="name">Dina Mostafa</span><span class="addr">5 Sample Street, Zone 2</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.assigned">Assigned</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204882</span><span class="name">Youssef Karam</span><span class="addr">9 Sample Street, Zone 1</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.assigned">Assigned</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204883</span><span class="name">Nadia Fawzy</span><span class="addr">40 Sample Street, Zone 3</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.assigned">Assigned</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.online">Online</span><span data-copy-tpl="courier.pending">0 waiting to send</span><a class="link-btn" href="S-19.html" data-copy="courier.cashlink">Cash and sync</a></div></div>
+<div class="page phone stack">
+<ul class="list">
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204890</span><span class="name">Tarek Zaki</span><span class="addr">8 Sample Street, Zone 1</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<div class="item"><a class="btn btn-quiet" href="tel:00000000000" data-copy-tpl="courier.call">Call Tarek Zaki</a><span class="ltr">0000 000 0000</span></div></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204891</span><span class="name">Mariam Adel</span><span class="addr">19 Sample Street, Zone 2</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<div class="item"><a class="btn btn-quiet" href="tel:00000000000" data-copy-tpl="courier.call">Call Mariam Adel</a><span class="ltr">0000 000 0000</span></div></li>
+<li><a class="item" href="S-17.html"><span class="grow"><span class="pid">NE-204892</span><span class="name">Samir Fouad</span><span class="addr">31 Sample Street, Zone 2</span><span class="chips"><span class="chip prog" data-copy="courier.parcel.status.out_for_delivery">Out for delivery</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<div class="item"><a class="btn btn-quiet" href="tel:00000000000" data-copy-tpl="courier.call">Call Samir Fouad</a><span class="ltr">0000 000 0000</span></div></li>
+</ul>
+<details class="done-group"><summary data-copy-tpl="courier.done_today">Done today (5)</summary>
+<ul class="list">
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204871</span><span class="name">Hanan Ali</span><span class="addr">14 Sample Street, Zone 1</span><span class="chips"><span class="chip ok" data-copy="courier.parcel.status.delivered">Delivered</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204880</span><span class="name">Sherif Adel</span><span class="addr">22 Sample Street, Zone 3</span><span class="chips"><span class="chip ok" data-copy="courier.parcel.status.delivered">Delivered</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204881</span><span class="name">Dina Mostafa</span><span class="addr">5 Sample Street, Zone 2</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.absent">Absent</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204882</span><span class="name">Youssef Karam</span><span class="addr">9 Sample Street, Zone 1</span><span class="chips"><span class="chip ok" data-copy="courier.parcel.status.delivered">Delivered</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li><a class="item" href="S-17.html#state-done"><span class="grow"><span class="pid">NE-204883</span><span class="name">Nadia Fawzy</span><span class="addr">40 Sample Street, Zone 3</span><span class="chips"><span class="chip" data-copy="courier.parcel.status.refused">Refused</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+</ul></details>
+</div>
+</section>
+
+</main>
+</body>
+</html>

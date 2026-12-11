@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-09 Parcel detail - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-screen="S-09" data-req="R-002 R-005 R-010 R-011 R-013 R-014 R-024 R-037 R-046 R-048 R-049 R-050 R-051 R-053 R-055 R-056 R-057 R-059 R-060 R-063 R-069 R-070 R-071 R-072 R-076 R-083 R-087 R-088 R-091 R-092 R-093">
+<!-- uses P-01 P-09 P-04. Status panel first (T1). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<header class="oh"><div class="oh-in">
+<a class="brand" href="S-05.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect class="wm-bg" width="40" height="40" rx="10" /><path class="wm-wave" d="M7 24c4.2-7 8.4-7 12.6 0s8.4 7 12.6 0" /><circle class="wm-dot" cx="29.5" cy="12" r="3.6" /></svg><span><span class="brand-name" data-copy="signin.brand" data-ar="Nile Express">Nile Express</span><span class="brand-sub" data-copy="common.header.office" data-ar="المكتب {office}">Office {office}</span></span></a>
+<form class="lookup" role="search" action="S-10.html" method="get"><label class="sr" for="q" data-copy="lookup.label" data-ar="ابحث عن طرد">Find a parcel</label><input id="q" type="search" autocomplete="off" dir="auto" data-copy="lookup.placeholder" data-ar="رقم الطرد أو رقم الهاتف" placeholder="Parcel ID or phone number"><button type="submit" class="btn-dark"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search" /></svg><span data-copy="lookup.submit" data-ar="بحث">Search</span></button></form>
+<div class="oh-right"><span class="oh-user" data-copy="common.header.user" data-ar="تم تسجيل الدخول باسم {user}" data-v-user="Samir Adel">Signed in as {user}</span><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button><a class="link-dark" href="S-01.html#state-success"><span data-copy="common.signout" data-ar="تسجيل الخروج">Sign out</span></a></div>
+</div></header>
+<nav class="mnav mgr-only" aria-labelledby="mn"><span class="sr" id="mn" data-copy="mgr.nav.label" data-ar="تنقل المدير">Manager navigation</span><div class="mnav-in"><a href="S-06.html"><span data-copy="mgr.nav.register" data-ar="تسجيل طرد">Register a parcel</span></a><a href="S-12.html"><span data-copy="mgr.nav.hub" data-ar="استلام شحنة من المركز الرئيسي">Receive a hub batch</span></a><a href="S-15.html"><span data-copy="mgr.nav.assign" data-ar="إسناد الطرود">Assign parcels</span></a><a href="S-16.html"><span data-copy="mgr.nav.couriers" data-ar="المناديب">Couriers</span></a><a href="S-20.html"><span data-copy="mgr.nav.cash" data-ar="تسوية النقد">Cash reconciliation</span></a><a href="S-13.html"><span data-copy="mgr.nav.returns" data-ar="تأكيد المرتجعات">Confirm returns</span></a><a href="S-24.html"><span data-copy="mgr.nav.monthly" data-ar="الأرقام الشهرية">Monthly figures</span></a><a href="S-26.html"><span data-copy="mgr.nav.cover" data-ar="تغطية دور المدير">Cover for the manager</span></a></div></nav>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="page stack">
+<a class="btn btn-secondary reg-only" href="S-06.html#state-empty"><svg class="ic flip" aria-hidden="true" focusable="false"><use href="#i-arrow-left" /></svg><span data-copy="parcel.backToReg" data-ar="العودة إلى التسجيل">Back to registration</span></a>
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070418">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.delivered" data-ar="تم التسليم">Delivered</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.delivered" data-ar="تم التسليم، لا يوجد حامل">Delivered, no holder</b></p><p><span class="sub" data-copy="parcel.office" data-ar="المكتب">Office</span> <b dir="ltr">07</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="13:40">Last update: {time}</p></div>
+<dl class="facts">
+<div><dt class="k" data-copy="parcel.field.sender" data-ar="المرسل">Sender</dt><dd><bdi>Reed Books</bdi></dd></div>
+<div><dt class="k" data-copy="parcel.field.name" data-ar="المستلم">Recipient</dt><dd><bdi>Mona Adel</bdi></dd></div>
+<div><dt class="k" data-copy="parcel.phone" data-ar="هاتف المستلم">Recipient phone</dt><dd><bdi dir="ltr">+99 1 555 0142</bdi></dd></div>
+<div><dt class="k" data-copy="parcel.field.address" data-ar="العنوان">Address</dt><dd><bdi>12 Garden St, Building B7</bdi></dd></div>
+<div><dt class="k" data-copy="parcel.field.zone" data-ar="المنطقة">Zone</dt><dd data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="2">Zone {n}</dd></div>
+<div><dt class="k" data-copy="parcel.field.weight" data-ar="الوزن">Weight</dt><dd data-copy="parcel.weight" data-ar="{kg} كجم" data-v-kg="2.5">{kg} kg</dd></div>
+<div><dt class="k" data-copy="parcel.origin.label" data-ar="المصدر">Origin</dt><dd data-copy="parcel.origin.hub" data-ar="المركز الرئيسي">Hub</dd></div>
+<div><dt class="k" data-copy="parcel.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</dt><dd data-copy="common.amount" data-ar="{amount} {currency}" data-v-amount="250.00">{amount} {currency}</dd></div>
+</dl>
+<p data-copy="parcel.labelPrinted" data-ar="تمت طباعة الملصق">Label printed</p>
+<div class="split even">
+<div><h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows">
+<li><div class="row"><span class="grow" data-copy="parcel.status.registered" data-ar="تم التسجيل">Registered</span><span><bdi>Nada Hassan</bdi> <bdi dir="ltr">07:58</bdi></span></div></li>
+<li><div class="row"><span class="grow" data-copy="parcel.history.row" data-ar="من {from} إلى {to}، {user}، {time}" data-v-from="key:hub" data-v-to="key:off" data-v-user="Nada Hassan" data-v-time="08:05">{from} to {to}, {user}, {time}</span></div></li>
+<li><div class="row"><span class="grow" data-copy="parcel.history.row" data-ar="من {from} إلى {to}، {user}، {time}" data-v-from="key:off" data-v-to="Omar Saleh" data-v-user="Layla Karim" data-v-time="08:50">{from} to {to}, {user}, {time}</span></div></li>
+<li><div class="row"><span class="grow" data-copy="parcel.history.confirmed" data-ar="أكّد {courier} الاستلام في {time}" data-v-courier="Omar Saleh" data-v-time="09:02">Receipt confirmed by {courier} at {time}</span></div></li>
+<li><div class="row"><span class="grow"><b data-copy="parcel.status.delivered" data-ar="تم التسليم">Delivered</b><span class="sub" data-copy="parcel.history.offlineMark" data-ar="سُجّل دون اتصال، أُدخل في {time}" data-v-time="12:20">Recorded offline, entered at {time}</span></span><span><bdi>Omar Saleh</bdi> <bdi dir="ltr">13:40</bdi></span></div></li>
+</ul></div>
+<div><h2 data-copy="parcel.sms.title" data-ar="الرسائل النصية">Text messages</h2><ul class="rows">
+<li><div class="row"><span class="grow"><b data-copy="parcel.status.registered" data-ar="تم التسجيل">Registered</b><span class="sub" data-copy="sms.registered" data-ar="Nile Express: تم تسجيل الطرد {id}." data-v-id="NE-070418">Nile Express: parcel {id} is registered.</span></span><span data-copy="parcel.sms.sent" data-ar="أُرسلت في {time}" data-v-time="07:58">Sent at {time}</span></div></li>
+<li><div class="row"><span class="grow"><b data-copy="parcel.status.assigned" data-ar="تم الإسناد">Assigned</b><span class="sub" data-copy="sms.assigned" data-ar="Nile Express: أُسند الطرد {id} إلى مندوب لتوصيله." data-v-id="NE-070418">Nile Express: parcel {id} is assigned to a courier for delivery.</span></span><span data-copy="parcel.sms.sent" data-ar="أُرسلت في {time}" data-v-time="08:50">Sent at {time}</span></div></li>
+<li><div class="row"><span class="grow"><b data-copy="parcel.status.delivered" data-ar="تم التسليم">Delivered</b><span class="sub" data-copy="sms.delivered" data-ar="Nile Express: تم تسليم الطرد {id}." data-v-id="NE-070418">Nile Express: parcel {id} was delivered.</span></span><span data-copy="parcel.sms.sent" data-ar="أُرسلت في {time}" data-v-time="13:40">Sent at {time}</span></div></li>
+</ul></div>
+</div>
+<div><a class="btn btn-quiet" href="S-11.html#id=NE-070418&amp;holder=-"><span data-copy="parcel.reportMissing" data-ar="بلّغ عن الفقدان">Report missing</span></a></div>
+</main></section>
+
+<section class="state" data-state="unassigned" id="state-unassigned" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070435" data-p="id">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.receivedAtOffice" data-ar="وصل إلى المكتب">Received at office</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.office" data-ar="المكتب {office}">Office {office}</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="08:05">Last update: {time}</p></div>
+<dl class="facts"><div><dt class="k" data-copy="parcel.field.name" data-ar="المستلم">Recipient</dt><dd><bdi>Farida Lotfy</bdi></dd></div><div><dt class="k" data-copy="parcel.field.zone" data-ar="المنطقة">Zone</dt><dd data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="3">Zone {n}</dd></div><div><dt class="k" data-copy="parcel.origin.label" data-ar="المصدر">Origin</dt><dd data-copy="parcel.origin.hub" data-ar="المركز الرئيسي">Hub</dd></div><div><dt class="k" data-copy="parcel.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</dt><dd data-copy="parcel.cod.none" data-ar="لا يوجد مبلغ للتحصيل">No cash to collect</dd></div></dl>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows"><li><div class="row"><span class="grow" data-copy="parcel.history.row" data-ar="من {from} إلى {to}، {user}، {time}" data-v-from="key:hub" data-v-to="key:off" data-v-user="Nada Hassan" data-v-time="08:05">{from} to {to}, {user}, {time}</span></div></li></ul>
+<div class="actions"><a class="btn btn-secondary" href="S-06.html#state-edit"><span data-copy="parcel.edit" data-ar="عدّل البيانات">Edit details</span></a><a class="btn btn-quiet" href="S-11.html"><span data-copy="parcel.reportMissing" data-ar="بلّغ عن الفقدان">Report missing</span></a></div>
+</main></section>
+
+<section class="state" data-state="missing" id="state-missing" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070435">Parcel {id}</h1>
+<div class="panel is-danger"><p class="status-word"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span data-copy="parcel.status.missing" data-ar="أُبلغ عن فقدانه">Reported missing</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.office" data-ar="المكتب {office}">Office {office}</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="16:10">Last update: {time}</p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows">
+<li><div class="row"><span class="grow" data-copy="parcel.history.row" data-ar="من {from} إلى {to}، {user}، {time}" data-v-from="key:hub" data-v-to="key:off" data-v-user="Nada Hassan" data-v-time="08:05">{from} to {to}, {user}, {time}</span></div></li>
+<li><div class="row"><span class="grow"><b data-copy="parcel.status.missing" data-ar="أُبلغ عن فقدانه">Reported missing</b><span class="sub"><span data-copy="missing.handedOver" data-ar="من سلّمه آخر مرة، ومتى">Who last handed it over, and when</span></span><bdi>last handed over by the hub driver with the 07:50 batch</bdi><span class="sub"><span data-copy="missing.notReceived" data-ar="من لم يستلمه">Who did not receive it</span></span><bdi>not found on the Office 07 shelf at 16:00</bdi><span class="sub" data-copy="missing.neutralNote" data-ar="يتم تسجيل الإفادتين. ولا يُسمّى أي شخص مسؤولًا.">Both statements are recorded. No one is named as responsible.</span></span><span><bdi>Samir Adel</bdi> <bdi dir="ltr">16:10</bdi></span></div></li>
+</ul>
+<div class="actions"><a class="btn btn-primary" href="S-11.html#state-found"><span data-copy="parcel.recordFound" data-ar="سجّل العثور عليه">Record found</span></a></div>
+</main></section>
+
+<section class="state" data-state="sms-failed" id="state-sms-failed" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070412">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.delivered" data-ar="تم التسليم">Delivered</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.delivered" data-ar="تم التسليم، لا يوجد حامل">Delivered, no holder</b></p><p><span class="sub" data-copy="parcel.office" data-ar="المكتب">Office</span> <b dir="ltr">07</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="13:40">Last update: {time}</p></div>
+<dl class="facts"><div><dt class="k" data-copy="parcel.field.name" data-ar="المستلم">Recipient</dt><dd><bdi>Hassan Nour</bdi></dd></div><div><dt class="k" data-copy="parcel.phone" data-ar="هاتف المستلم">Recipient phone</dt><dd><bdi dir="ltr">+99 1 555 0112</bdi></dd></div><div><dt class="k" data-copy="parcel.field.address" data-ar="العنوان">Address</dt><dd><bdi>7 Canal Rd</bdi></dd></div><div><dt class="k" data-copy="parcel.field.zone" data-ar="المنطقة">Zone</dt><dd data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="2">Zone {n}</dd></div><div><dt class="k" data-copy="parcel.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</dt><dd data-copy="common.amount" data-ar="{amount} {currency}" data-v-amount="100.00">{amount} {currency}</dd></div></dl>
+<h2 data-copy="parcel.sms.title" data-ar="الرسائل النصية">Text messages</h2><ul class="rows"><li><div class="row"><span class="grow" data-copy="parcel.status.delivered" data-ar="تم التسليم">Delivered</span><span class="chip chip-short"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span data-copy="parcel.sms.failed" data-ar="فشل الإشعار">Notification failed</span></span></div></li></ul>
+</main></section>
+
+<section class="state" data-state="new" id="state-new" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070440">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.registered" data-ar="تم التسجيل">Registered</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.office" data-ar="المكتب {office}">Office {office}</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="09:12">Last update: {time}</p></div>
+<dl class="facts"><div><dt class="k" data-copy="parcel.field.sender" data-ar="المرسل">Sender</dt><dd><bdi>Delta Store</bdi></dd></div><div><dt class="k" data-copy="parcel.field.name" data-ar="المستلم">Recipient</dt><dd><bdi data-p="name">Youssef Nabil</bdi></dd></div><div><dt class="k" data-copy="parcel.phone" data-ar="هاتف المستلم">Recipient phone</dt><dd><bdi dir="ltr" data-p="phone">+99 1 555 0177</bdi></dd></div><div><dt class="k" data-copy="parcel.origin.label" data-ar="المصدر">Origin</dt><dd data-copy="parcel.origin.walkin" data-ar="زائر">Walk-in</dd></div><div><dt class="k" data-copy="parcel.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</dt><dd data-copy="common.amount" data-ar="{amount} {currency}" data-v-amount="180.00">{amount} {currency}</dd></div></dl>
+<p data-copy="parcel.labelPrinted" data-ar="تمت طباعة الملصق">Label printed</p>
+</main></section>
+
+<section class="state" data-state="label-not-printed" id="state-label-not-printed" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070433">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.receivedAtOffice" data-ar="وصل إلى المكتب">Received at office</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.office" data-ar="المكتب {office}">Office {office}</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="08:20">Last update: {time}</p></div>
+<div class="alert alert-warn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.warning" data-ar="تنبيه">Warning</span> <b data-copy="parcel.labelNotPrinted" data-ar="لم تتم طباعة الملصق">Label not printed</b></p></div>
+<div><a class="btn btn-primary" href="S-08.html"><span data-copy="parcel.printAgain" data-ar="اطبع الملصق مرة أخرى">Print label again</span></a></div>
+</main></section>
+
+<section class="state" data-state="return" id="state-return" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070415">Parcel {id}</h1>
+<div class="panel is-warn"><p class="status-word"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span data-copy="parcel.status.absent" data-ar="المستلم غائب">Recipient absent</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b dir="ltr">Omar Saleh</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="13:40">Last update: {time}</p></div>
+<div><a class="btn btn-primary" href="S-13.html"><span data-copy="parcel.confirmReturn" data-ar="أكّد الإرجاع">Confirm return</span></a></div>
+</main></section>
+
+<section class="state" data-state="doorstep" id="state-doorstep" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070418">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.delivered" data-ar="تم التسليم">Delivered</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.delivered" data-ar="تم التسليم، لا يوجد حامل">Delivered, no holder</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="13:40">Last update: {time}</p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows">
+<li><div class="row"><span class="grow" data-copy="parcel.history.confirmed" data-ar="أكّد {courier} الاستلام في {time}" data-v-courier="Omar Saleh" data-v-time="09:02">Receipt confirmed by {courier} at {time}</span></div></li>
+<li><div class="row"><span class="grow"><b data-copy="parcel.status.delivered" data-ar="تم التسليم">Delivered</b><span class="sub" data-copy="parcel.history.offlineMark" data-ar="سُجّل دون اتصال، أُدخل في {time}" data-v-time="12:20">Recorded offline, entered at {time}</span></span></div></li>
+<li class="mgr-only"><div class="row"><span class="chip chip-short"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg></span><span class="grow" data-copy="parcel.history.doorstep" data-ar="عند الباب: المبلغ المستحق {due} {currency}، المبلغ المحصَّل {collected} {currency}، {difference}. سبب المندوب: {reason}. {courier}، {time}" data-v-due="250.00" data-v-collected="200.00" data-v-difference="key:short50" data-v-reason="recipient had only 200" data-v-courier="Omar Saleh" data-v-time="12:20">At the door: cash due {due} {currency}, cash collected {collected} {currency}, {difference}. Courier reason: {reason}. {courier}, {time}</span></div></li>
+</ul>
+</main></section>
+
+<section class="state" data-state="not-received" id="state-not-received" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070411">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.assignedNotConfirmed" data-ar="تم الإسناد ولم يُؤكَّد">Assigned, not confirmed</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b><bdi>Omar Saleh</bdi></b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="09:05">Last update: {time}</p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows">
+<li><div class="row"><span class="grow" data-copy="parcel.history.row" data-ar="من {from} إلى {to}، {user}، {time}" data-v-from="key:off" data-v-to="Omar Saleh" data-v-user="Layla Karim" data-v-time="08:50">{from} to {to}, {user}, {time}</span></div></li>
+<li><div class="row"><span class="chip chip-short"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg></span><span class="grow" data-copy="parcel.history.notReceived" data-ar="أبلغ {courier} بعدم الاستلام في {time}" data-v-courier="Omar Saleh" data-v-time="09:05">Reported not received by {courier} at {time}</span></div></li>
+</ul>
+<div class="actions"><a class="btn btn-secondary mgr-only" href="S-17.html#state-not-received"><span data-copy="courierParcels.title" data-ar="طرود {courier}" data-v-courier="Omar Saleh">Parcels of {courier}</span></a><a class="btn btn-secondary mgr-only" href="S-06.html#state-edit"><span data-copy="parcel.edit" data-ar="عدّل البيانات">Edit details</span></a><a class="btn btn-secondary clk-only" href="S-03.html#state-edit"><span data-copy="parcel.edit" data-ar="عدّل البيانات">Edit details</span></a><a class="btn btn-quiet" href="S-11.html"><span data-copy="parcel.reportMissing" data-ar="بلّغ عن الفقدان">Report missing</span></a></div>
+</main></section>
+
+<section class="state" data-state="success" id="state-success" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070435">Parcel {id}</h1>
+<div class="alert alert-ok" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><p><span class="sr" data-copy="common.alert.success" data-ar="تم">Done</span> <span data-copy="parcel.saved" data-ar="تم الحفظ. الحالة: {status}. بحوزة: {holder}." data-v-status="key:recv" data-v-holder="key:off">Saved. Status: {status}. Held by: {holder}.</span></p></div>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.receivedAtOffice" data-ar="وصل إلى المكتب">Received at office</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.office" data-ar="المكتب {office}">Office {office}</b></p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows">
+<li><div class="row"><span class="grow"><b data-copy="parcel.status.missing" data-ar="أُبلغ عن فقدانه">Reported missing</b><span class="sub" data-copy="missing.handedOver" data-ar="من سلّمه آخر مرة، ومتى">Who last handed it over, and when</span><bdi>last handed over by the hub driver with the 07:50 batch</bdi><span class="sub" data-copy="missing.notReceived" data-ar="من لم يستلمه">Who did not receive it</span><bdi>not found on the Office 07 shelf at 16:00</bdi></span><span><bdi>Samir Adel</bdi> <bdi dir="ltr">16:10</bdi></span></div></li>
+<li><div class="row"><span class="grow" data-copy="parcel.history.found" data-ar="عُثر عليه. سجّل ذلك {user} في {time}. بحوزة: {holder}. ملاحظة: {note}" data-v-user="Samir Adel" data-v-time="18:20" data-v-holder="key:off" data-v-note="found behind shelf">Found. Recorded by {user} at {time}. Held by: {holder}. Note: {note}</span></div></li>
+</ul>
+<div class="actions"><a class="btn btn-primary mgr-only" href="S-15.html"><span data-copy="mgr.nav.assign" data-ar="إسناد الطرود">Assign parcels</span></a><a class="btn btn-quiet" href="S-11.html"><span data-copy="parcel.reportMissing" data-ar="بلّغ عن الفقدان">Report missing</span></a></div>
+</main></section>
+
+<section class="state" data-state="edited" id="state-edited" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070412">Parcel {id}</h1>
+<div class="alert alert-ok" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><p><span class="sr" data-copy="common.alert.success" data-ar="تم">Done</span> <span data-copy="parcel.saved.edit" data-ar="تم حفظ التغييرات. القيم القديمة والجديدة في السجل.">Changes saved. Old and new values are in the history.</span></p></div>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.assigned" data-ar="تم الإسناد">Assigned</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b><bdi>Omar Saleh</bdi></b></p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows">
+<li><div class="row"><span class="grow" data-copy="parcel.history.edit" data-ar="{field}: تغيّر من {old} إلى {new}، {user}، {time}" data-v-field="key:addr" data-v-old="7 Canal Rd" data-v-new="9 Canal Rd" data-v-user="Layla Karim" data-v-time="11:30">{field}: changed from {old} to {new}, {user}, {time}</span></div></li>
+<li><div class="row"><span class="grow" data-copy="parcel.history.edit" data-ar="{field}: تغيّر من {old} إلى {new}، {user}، {time}" data-v-field="key:cod" data-v-old="100.00 CUR" data-v-new="90.00 CUR" data-v-user="Layla Karim" data-v-time="11:30">{field}: changed from {old} to {new}, {user}, {time}</span></div></li>
+</ul>
+<div class="actions"><a class="btn btn-secondary" href="S-06.html#state-edit"><span data-copy="parcel.edit" data-ar="عدّل البيانات">Edit details</span></a></div>
+</main></section>
+
+<section class="state" data-state="returned" id="state-returned" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070415">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.returnedToOffice" data-ar="أُعيد إلى المكتب">Returned to office</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.office" data-ar="المكتب {office}">Office {office}</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="17:40">Last update: {time}</p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows">
+<li><div class="row"><span class="grow" data-copy="parcel.status.absent" data-ar="المستلم غائب">Recipient absent</span><span><bdi>Omar Saleh</bdi></span></div></li>
+<li><div class="row"><span class="grow" data-copy="parcel.history.row" data-ar="من {from} إلى {to}، {user}، {time}" data-v-from="Omar Saleh" data-v-to="key:off" data-v-user="Nada Hassan" data-v-time="17:40">{from} to {to}, {user}, {time}</span></div></li>
+</ul>
+<h2 data-copy="parcel.sms.title" data-ar="الرسائل النصية">Text messages</h2><ul class="rows"><li><div class="row"><span class="grow"><b data-copy="parcel.status.absent" data-ar="المستلم غائب">Recipient absent</b><span class="sub" data-copy="sms.absent" data-ar="Nile Express: لم يُسلَّم الطرد {id}. الحالة: المستلم غائب." data-v-id="NE-070415">Nile Express: parcel {id} was not delivered. Status: recipient absent.</span></span><span data-copy="parcel.sms.sent" data-ar="أُرسلت في {time}" data-v-time="13:40">Sent at {time}</span></div></li></ul>
+<p class="clk-only" data-copy="parcel.decide.awaiting" data-ar="بانتظار قرار المدير.">Awaiting the manager's decision.</p>
+<div class="actions mgr-only"><a class="btn btn-primary" href="#state-attempt"><span data-copy="parcel.decide.newAttempt" data-ar="ابدأ محاولة تسليم جديدة">Start new delivery attempt</span></a><a class="btn btn-secondary" href="#state-to-return"><span data-copy="parcel.decide.returnToSender" data-ar="أعد إلى المرسل">Return to sender</span></a></div>
+</main></section>
+
+<section class="state" data-state="attempt" id="state-attempt" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070415">Parcel {id}</h1>
+<div class="alert alert-ok" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><p><span class="sr" data-copy="common.alert.success" data-ar="تم">Done</span> <span data-copy="parcel.saved" data-ar="تم الحفظ. الحالة: {status}. بحوزة: {holder}." data-v-status="key:recv" data-v-holder="key:off">Saved. Status: {status}. Held by: {holder}.</span></p></div>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.receivedAtOffice" data-ar="وصل إلى المكتب">Received at office</span></p><p data-copy="parcel.history.attempt" data-ar="محاولة التسليم رقم {n}" data-v-n="2">Delivery attempt {n}</p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows">
+<li><div class="row"><span class="grow" data-copy="parcel.history.attempt" data-ar="محاولة التسليم رقم {n}" data-v-n="1">Delivery attempt {n}</span><span data-copy="parcel.status.absent" data-ar="المستلم غائب">Recipient absent</span></div></li>
+<li><div class="row"><span class="grow" data-copy="parcel.status.returnedToOffice" data-ar="أُعيد إلى المكتب">Returned to office</span><span><bdi>Nada Hassan</bdi> <bdi dir="ltr">17:40</bdi></span></div></li>
+</ul>
+<div class="actions"><a class="btn btn-primary mgr-only" href="S-15.html#state-attempt"><span data-copy="mgr.nav.assign" data-ar="إسناد الطرود">Assign parcels</span></a><a class="btn btn-secondary mgr-only" href="#state-to-return"><span data-copy="parcel.decide.returnToSender" data-ar="أعد إلى المرسل">Return to sender</span></a></div>
+</main></section>
+
+<section class="state" data-state="to-return" id="state-to-return" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070415">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.toReturnToSender" data-ar="بانتظار الإعادة إلى المرسل">To be returned to sender</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.office" data-ar="المكتب {office}">Office {office}</b></p></div>
+<div class="actions"><button type="button" class="btn btn-primary" data-reveal="ho"><span data-copy="parcel.handover.record" data-ar="سجّل التسليم للمرسل">Record handover to sender</span></button><a class="btn btn-secondary mgr-only" href="#state-attempt"><span data-copy="parcel.decide.newAttempt" data-ar="ابدأ محاولة تسليم جديدة">Start new delivery attempt</span></a></div>
+<div class="card stack" id="ho" hidden><p data-copy="parcel.handover.question" data-ar="هل سُلِّم الطرد {id} إلى المرسل؟ يُسجَّل ذلك باسمك مع الوقت." data-v-id="NE-070415">Was parcel {id} handed to the sender? This is recorded with your name and the time.</p><div class="actions"><a class="btn btn-primary" href="#state-returned-sender"><span data-copy="parcel.handover.confirm" data-ar="أكّد التسليم للمرسل">Confirm handover to sender</span></a><button type="button" class="btn btn-secondary" data-conceal="ho"><span data-copy="common.cancel" data-ar="إلغاء">Cancel</span></button></div></div>
+</main></section>
+
+<section class="state" data-state="returned-sender" id="state-returned-sender" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070415">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.returnedToSender" data-ar="أُعيد إلى المرسل">Returned to sender</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.returned" data-ar="المرسل (أُعيد إليه)">Sender (returned)</b></p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows"><li><div class="row"><span class="grow" data-copy="parcel.history.handover" data-ar="سجّل {user} التسليم للمرسل في {time}" data-v-user="Layla Karim" data-v-time="18:30">Handover to sender recorded by {user} at {time}</span></div></li></ul>
+</main></section>
+
+<!-- W-12: any other row of a list opens the parcel it names (sample facts travel in the address) -->
+<section class="state" data-state="summary" id="state-summary" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070401" data-p="id">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-st="delivered" data-copy="parcel.status.delivered" data-ar="تم التسليم">Delivered</span><span data-st="receivedAtOffice" data-copy="parcel.status.receivedAtOffice" data-ar="وصل إلى المكتب" hidden>Received at office</span><span data-st="assigned" data-copy="parcel.status.assigned" data-ar="تم الإسناد" hidden>Assigned</span><span data-st="assignedNotConfirmed" data-copy="parcel.status.assignedNotConfirmed" data-ar="تم الإسناد ولم يُؤكَّد" hidden>Assigned, not confirmed</span><span data-st="absent" data-copy="parcel.status.absent" data-ar="المستلم غائب" hidden>Recipient absent</span><span data-st="refused" data-copy="cp.outcome.refused" data-ar="رُفض الاستلام" hidden>Refused</span><span data-st="returnedToOffice" data-copy="parcel.status.returnedToOffice" data-ar="أُعيد إلى المكتب" hidden>Returned to office</span><span data-st="wrongAddress" data-copy="cp.outcome.wrongAddress" data-ar="العنوان خاطئ" hidden>Wrong address</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-h="-" data-copy="parcel.holder.delivered" data-ar="تم التسليم، لا يوجد حامل">Delivered, no holder</b><b data-h="office" data-copy="parcel.holder.office" data-ar="المكتب {office}" hidden>Office {office}</b><b data-h="who" hidden><bdi data-p="holder">Omar Saleh</bdi></b></p><p><span class="sub" data-copy="parcel.office" data-ar="المكتب">Office</span> <b dir="ltr">07</b></p></div>
+<dl class="facts"><div><dt class="k" data-copy="parcel.field.name" data-ar="المستلم">Recipient</dt><dd><bdi data-p="name">Mona Adel</bdi></dd></div></dl>
+</main></section>
+
+<section class="state" data-state="decision-saving" id="state-decision-saving" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070415">Parcel {id}</h1>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.returnedToOffice" data-ar="أُعيد إلى المكتب">Returned to office</span></p></div>
+<p role="status"><span class="spin" aria-hidden="true"></span> <span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></p>
+<div class="actions"><button type="button" class="btn btn-primary" disabled><span data-copy="parcel.decide.newAttempt" data-ar="ابدأ محاولة تسليم جديدة">Start new delivery attempt</span></button><button type="button" class="btn btn-secondary" disabled><span data-copy="parcel.decide.returnToSender" data-ar="أعد إلى المرسل">Return to sender</span></button></div>
+</main></section>
+
+<section class="state" data-state="decision-failed" id="state-decision-failed" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070415">Parcel {id}</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="parcel.error.save" data-ar="لم يتم الحفظ. لم يتغير شيء. أعد المحاولة.">Not saved. Nothing changed. Try again.</span></p></div>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.returnedToOffice" data-ar="أُعيد إلى المكتب">Returned to office</span></p></div>
+<div class="actions"><a class="btn btn-primary" href="#state-attempt"><span data-copy="parcel.decide.newAttempt" data-ar="ابدأ محاولة تسليم جديدة">Start new delivery attempt</span></a><a class="btn btn-secondary" href="#state-to-return"><span data-copy="parcel.decide.returnToSender" data-ar="أعد إلى المرسل">Return to sender</span></a></div>
+</main></section>
+
+<section class="state" data-state="other-office" id="state-other-office" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-110218">Parcel {id}</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="parcel.otherOffice" data-ar="هذا الطرد في مكتب آخر. يمكنك رؤية حالته فقط.">This parcel is at another office. You can see only its status.</span></p></div>
+<div class="panel"><p class="status-word"><span data-copy="parcel.status.receivedAtOffice" data-ar="وصل إلى المكتب">Received at office</span></p><p><span class="sub" data-copy="parcel.holder" data-ar="بحوزة">Held by</span> <b data-copy="parcel.holder.office" data-ar="المكتب {office}" data-v-office="11">Office {office}</b></p><p data-copy="parcel.updated" data-ar="آخر تحديث: {time}" data-v-time="10:30">Last update: {time}</p></div>
+</main></section>
+
+<section class="state" data-state="loading" id="state-loading" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070418">Parcel {id}</h1>
+<p role="status" data-copy="parcel.loading" data-ar="جارٍ تحميل الحالة...">Loading status...</p>
+<div class="panel"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div>
+<dl class="facts"><div><dt class="k" data-copy="parcel.field.sender" data-ar="المرسل">Sender</dt><dd><span class="skel"></span></dd></div><div><dt class="k" data-copy="parcel.field.name" data-ar="المستلم">Recipient</dt><dd><span class="skel"></span></dd></div><div><dt class="k" data-copy="parcel.field.address" data-ar="العنوان">Address</dt><dd><span class="skel"></span></dd></div></dl>
+</main></section>
+
+<section class="state" data-state="error" id="state-error" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070418">Parcel {id}</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="parcel.error.noConnection" data-ar="لا يوجد اتصال. رقم الطرد محفوظ. أعد المحاولة.">No connection. The ID is kept. Try again.</span></p><a class="btn btn-primary" href="S-09.html"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></a></div></div>
+</main></section>
+
+<section class="state" data-state="offline" id="state-offline" hidden><main class="page stack">
+<h1 data-copy="parcel.title" data-ar="الطرد {id}" data-v-id="NE-070418">Parcel {id}</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="parcel.error.noConnection" data-ar="لا يوجد اتصال. رقم الطرد محفوظ. أعد المحاولة.">No connection. The ID is kept. Try again.</span></p><a class="btn btn-primary" href="S-09.html"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></a></div></div>
+</main></section>
+
+<section class="state" data-state="permission-denied" id="state-permission-denied" hidden><main class="page page-narrow stack">
+<h1 data-copy="denied.title" data-ar="هذه الصفحة غير متاحة لدورك">This is not available for your role</h1>
+<a class="btn btn-primary" href="S-27.html"><span data-copy="denied.home" data-ar="اذهب إلى صفحتي الرئيسية">Go to my home</span></a>
+</main></section>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-09 states</strong></p><ul><li><a href="#state-default">default (NE-070418, S4)</a></li><li><a href="#state-unassigned">received, unassigned</a></li><li><a href="#state-missing">reported missing</a></li><li><a href="#state-sms-failed">SMS failed</a></li><li><a href="#state-new">just registered</a></li><li><a href="#state-label-not-printed">label not printed</a></li><li><a href="#state-return">waiting return</a></li><li><a href="#state-doorstep&amp;mgr">variant D: doorstep difference (manager)</a></li><li><a href="#state-not-received&amp;mgr">variant N: not received</a></li><li><a href="#state-success">saved (found, variant F)</a></li><li><a href="#state-edited&amp;mgr">edited (history old and new)</a></li><li><a href="#state-returned&amp;mgr">variant R: awaiting decision (manager)</a></li><li><a href="#state-returned">variant R: awaiting decision (clerk)</a></li><li><a href="#state-attempt&amp;mgr">variant R: new attempt</a></li><li><a href="#state-to-return&amp;mgr">variant R: to be returned to sender</a></li><li><a href="#state-returned-sender">variant R: returned to sender</a></li><li><a href="#state-summary">another listed parcel (short view)</a></li><li><a href="#state-decision-saving&amp;mgr">variant R: saving a decision</a></li><li><a href="#state-decision-failed&amp;mgr">variant R: decision not saved</a></li><li><a href="#state-other-office">other office</a></li><li><a href="#state-loading">loading</a></li><li><a href="#state-error">error</a></li><li><a href="#state-offline">offline</a></li><li><a href="#state-permission-denied">permission denied</a></li></ul><p class="mut">SIMULATED client, sample data. Statements and the recipient of NE-070435 are samples. Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false,mgr=false,P={},D={hub:['Hub','المركز الرئيسي'],off:['Office 07','المكتب 07'],recv:['Received at office','وصل إلى المكتب'],short50:['50.00 CUR short','ناقص 50.00 CUR'],addr:['Address','العنوان'],cod:['Cash on delivery','الدفع عند الاستلام']};
+var DEF={currency:'CUR',office:'07'},LTR={id:1,time:1,n:1,office:1,kg:1,due:1,collected:1,old:1,new:1};
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){t=t.replace(/\{amount\}\s\{currency\}/g,'<bdi class="money" dir="ltr">{amount} {currency}</bdi>').replace(/(\S+) \{(n|time|id|office)\}/g,'<span class="nw">$1 {$2}</span>');return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);if(v===null)v=DEF[k];if(v==null)return m;if(v.indexOf('key:')===0)return D[v.slice(4)][lang==='ar'?1:0];if(k==='amount'||k==='currency')return v;return'<bdi'+(LTR[k]?' dir="ltr"':'')+' class="v-'+k+'">'+String(v).replace(/</g,'&lt;')+'</bdi>'})}
+function field(el){return el.tagName==='INPUT'}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(field(el)){el.setAttribute('placeholder',t);return}if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+$$('[data-copy]').forEach(function(el){el.__en=field(el)?el.getAttribute('placeholder'):el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)});
+function prov(){var p=$('.prov'),t=$('.oh');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar|mgr)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');if(mgr&&!/S-0[15]|S-27/.test(a[0]))t.push('mgr');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+function show(n){var S=$$('.state');if(!S.some(function(s){return s.getAttribute('data-state')===n}))n='default';S.forEach(function(s){s.hidden=s.getAttribute('data-state')!==n});prov()}
+function go(h){var a=d.createElement('a');a.href=url(h);d.body.appendChild(a);a.click()}
+/* D-96: facts of the chosen row (W-12), of a just saved parcel (W-17) and the kept draft (W-14) travel in the address */
+function facts(){/* W-72: a view without these values gets its own sample facts back */$$('[data-p]').forEach(function(e){var k=e.getAttribute('data-p'),c=e.hasAttribute('data-copy');if(e.__d===undefined)e.__d=c?e.getAttribute('data-v-id'):e.textContent;var v=P[k]||e.__d;if(c)set(e,'id',v);else e.textContent=v});
+/* D-97, W-70: the doorstep line shows what the courier recorded in this visit */var dm=(P.door||'').match(/^([\d.]+)~([\s\S]*)$/);if(dm&&+dm[1]<250){var dl=$('[data-copy="parcel.history.doorstep"]'),sh=(250-dm[1]).toFixed(2);D.short50=[sh+' CUR short','ناقص '+sh+' CUR'];dl.setAttribute('data-v-collected',(+dm[1]).toFixed(2));dl.setAttribute('data-v-reason',dm[2]);render(dl)}
+/* W-76, W-80: who recorded the found entry, and the note as typed on S-11 */var fl=$('.state[data-state="success"] [data-copy="parcel.history.found"]');fl.setAttribute('data-v-user',mgr?'Layla Karim':'Samir Adel');fl.setAttribute('data-v-note',P.note||'found behind shelf');render(fl);
+var s=$('.state[data-state="summary"]'),st=P.st||'delivered',h=P.holder||'-';$$('[data-st]',s).forEach(function(e){e.hidden=e.getAttribute('data-st')!==st});$$('[data-h]',s).forEach(function(e){e.hidden=e.getAttribute('data-h')!==(h==='-'?'-':h==='office'?'office':'who')});
+var c=$$('dd',$('.state[data-state="new"]'))[4];if(!c.__o)c.__o=[c.getAttribute('data-copy'),c.getAttribute('data-ar'),c.__en,c.__h,c.__same];
+if(P.cod===''){c.setAttribute('data-copy','parcel.cod.none');c.setAttribute('data-ar','لا يوجد مبلغ للتحصيل');c.__en='No cash to collect';c.__h=c.__en;c.__same=false;c.textContent=c.__en;render(c)}else{c.setAttribute('data-copy',c.__o[0]);c.setAttribute('data-ar',c.__o[1]);c.__en=c.__o[2];c.__h=c.__o[3];c.__same=c.__o[4];set(c,'amount',P.cod||'180.00')}
+var b=$('.reg-only');b.__u='S-06.html#state-empty'+(P.draft?'&draft='+encodeURIComponent(P.draft):'');b.setAttribute('href',url(b.__u))}
+function set(e,k,v){e.setAttribute('data-v-'+k,v);render(e)}
+$('#q').addEventListener('focus',function(){this.select()});
+function hash(first){var st=null,ar=false;P={};$('#q').value='';location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true;else if(x==='reg')d.body.classList.add('reg');else if(x==='mgr'){mgr=true;d.body.classList.add('mgr');var b=$('.brand');b.__u='S-14.html';var u=$('.oh-user');u.setAttribute('data-v-user','Layla Karim');render(u)}else if(x.indexOf('=')>0)P[x.slice(0,x.indexOf('='))]=decodeURIComponent(x.slice(x.indexOf('=')+1))});
+facts();if(ar&&lang!=='ar')setLang('ar');else relink();if(st||first)show(st||'default')}
+function look(f){var i=$('input',f),v=i.value.trim();if(!v){i.focus();return}var m=v.toUpperCase().replace(/\s/g,'').match(/^(NE-?)?(\d{6})$/),k={'070411':'not-received','070418':window.KEEP&&/^door=.*~/.test(KEEP.door)?'doorstep':'default','070435':'unassigned','070412':'sms-failed','070440':'new','110218':'other-office'};
+if(m)go(k[m[2]]?'S-09.html#state-'+k[m[2]]+(P.draft?'&reg&draft='+encodeURIComponent(P.draft):''):'S-10.html#state-empty&value=NE-'+m[2]);else go((/5550142$/.test(v.replace(/\D/g,''))||/reed|mona/i.test(v)?'S-10.html#state-default':'S-10.html#state-empty')+'&value='+encodeURIComponent(v))}
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-lang'))setLang(lang==='ar'?'en':'ar');else if(b.hasAttribute('data-reveal')){/* W-78: focus follows the inline question and returns on cancel */var q=d.getElementById(b.getAttribute('data-reveal'));q.hidden=false;var qp=$('p',q);qp.tabIndex=-1;qp.focus()}else if(b.hasAttribute('data-conceal')){var id=b.getAttribute('data-conceal');d.getElementById(id).hidden=true;$('[data-reveal="'+id+'"]').focus()}else{var f=b.closest('.lookup');if(f&&matchMedia('(max-width: 760px)').matches&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');$('input',f).focus()}}});
+d.addEventListener('submit',function(e){e.preventDefault();look(e.target)});
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

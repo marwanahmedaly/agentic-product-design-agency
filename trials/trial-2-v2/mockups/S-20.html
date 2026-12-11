@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-20 Cash reconciliation - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-screen="S-20" data-req="R-029 R-035 R-036 R-037 R-038 R-039 R-040 R-041 R-042 R-043 R-044 R-045 R-058 R-063 R-069 R-070 R-071 R-072 R-076 R-077 R-079 R-087">
+<!-- Hero screen 2 of 3. Manager, desktop 1366 first, dense table. Uses P-05. Sample: Layla Karim, S4 18:00, started 17:48. Columns follow 04_screens S-20; the table body of every state is built from the templates below plus the data in the script. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5" /><path d="M12 7.6v.1" /></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol>
+</svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<header class="oh"><div class="oh-in">
+  <a class="brand" href="S-14.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect class="wm-bg" width="40" height="40" rx="10" /><path class="wm-wave" d="M7 24c4.2-7 8.4-7 12.6 0s8.4 7 12.6 0" /><circle class="wm-dot" cx="29.5" cy="12" r="3.6" /></svg><span><span class="brand-name" data-copy="signin.brand" data-ar="Nile Express"><b>Nile</b> <span>Express</span></span><span class="brand-sub" data-copy="common.header.office" data-ar="المكتب {office}" data-v-office="07">Office {office}</span></span></a>
+  <form class="lookup" role="search" action="S-10.html" method="get"><label class="sr" for="q" data-copy="lookup.label" data-ar="ابحث عن طرد">Find a parcel</label><input id="q" type="search" autocomplete="off" dir="auto" data-copy="lookup.placeholder" data-ar="رقم الطرد أو رقم الهاتف" placeholder="Parcel ID or phone number"><button type="submit" class="btn-dark"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search" /></svg><span data-copy="lookup.submit" data-ar="بحث">Search</span></button></form>
+  <div class="oh-right"><span class="oh-user" data-copy="common.header.user" data-ar="تم تسجيل الدخول باسم {user}" data-v-user="Layla Karim">Signed in as {user}</span><button type="button" class="btn-dark js-lang"><span data-copy="lang.toggle" data-ar="English">العربية</span></button><a class="link-dark" href="S-01.html#state-success"><span data-copy="common.signout" data-ar="تسجيل الخروج">Sign out</span></a></div>
+</div></header>
+<nav class="mnav" aria-labelledby="mn"><span class="sr" id="mn" data-copy="mgr.nav.label" data-ar="تنقل المدير">Manager navigation</span><div class="mnav-in"><a href="S-06.html#mgr" data-copy="mgr.nav.register" data-ar="تسجيل طرد">Register a parcel</a><a href="S-12.html#mgr" data-copy="mgr.nav.hub" data-ar="استلام شحنة من المركز الرئيسي">Receive a hub batch</a><a href="S-15.html" data-copy="mgr.nav.assign" data-ar="إسناد الطرود">Assign parcels</a><a href="S-16.html" data-copy="mgr.nav.couriers" data-ar="المناديب">Couriers</a><a href="S-20.html" aria-current="page" data-copy="mgr.nav.cash" data-ar="تسوية النقد">Cash reconciliation</a><a href="S-13.html" data-copy="mgr.nav.returns" data-ar="تأكيد المرتجعات">Confirm returns</a><a href="S-24.html" data-copy="mgr.nav.monthly" data-ar="الأرقام الشهرية">Monthly figures</a><a href="S-26.html" data-copy="mgr.nav.cover" data-ar="تغطية دور المدير">Cover for the manager</a></div></nav>
+
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default" data-set="base"><main class="page stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1><p class="started"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock" /></svg><span data-copy="cash.started" data-ar="بدأت في {time}" data-v-time="17:48">Started at {time}</span></p></div>
+  <p class="lede" data-copy="cash.handIn.hint" data-ar="أدخل المبلغ المسلَّم لكل مندوب عليه مبلغ مستحق، حتى لو كان صفرًا.">Enter a hand-in for each courier with cash due, even if it is zero.</p>
+  <div data-slot></div>
+  <div class="actions"><button type="button" class="btn btn-primary js-close" data-next="S-21.html"><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></button></div>
+</main></section>
+
+<section class="state" data-state="doorstep" id="state-doorstep" data-set="d" hidden><main class="page stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1><p class="started"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock" /></svg><span data-copy="cash.started" data-ar="بدأت في {time}" data-v-time="17:48">Started at {time}</span></p></div>
+  <div data-slot></div>
+  <div class="actions"><button type="button" class="btn btn-primary js-close" data-next="S-21.html#state-doorstep"><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></button></div>
+</main></section>
+
+<section class="state" data-state="conflict" id="state-conflict" data-set="c" hidden><main class="page stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1><p class="started"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock" /></svg><span data-copy="cash.started" data-ar="بدأت في {time}" data-v-time="17:48">Started at {time}</span></p></div>
+  <div data-slot></div>
+  <div class="actions"><button type="button" class="btn btn-primary js-close" data-next="S-21.html"><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></button><a class="btn btn-secondary" href="S-19.html#state-cash"><span data-copy="conflicts.title" data-ar="تعارضات تنتظر قرارك">Conflicts to decide</span></a></div>
+</main></section>
+
+<section class="state" data-state="volume" id="state-volume" data-set="v8" hidden><main class="page stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1><p class="started"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock" /></svg><span data-copy="cash.started" data-ar="بدأت في {time}" data-v-time="17:48">Started at {time}</span></p></div>
+  <div data-slot></div>
+  <div class="actions"><button type="button" class="btn btn-primary js-close" data-next="S-21.html#state-volume"><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></button></div>
+</main></section>
+
+<section class="state" data-state="unsent" id="state-unsent" data-set="u" hidden><main class="page stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1><p class="started"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock" /></svg><span data-copy="cash.started" data-ar="بدأت في {time}" data-v-time="17:48">Started at {time}</span></p></div>
+  <div data-slot></div>
+  <div class="actions"><button type="button" class="btn btn-primary js-close" data-next="S-21.html#state-unsent"><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></button></div>
+</main></section>
+
+<section class="state" data-state="empty" id="state-empty" hidden><main class="page page-narrow stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1></div>
+  <div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="cash.empty.noCod" data-ar="لا يوجد مبلغ مستحق اليوم. ما زال بإمكانك إغلاق اليوم.">No cash is due today. You can still close the day.</span></p></div>
+  <div class="actions"><a class="btn btn-primary" href="S-21.html"><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></a></div>
+</main></section>
+
+<section class="state" data-state="empty-noparcels" id="state-empty-noparcels" hidden><main class="page page-narrow stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1></div>
+  <div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="cash.empty.noParcels" data-ar="لا توجد طرود اليوم.">There are no parcels today.</span></p></div>
+</main></section>
+
+<section class="state" data-state="loading" id="state-loading" data-set="loading" hidden><main class="page stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1></div>
+  <p class="started" role="status"><span class="spin" aria-hidden="true"></span><span data-copy="cash.updating" data-ar="جارٍ تحديث الإجماليات...">Updating totals...</span></p>
+  <div data-slot aria-busy="true"></div>
+  <div class="actions"><button type="button" class="btn btn-primary" disabled><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></button></div>
+</main></section>
+
+<section class="state" data-state="error" id="state-error" data-set="error" hidden><main class="page stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1><p class="started"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock" /></svg><span data-copy="cash.started" data-ar="بدأت في {time}" data-v-time="17:48">Started at {time}</span></p></div>
+  <div class="alert alert-error al-blank" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="cash.error.blankRow" data-ar="أدخل المبلغ الذي سلّمه {courier}، حتى لو كان صفرًا." data-v-courier="Hany Reda">Enter the amount handed in by {courier}, even if it is zero.</span></p></div>
+  <div class="alert alert-error al-reason" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="cash.error.reason" data-ar="أضف سببًا لفرق المبلغ المسلَّم عند {courier}." data-v-courier="Omar Saleh">Add a reason for the hand-in difference for {courier}.</span></p></div>
+  <div data-slot></div>
+  <div class="actions"><button type="button" class="btn btn-primary js-close" data-next="S-21.html"><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></button></div>
+</main></section>
+
+<section class="state" data-state="save-failed" id="state-save-failed" data-set="base" hidden><main class="page stack">
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1></div>
+  <div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="cash.error.save" data-ar="لم يتم الحفظ. أرقامك محفوظة. أعد المحاولة.">Not saved. Your figures are kept. Try again.</span></p></div>
+  <div data-slot></div>
+  <div class="actions"><button type="button" class="btn btn-primary js-close" data-next="S-21.html"><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></button></div>
+</main></section>
+
+<section class="state" data-state="offline" id="state-offline" data-set="base" hidden><main class="page stack">
+  <div class="strip" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><span><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="common.offline.strip" data-ar="لا يوجد اتصال. ما كتبته محفوظ.">No connection. What you typed is kept.</span></span></div>
+  <div class="page-head"><h1 data-copy="cash.title" data-ar="تسوية النقد">Cash reconciliation</h1></div>
+  <div data-slot></div>
+  <div class="actions"><button type="button" class="btn btn-primary" disabled><span data-copy="cash.close" data-ar="افحص وأغلق اليوم">Check and close the day</span></button><span class="needs"><span data-copy="common.offline.needsConnection" data-ar="يحتاج إلى اتصال">Needs a connection</span></span></div>
+</main></section>
+
+<section class="state" data-state="permission-denied" id="state-permission-denied" hidden><main class="page page-narrow stack">
+  <h1 data-copy="denied.title" data-ar="هذه الصفحة غير متاحة لدورك">This is not available for your role</h1>
+  <div class="alert alert-info"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="denied.body.cash" data-ar="تسوية النقد من مهام مدير المكتب.">Cash reconciliation is for the office manager.</span></p></div>
+  <div class="actions"><a class="btn btn-primary" href="S-05.html"><span data-copy="denied.home" data-ar="اذهب إلى صفحتي الرئيسية">Go to my home</span></a></div>
+</main></section>
+</div>
+
+<template id="t-table">
+<div class="ledger-wrap"><table class="ledger cash7">
+  <thead><tr><th scope="col" class="col-who" data-copy="cash.col.courier" data-ar="المندوب">Courier</th><th scope="col" class="num col-in" data-copy="cash.col.handedIn" data-ar="المبلغ المسلَّم">Handed in</th><th scope="col" class="num col-exp" data-copy="cash.col.due" data-ar="المبلغ المستحق">Cash due</th><th scope="col" class="num col-exp" data-copy="cash.col.collected" data-ar="المبلغ المحصَّل">Cash collected</th><th scope="col" class="col-diff" data-copy="cash.col.doorstep" data-ar="فرق عند الباب">Doorstep difference</th><th scope="col" class="col-diff" data-copy="cash.col.handinDiff" data-ar="فرق المبلغ المسلَّم">Hand-in difference</th><th scope="col" class="col-why" data-copy="cash.col.reason" data-ar="سبب المدير">Manager's reason</th></tr></thead>
+  <tbody></tbody>
+  <tfoot><tr><th scope="row" class="col-who"><span class="who" data-copy="cash.total" data-ar="إجمالي المكتب">Office total</span></th>
+    <td class="num col-in"><span class="cl" data-copy="cash.col.handedIn" data-ar="المبلغ المسلَّم">Handed in</span><span class="v v-in"><span data-copy="common.amount" data-ar="{amount} {currency}" data-v-amount="0.00">{amount} {currency}</span></span><span class="dash d-in" aria-hidden="true"></span></td>
+    <td class="num col-exp"><span class="cl" data-copy="cash.col.due" data-ar="المبلغ المستحق">Cash due</span><span class="v v-due"><span data-copy="common.amount" data-ar="{amount} {currency}" data-v-amount="0.00">{amount} {currency}</span> <span class="chip chip-prov prov-mark" data-copy="cash.provisional" data-ar="مؤقت" hidden>provisional</span></span><span class="dash d-due" aria-hidden="true"></span></td>
+    <td class="num col-exp"><span class="cl" data-copy="cash.col.collected" data-ar="المبلغ المحصَّل">Cash collected</span><span class="v v-got"><span data-copy="common.amount" data-ar="{amount} {currency}" data-v-amount="0.00">{amount} {currency}</span> <span class="chip chip-prov prov-mark" data-copy="cash.provisional" data-ar="مؤقت" hidden>provisional</span></span><span class="dash d-got" aria-hidden="true"></span></td>
+    <td class="col-diff"><span class="cl" data-copy="cash.col.doorstep" data-ar="فرق عند الباب">Doorstep difference</span><span class="v v-door"><span class="tline t-ds" data-copy="cash.total.doorstepShort" data-ar="النقص عند الباب: {amount} {currency}" data-v-amount="0.00">Short at the door: {amount} {currency}</span><span class="tline t-do" data-copy="cash.total.doorstepOver" data-ar="الزيادة عند الباب: {amount} {currency}" data-v-amount="0.00">Over at the door: {amount} {currency}</span></span><span class="dash d-door" aria-hidden="true"></span></td>
+    <td class="col-diff"><span class="cl" data-copy="cash.col.handinDiff" data-ar="فرق المبلغ المسلَّم">Hand-in difference</span><span class="v v-hand"><span class="tline t-hs" data-copy="cash.total.handinShort" data-ar="النقص عند تسليم النقد: {amount} {currency}" data-v-amount="0.00">Short at hand-in: {amount} {currency}</span><span class="tline t-ho" data-copy="cash.total.handinOver" data-ar="الزيادة عند تسليم النقد: {amount} {currency}" data-v-amount="0.00">Over at hand-in: {amount} {currency}</span></span><span class="dash d-hand" aria-hidden="true"></span></td>
+    <td class="col-why"></td></tr></tfoot>
+</table></div>
+</template>
+
+<template id="t-row">
+<tr class="crow"><th scope="row" class="col-who"><span class="who"></span></th>
+  <td class="num col-in"><span class="cl" data-copy="cash.col.handedIn" data-ar="المبلغ المسلَّم">Handed in</span><div class="in-unit w-in"><label class="sr" for="tpl-hi" data-copy="cash.handIn.sr" data-ar="المبلغ الذي سلّمه {courier}">Amount handed in by {courier}</label><input class="in hi" id="tpl-hi" type="text" inputmode="decimal" dir="ltr" autocomplete="off" aria-required="true"><span class="unit">CUR</span></div><span class="chip chip-quiet nohand" data-copy="cash.noHandinNeeded" data-ar="لا حاجة إلى تسليم مبلغ">No hand-in needed</span></td>
+  <td class="num col-exp"><span class="cl" data-copy="cash.col.due" data-ar="المبلغ المستحق">Cash due</span><span class="v v-due"><span data-copy="common.amount" data-ar="{amount} {currency}">{amount} {currency}</span> <span class="chip chip-prov prov-mark" data-copy="cash.provisional" data-ar="مؤقت" hidden>provisional</span></span><span class="dash d-due" aria-hidden="true"></span></td>
+  <td class="num col-exp"><span class="cl" data-copy="cash.col.collected" data-ar="المبلغ المحصَّل">Cash collected</span><span class="v v-got"><span data-copy="common.amount" data-ar="{amount} {currency}">{amount} {currency}</span> <span class="chip chip-prov prov-mark" data-copy="cash.provisional" data-ar="مؤقت" hidden>provisional</span></span><span class="dash d-got" aria-hidden="true"></span></td>
+  <td class="col-diff"><span class="cl" data-copy="cash.col.doorstep" data-ar="فرق عند الباب">Doorstep difference</span><span class="v v-door"><span class="chip chip-short door-short"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span data-copy="cash.atDoor" data-ar="{difference} عند الباب">{difference} at the door</span></span> <span class="chip chip-over door-over"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><span data-copy="cash.atDoor" data-ar="{difference} عند الباب">{difference} at the door</span></span><span class="chip chip-quiet door-none" data-copy="cash.noDifference" data-ar="لا فرق">No difference</span></span><span class="dash d-door" aria-hidden="true"></span></td>
+  <td class="col-diff"><span class="cl" data-copy="cash.col.handinDiff" data-ar="فرق المبلغ المسلَّم">Hand-in difference</span><span class="v v-hand"><span class="chip chip-short hand-short"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span data-copy="cash.atHandin" data-ar="{difference} عند تسليم النقد">{difference} at hand-in</span></span><span class="chip chip-over hand-over"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><span data-copy="cash.atHandin" data-ar="{difference} عند تسليم النقد">{difference} at hand-in</span></span><span class="chip chip-ok hand-none"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="cash.noDifference" data-ar="لا فرق">No difference</span></span></span><span class="dash d-hand" aria-hidden="true"></span></td>
+  <td class="col-why"><span class="cl" data-copy="cash.col.reason" data-ar="سبب المدير">Manager's reason</span><div class="rs"><label class="sr" for="tpl-rs" data-copy="cash.reason.sr" data-ar="سبب الفرق عند {courier}">Reason for {courier}</label><input class="in rsi" id="tpl-rs" type="text" dir="auto" autocomplete="off"></div><span class="dash rs-dash" aria-hidden="true"></span></td></tr>
+</template>
+<template id="t-door"><tr class="line"><td colspan="7"><span data-copy="cash.doorstep.line" data-ar="الطرد {id}: {difference}. سبب المندوب: {reason}">Parcel {id}: {difference}. Courier reason: {reason}</span></td></tr></template>
+<template id="t-conf"><tr class="line line-warn"><td colspan="7"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg> <span data-copy="cash.conflictLine" data-ar="يشمل مبلغًا مستحقًا {due} {currency} ومبلغًا محصَّلًا {collected} {currency} من الطرد {id}، وهو محل تعارض." data-v-due="60.00" data-v-collected="60.00" data-v-id="NE-070426">Includes cash due {due} {currency} and cash collected {collected} {currency} from parcel {id}, in conflict.</span></td></tr></template>
+<template id="t-unsent"><span class="sub sub-warn"><svg class="ic" aria-hidden="true" focusable="false" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-alert" /></svg> <span data-copy="cash.unsentRow" data-ar="نتائج لم تصل بعد: {n}" data-v-n="2">Outcomes not yet received: {n}</span></span></template>
+
+<p class="sr" role="status" id="live"></p>
+
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+  <p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+  <details class="rv"><summary>Review</summary><div class="rv-panel">
+    <p><strong>S-20 states</strong></p>
+    <ul>
+      <li><a href="#state-default">default</a></li>
+      <li><a href="#state-doorstep">variant D: doorstep difference</a></li>
+      <li><a href="#state-conflict">variant C: cash conflict</a></li>
+      <li><a href="#state-volume">variant V8: 8 couriers</a></li>
+      <li><a href="#state-unsent">variant U: unsent outcomes</a></li>
+      <li><a href="#state-empty">empty (no cash due)</a></li>
+      <li><a href="#state-empty-noparcels">empty (no parcels)</a></li>
+      <li><a href="#state-loading">loading</a></li>
+      <li><a href="#state-error">error (closing refused)</a></li>
+      <li><a href="#state-save-failed">error (save failed)</a></li>
+      <li><a href="#state-offline">offline</a></li>
+      <li><a href="#state-permission-denied">permission denied (clerk)</a></li>
+    </ul>
+    <p class="mut">SIMULATED client, sample data. S4 18:00. V8 courier names beyond the first three, parcel IDs and door reasons in V8 are invented. CUR is a placeholder (Q-65). Arabic is provisional.</p>
+  </div></details>
+</footer>
+
+<script>
+(function () {
+  var d = document, root = d.documentElement, lang = 'en', client = false;
+  var DEF = { currency: 'CUR', office: '07' };
+  var LTR = { id: 1, time: 1, n: 1, office: 1, amount: 1, due: 1, collected: 1, currency: 1 };
+  var SHORT = ['{a} CUR short', 'ناقص {a} CUR'], OVER = ['{a} CUR over', 'زائد {a} CUR'], DOOR = ['{x} at the door', '{x} عند الباب'];
+  function $(s, c) { return (c || d).querySelector(s); }
+  function $$(s, c) { return [].slice.call((c || d).querySelectorAll(s)); }
+  function bdi(v) { return '<bdi dir="ltr">' + v + '</bdi>'; }
+  /* {difference} is built from the cash.short / cash.over wording; "door:" wraps it with cash.atDoor */
+  function diffText(v) {
+    var p = v.split(':'), door = p[0] === 'door'; if (door) p.shift();
+    var i = lang === 'ar' ? 1 : 0, x = (p[0] === 'short' ? SHORT : OVER)[i].replace('{a} CUR', bdi(p[1] + ' CUR'));
+    return door ? DOOR[i].replace('{x}', x) : x;
+  }
+  function fill(t, el) {
+    t = t.replace(/\{(amount|due|collected)\} \{currency\}/g, '<bdi class="money" dir="ltr">{$1} {currency}</bdi>');
+    return t.replace(/\{(\w+)\}/g, function (m, k) {
+      var v = el.getAttribute('data-v-' + k); if (v === null) v = DEF[k];
+      if (v === null || v === undefined) return m;
+      if (k === 'difference') return diffText(v);
+      if (k === 'amount' || k === 'currency' || k === 'due' || k === 'collected') return v;
+      return LTR[k] ? bdi(v) : '<bdi>' + v + '</bdi>';
+    });
+  }
+  function render(el) {
+    var t = lang === 'ar' ? el.getAttribute('data-ar') : el.__en; if (t === null || t === undefined) return;
+    if (el.tagName === 'INPUT') { el.setAttribute('placeholder', t); return; }
+    if (t.indexOf('{') < 0) { if (lang === 'en') { if (el.innerHTML !== el.__h) el.innerHTML = el.__h; return; } if (el.__same) return; }
+    el.innerHTML = fill(t, el);
+  }
+  function reg(el) {
+    if (el.__en === undefined) { el.__en = el.tagName === 'INPUT' ? el.getAttribute('placeholder') : el.textContent.replace(/\s+/g, ' ').trim(); el.__h = el.innerHTML; el.__same = el.__en === el.getAttribute('data-ar'); }
+    render(el);
+  }
+  function clone(id) { return d.importNode($('#' + id).content, true).firstElementChild; }
+  function amt(el, v) { el.setAttribute('data-v-amount', v.toFixed(2)); if (el.__en !== undefined) render(el); }
+
+  /* name, cash due, cash collected, handed in, manager reason, doorstep lines [id, short|over, amount, courier reason], extra */
+  var OM = ['Omar Saleh', 425, 425, '400.00', '25 missing at hand-in', []];
+  var HA = ['Hany Reda', 310, 310, '310.00', '', []];
+  var TA = ['Tarek Yousef', 0, 0, '', '', []];
+  var SETS = {
+    base: [OM, HA, TA],
+    loading: [OM, HA, TA],
+    d: [['Omar Saleh', 425, 375, '375.00', '', [['NE-070418', 'short', 50, 'recipient had only 200']]], HA, TA],
+    c: [['Omar Saleh', 485, 485, '460.00', '25 missing at hand-in', [], 'conflict'], HA, TA],
+    u: [OM, ['Hany Reda', 310, 310, '310.00', '', [], 'unsent'], TA],
+    error: [['Omar Saleh', 425, 425, '400.00', '', []], ['Hany Reda', 310, 310, '', '', []], TA],
+    v8: [
+      ['Omar Saleh', 2100, 2050, '2050.00', '', [['NE-070501', 'short', 50, 'recipient had less cash']]],
+      ['Hany Reda', 1800, 1800, '1775.00', 'counted twice, 25 missing', []],
+      ['Tarek Yousef', 1950, 1950, '1950.00', '', [['NE-070517', 'short', 50, 'recipient had less cash'], ['NE-070522', 'over', 50, 'recipient had no change']]],
+      ['Karim Nabil', 2400, 2400, '2420.00', 'tip handed in by mistake', []],
+      ['Mostafa Gamal', 1500, 1500, '1500.00', '', []],
+      ['Youssef Emad', 1650, 1650, '1650.00', '', []],
+      ['Ahmed Fathy', 2250, 2250, '2250.00', '', []],
+      ['Sherif Wael', 1700, 1700, '1700.00', '', []]
+    ]
+  };
+  var uid = 0;
+  function build(sec) {
+    var set = sec.getAttribute('data-set'), wrap = clone('t-table'), body = $('tbody', wrap);
+    SETS[set].forEach(function (c) {
+      var r = clone('t-row'), nohand = !c[1] && !c[2], id = 'r' + (++uid);
+      r.__c = c; $('.who', r).textContent = c[0];
+      var hi = $('.hi', r), rs = $('.rsi', r), labels = $$('label', r);
+      hi.id = 'h' + id; rs.id = 'm' + id; labels[0].htmlFor = hi.id; labels[1].htmlFor = rs.id;
+      labels.forEach(function (l) { l.setAttribute('data-v-courier', c[0]); });
+      hi.value = c[3]; rs.value = c[4];
+      if (set === 'error') { if (c[0] === 'Hany Reda') hi.setAttribute('aria-invalid', 'true'); if (c[0] === 'Omar Saleh') rs.setAttribute('aria-invalid', 'true'); }
+      if (nohand) $('.in-unit', r).remove(); else $('.nohand', r).remove();
+      amt($('.v-due [data-copy="common.amount"]', r), c[1]); amt($('.v-got [data-copy="common.amount"]', r), c[2]);
+      var ds = 0, dv = 0; c[5].forEach(function (x) { if (x[1] === 'short') ds += x[2]; else dv += x[2]; });
+      r.__ds = ds; r.__dv = dv;
+      $('.door-short [data-copy]', r).setAttribute('data-v-difference', 'short:' + ds.toFixed(2));
+      $('.door-over [data-copy]', r).setAttribute('data-v-difference', 'over:' + dv.toFixed(2));
+      if (c[6] === 'unsent') { $('.col-who', r).appendChild(clone('t-unsent')); r.setAttribute('data-provisional', ''); }
+      body.appendChild(r); r.__lines = [];
+      c[5].forEach(function (x) { var l = clone('t-door'), s = $('[data-copy]', l); s.setAttribute('data-v-id', x[0]); s.setAttribute('data-v-difference', 'door:' + x[1] + ':' + x[2].toFixed(2)); s.setAttribute('data-v-reason', x[3]); body.appendChild(l); r.__lines.push(l); });
+      if (c[6] === 'conflict') { var k = clone('t-conf'); body.appendChild(k); r.__lines.push(k); }
+    });
+    $('[data-slot]', sec).appendChild(wrap);
+    $$('[data-copy]', wrap).forEach(reg);
+    if (set === 'loading') { $$('.v,.d-due,.d-got,.d-door,.d-hand,.rs,.rs-dash', wrap).forEach(function (x) { var s = d.createElement('span'); s.className = 'skel'; s.setAttribute('aria-hidden', 'true'); if (x.className.indexOf('v ') === 0) x.parentNode.insertBefore(s, x); x.hidden = true; }); $$('input', wrap).forEach(function (i) { i.disabled = true; }); return; }
+    var table = $('table', wrap);
+    table.addEventListener('input', function () { recalc(sec); });
+    recalc(sec);
+  }
+  function num(v) { var x = parseFloat((v || '').replace(',', '.')); return isNaN(x) ? null : x; }
+  function showCell(scope, name, on) { $('.v-' + name, scope).hidden = !on; $('.d-' + name, scope).hidden = on; }
+  function recalc(sec) {
+    var T = { inn: 0, due: 0, got: 0, ds: 0, dv: 0, hs: 0, ho: 0 }, ready = true, pending = !!$('[data-provisional]', sec);
+    $$('.crow', sec).forEach(function (r) {
+      var c = r.__c, nohand = !c[1] && !c[2], hi = $('.hi', r), v = hi ? num(hi.value) : null, has = nohand || v !== null;
+      var diff = nohand || v === null ? 0 : Math.round((v - c[2]) * 100) / 100, prov = r.hasAttribute('data-provisional');
+      if (!has) ready = false; else { T.inn += v || 0; T.hs += diff < 0 ? -diff : 0; T.ho += diff > 0 ? diff : 0; }
+      T.due += c[1]; T.got += c[2]; T.ds += r.__ds; T.dv += r.__dv;
+      ['due', 'got', 'door', 'hand'].forEach(function (n) { showCell(r, n, has); });
+      $$('.prov-mark', r).forEach(function (m) { m.hidden = !prov; });
+      $('.door-short', r).hidden = !r.__ds; $('.door-over', r).hidden = !r.__dv; $('.door-none', r).hidden = !!(r.__ds || r.__dv);
+      var s = $('.hand-short', r), o = $('.hand-over', r);
+      s.hidden = !(diff < 0); o.hidden = !(diff > 0); $('.hand-none', r).hidden = diff !== 0 || prov;
+      if (diff) { var t = $('[data-copy]', diff < 0 ? s : o); t.setAttribute('data-v-difference', (diff < 0 ? 'short:' : 'over:') + Math.abs(diff).toFixed(2)); render(t); }
+      $('.rs', r).hidden = !diff; $('.rs-dash', r).hidden = !!diff;
+      r.classList.toggle('has-diff', has && !!(diff || r.__ds || r.__dv));
+      r.__lines.forEach(function (l) { l.hidden = !has; });
+    });
+    var f = $('tfoot tr', sec);
+    ['in', 'due', 'got', 'door', 'hand'].forEach(function (n) { showCell(f, n, ready); });
+    amt($('.v-in [data-copy="common.amount"]', f), T.inn); amt($('.v-due [data-copy="common.amount"]', f), T.due); amt($('.v-got [data-copy="common.amount"]', f), T.got);
+    amt($('.t-ds', f), T.ds); amt($('.t-do', f), T.dv); amt($('.t-hs', f), T.hs); amt($('.t-ho', f), T.ho);
+    $$('.prov-mark', f).forEach(function (m) { m.hidden = !pending; });
+  }
+
+  function placeProv() { var p = $('.prov'), h = $('.oh'); if (p && h) h.insertAdjacentElement('afterend', p); }
+  function url(h) { var a = h.split('#'), t = (a[1] ? a[1].split('&') : []).filter(function (x) { return !/^(client|ar|mgr)$/.test(x); }); if (client) t.push('client'); if (lang === 'ar') t.push('ar'); if (!/S-0[15]/.test(a[0])) t.push('mgr'); return a[0] + (t.length ? '#' + t.join('&') : ''); }
+  function relink() { $$('a[href]').forEach(function (a) { if (a.__u === undefined) a.__u = a.getAttribute('href'); if (/\.html/.test(a.__u)) a.setAttribute('href', url(a.__u)); }); }
+  function setLang(l) { lang = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; $$('[data-copy]').forEach(render); var p = $('.prov'); if (p) p.hidden = l !== 'ar'; relink(); }
+  function show(n) {
+    var S = $$('.state'); if (!S.some(function (s) { return s.getAttribute('data-state') === n; })) n = 'default';
+    S.forEach(function (s) { s.hidden = s.getAttribute('data-state') !== n; });
+    var denied = n === 'permission-denied', u = $('.oh-user'); $('.mnav').hidden = denied;
+    u.setAttribute('data-v-user', denied ? 'Nada Hassan' : 'Layla Karim'); render(u);
+  }
+  function go(h) { var a = d.createElement('a'); a.href = url(h); d.body.appendChild(a); a.click(); }
+  function hash() {
+    var st = null, ar = false;
+    location.hash.slice(1).split('&').forEach(function (x) { if (x.indexOf('state-') === 0) st = x.slice(6); else if (x === 'client') { client = true; d.body.classList.add('client'); } else if (x === 'ar') ar = true; });
+    if (ar && lang !== 'ar') setLang('ar'); else relink();
+    show(st || 'default'); placeProv();
+  }
+  $$('[data-copy]').forEach(reg);
+  /* D-97, W-70: a short delivery recorded by the courier in this visit (variant D); the base day stays as it is without it */
+  (function () {
+    var m = location.hash.match(/[#&]door=([^&]*)/); if (!m) return;
+    var v; try { v = decodeURIComponent(m[1]); } catch (e) { return; }
+    var at = v.indexOf('~'), got = Number(v.slice(0, at));
+    if (at < 1 || !(got >= 0 && got < 250)) return;
+    var sh = Math.round((250 - got) * 100) / 100, why = v.slice(at + 1).replace(/[<>&"]/g, ' ');
+    SETS.base[0] = SETS.loading[0] = ['Omar Saleh', 425, 425 - sh, (425 - sh).toFixed(2), '', [['NE-070418', 'short', sh, why]]];
+  })();
+  $$('.state[data-set]').forEach(build);
+  function close(btn) {
+    var sec = btn.closest('.state'), blank = $('.al-blank'), reason = $('.al-reason');
+    var rows = $$('.crow', sec), err = $('.state[data-state="error"]');
+    $$('[aria-invalid]', sec).forEach(function (i) { i.removeAttribute('aria-invalid'); });
+    for (var k = 0; k < rows.length; k++) {
+      var r = rows[k], c = r.__c, hi = $('.hi', r); if (!hi) continue;
+      var v = num(hi.value), rs = $('.rsi', r), bad = null, box = null;
+      if (v === null) { bad = hi; box = blank; } else if (Math.abs(v - c[2]) >= 0.005 && !rs.value.trim()) { bad = rs; box = reason; }
+      if (bad) {
+        var s = $('[data-v-courier]', box); s.setAttribute('data-v-courier', c[0]); render(s);
+        if (sec !== err) { var old = $('.live-error', sec); if (old) old.remove(); var copy = box.cloneNode(true); copy.classList.add('live-error'); $('.page-head', sec).after(copy); $$('[data-copy]', copy).forEach(function (e) { e.__en = undefined; }); var m = $('p [data-copy]:last-child', copy); m.__en = s.__en; m.__h = s.__h; render(m); }
+        else { blank.hidden = box !== blank; reason.hidden = box !== reason; }
+        bad.setAttribute('aria-invalid', 'true'); bad.focus(); return;
+      }
+    }
+    /* D-96, W-11: the typed hand-ins and reasons travel to S-21 and S-22 */
+    if (!rows.length) { go(btn.getAttribute('data-next')); return; }
+    var pass = rows.map(function (r) { var c = r.__c, hi = $('.hi', r), rs = $('.rsi', r), v = hi ? num(hi.value) : null; return [c[0], c[1], c[2], v, rs && v !== null && Math.abs(v - c[2]) >= 0.005 ? rs.value.trim() : '', c[5], c[6] === 'unsent' ? 1 : 0]; });
+    var next = btn.getAttribute('data-next');
+    go(next + (next.indexOf('#') < 0 ? '#' : '&') + 'cash=' + encodeURIComponent(JSON.stringify(pass)));
+  }
+  /* back from S-21: put the typed figures back */
+  function restore() {
+    var m = location.hash.match(/[#&]cash=([^&]*)/); if (!m) return;
+    var P; try { P = JSON.parse(decodeURIComponent(m[1])); } catch (e) { return; }
+    $$('.state[data-set]').forEach(function (sec) {
+      var hit = false; if (/loading|error/.test(sec.getAttribute('data-set'))) return;
+      $$('.crow', sec).forEach(function (r) { P.forEach(function (p) { if (p[0] !== r.__c[0] || p[1] !== r.__c[1]) return; var hi = $('.hi', r), rs = $('.rsi', r); if (hi && p[3] !== null) { hi.value = Number(p[3]).toFixed(2); hit = true; } if (rs && p[4]) rs.value = p[4]; }); });
+      if (hit) recalc(sec);
+    });
+  }
+  /* A11Y-03: one persistent status, filled after typing pauses */
+  var timer;
+  function announce(r) {
+    if (!r || !r.__c) return;
+    var hi = $('.hi', r), rs = $('.rsi', r), v = hi ? num(hi.value) : null, out = $('#live'); if (v === null) return;
+    var diff = Math.round((v - r.__c[2]) * 100) / 100, chip = $(diff < 0 ? '.hand-short' : diff > 0 ? '.hand-over' : '.hand-none', r);
+    var t = r.__c[0] + ': ' + chip.textContent.replace(/\s+/g, ' ').trim();
+    if (diff && rs && !rs.value.trim()) { var s = $('.al-reason [data-v-courier]'); t += '. ' + (lang === 'ar' ? s.getAttribute('data-ar') : s.__en).replace('{courier}', r.__c[0]); }
+    out.textContent = t;
+  }
+  d.addEventListener('input', function (e) { var r = e.target.closest && e.target.closest('.crow'); if (!r) return; clearTimeout(timer); timer = setTimeout(function () { announce(r); }, 900); });
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('js-lang')) setLang(lang === 'ar' ? 'en' : 'ar');
+    else if (b.classList.contains('js-close')) close(b);
+    else { var f = b.closest('.lookup'); if (f && matchMedia('(max-width: 760px)').matches && !f.classList.contains('open')) { e.preventDefault(); f.classList.add('open'); $('input', f).focus(); } }
+  });
+  d.addEventListener('submit', function (e) {
+    e.preventDefault(); var i = $('input', e.target), v = i.value.trim(); if (!v) { i.focus(); return; }
+    var m = v.toUpperCase().replace(/\s/g, '').match(/^(NE-?)?(\d{6})$/), k = { '070411': 'not-received', '070418': window.KEEP && /^door=.*~/.test(KEEP.door) ? 'doorstep' : 'default', '070435': 'unassigned', '070412': 'sms-failed', '070440': 'new', '110218': 'other-office' };
+    if (m) go(k[m[2]] ? 'S-09.html#state-' + k[m[2]] : 'S-10.html#state-empty&value=NE-' + m[2]);
+    else go((/5550142$/.test(v.replace(/\D/g, '')) || /reed|mona/i.test(v) ? 'S-10.html#state-default' : 'S-10.html#state-empty') + '&value=' + encodeURIComponent(v));
+  });
+  addEventListener('hashchange', function () { hash(); scrollTo(0, 0); });
+  restore();
+  hash();
+})();
+</script>
+</body>
+</html>

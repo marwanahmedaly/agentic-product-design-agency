@@ -1,0 +1,2 @@
+{"flow":"F-04","title":"SEEDED: tick scrolls the page","start":"mockups/S-01.html","steps":[
+ {"do":"click","copy":"row.tick","expect":{"screen":"S-01","noScroll":true}}]}

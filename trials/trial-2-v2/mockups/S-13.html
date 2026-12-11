@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-13 Confirm returns - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-screen="S-13" data-req="R-049 R-041 R-051 R-087 R-052 R-063 R-069 R-070 R-072 R-079 R-092">
+<!-- uses P-09. Nada Hassan, S3 17:30. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<header class="oh"><div class="oh-in">
+<a class="brand" href="S-05.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect class="wm-bg" width="40" height="40" rx="10" /><path class="wm-wave" d="M7 24c4.2-7 8.4-7 12.6 0s8.4 7 12.6 0" /><circle class="wm-dot" cx="29.5" cy="12" r="3.6" /></svg><span><span class="brand-name" data-copy="signin.brand" data-ar="Nile Express">Nile Express</span><span class="brand-sub" data-copy="common.header.office" data-ar="المكتب {office}">Office {office}</span></span></a>
+<form class="lookup" role="search" action="S-10.html" method="get"><label class="sr" for="q" data-copy="lookup.label" data-ar="ابحث عن طرد">Find a parcel</label><input id="q" type="search" autocomplete="off" dir="auto" data-copy="lookup.placeholder" data-ar="رقم الطرد أو رقم الهاتف" placeholder="Parcel ID or phone number"><button type="submit" class="btn-dark"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search" /></svg><span data-copy="lookup.submit" data-ar="بحث">Search</span></button></form>
+<div class="oh-right"><span class="oh-user" data-copy="common.header.user" data-ar="تم تسجيل الدخول باسم {user}" data-v-user="Nada Hassan">Signed in as {user}</span><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button><a class="link-dark" href="S-01.html#state-success"><span data-copy="common.signout" data-ar="تسجيل الخروج">Sign out</span></a></div>
+</div></header>
+<nav class="mnav mgr-only" aria-labelledby="mn"><span class="sr" id="mn" data-copy="mgr.nav.label" data-ar="تنقل المدير">Manager navigation</span><div class="mnav-in"><a href="S-06.html"><span data-copy="mgr.nav.register" data-ar="تسجيل طرد">Register a parcel</span></a><a href="S-12.html"><span data-copy="mgr.nav.hub" data-ar="استلام شحنة من المركز الرئيسي">Receive a hub batch</span></a><a href="S-15.html"><span data-copy="mgr.nav.assign" data-ar="إسناد الطرود">Assign parcels</span></a><a href="S-16.html"><span data-copy="mgr.nav.couriers" data-ar="المناديب">Couriers</span></a><a href="S-20.html"><span data-copy="mgr.nav.cash" data-ar="تسوية النقد">Cash reconciliation</span></a><a href="S-13.html" aria-current="page"><span data-copy="mgr.nav.returns" data-ar="تأكيد المرتجعات">Confirm returns</span></a><a href="S-24.html"><span data-copy="mgr.nav.monthly" data-ar="الأرقام الشهرية">Monthly figures</span></a><a href="S-26.html"><span data-copy="mgr.nav.cover" data-ar="تغطية دور المدير">Cover for the manager</span></a></div></nav>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="page page-narrow stack">
+<h1 data-copy="returns.title" data-ar="تأكيد المرتجعات">Confirm returns</h1>
+<p class="lede" data-copy="returns.hint" data-ar="يبقى الطرد بحوزة المندوب حتى تؤكده هنا.">A parcel stays with the courier until you confirm it here.</p>
+<p><b data-copy="returns.total" data-ar="بانتظار التأكيد: {n}" data-v-n="5">Waiting for confirmation: {n}</b></p>
+<div data-group><div class="gh"><h2 data-copy="returns.group" data-ar="{courier}" data-v-courier="Omar Saleh">{courier}</h2><button type="button" class="btn btn-secondary" data-tickall><span data-copy="returns.tickAll" data-ar="حدد كل طرود {courier}" data-v-courier="Omar Saleh">Tick all for {courier}</span></button></div>
+<ul class="rows">
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="returns.row.outcome" data-ar="{id}، {name}: {outcome}" data-v-id="NE-070415" data-v-name="Mahmoud Ali" data-v-outcome="key:abs">{id}, {name}: {outcome}</span></label></li>
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="returns.row.outcome" data-ar="{id}، {name}: {outcome}" data-v-id="NE-070417" data-v-name="Tamer Zaki" data-v-outcome="key:abs">{id}, {name}: {outcome}</span></label></li>
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="returns.row.outcome" data-ar="{id}، {name}: {outcome}" data-v-id="NE-070420" data-v-name="Ehab Rizk" data-v-outcome="key:ref">{id}, {name}: {outcome}</span></label></li>
+</ul></div>
+<div data-group><div class="gh"><h2 data-copy="returns.group" data-ar="{courier}" data-v-courier="Hany Reda">{courier}</h2><button type="button" class="btn btn-secondary" data-tickall><span data-copy="returns.tickAll" data-ar="حدد كل طرود {courier}" data-v-courier="Hany Reda">Tick all for {courier}</span></button></div>
+<ul class="rows">
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="returns.row.outcome" data-ar="{id}، {name}: {outcome}" data-v-id="NE-070404" data-v-name="Sherif Adly" data-v-outcome="key:wa">{id}, {name}: {outcome}</span></label></li>
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="returns.row.outcome" data-ar="{id}، {name}: {outcome}" data-v-id="NE-070405" data-v-name="Lina Wagdy" data-v-outcome="key:abs">{id}, {name}: {outcome}</span></label></li>
+</ul></div>
+<div class="actions vbar"><span role="status"><b data-copy="returns.ticked" data-ar="المحدد: {n}" data-v-n="0" data-count>Ticked: {n}</b></span><button type="button" class="btn btn-primary" data-ticked data-go="#state-success"><span data-copy="returns.confirm" data-ar="أكّد المرتجعات ({n})" data-v-n="0" data-count>Confirm returns ({n})</span></button></div>
+</main></section>
+
+<!-- C-32 volume variant V40: 40 returns, 8 courier groups, built from the templates below -->
+<section class="state" data-state="volume" id="state-volume" hidden><main class="page page-narrow stack">
+<h1 data-copy="returns.title" data-ar="تأكيد المرتجعات">Confirm returns</h1>
+<p><b data-copy="returns.total" data-ar="بانتظار التأكيد: {n}" data-v-n="40">Waiting for confirmation: {n}</b></p>
+<div class="vtools"><label for="cf" data-copy="returns.filter.courier" data-ar="المندوب">Courier</label>
+<select class="in" id="cf"><option value="" data-copy="returns.filter.all" data-ar="كل المناديب">All couriers</option></select></div>
+<div class="vgroups stack"></div>
+<div class="actions vbar"><span role="status"><b data-copy="returns.ticked" data-ar="المحدد: {n}" data-v-n="0" data-count>Ticked: {n}</b></span><button type="button" class="btn btn-primary" data-ticked data-go="#state-success-partial"><span data-copy="returns.confirm" data-ar="أكّد المرتجعات ({n})" data-v-n="0" data-count>Confirm returns ({n})</span></button></div>
+</main></section>
+
+<section class="state" data-state="volume-empty" id="state-volume-empty" hidden><main class="page page-narrow stack">
+<h1 data-copy="returns.title" data-ar="تأكيد المرتجعات">Confirm returns</h1>
+<p><b data-copy="returns.total" data-ar="بانتظار التأكيد: {n}" data-v-n="35">Waiting for confirmation: {n}</b></p>
+<p data-copy="returns.filter.empty" data-ar="لا توجد مرتجعات بانتظار التأكيد من {courier}. اختر &quot;كل المناديب&quot; لرؤية الباقي." data-v-courier="Sherif Wael">No returns are waiting from {courier}. Choose All couriers to see the rest.</p>
+<div><a class="btn btn-secondary" href="#state-volume"><span data-copy="returns.filter.all" data-ar="كل المناديب">All couriers</span></a></div>
+</main></section>
+
+<template id="t-vg"><div data-group><div class="gh"><h2 data-copy="returns.group" data-ar="{courier}">{courier}</h2><button type="button" class="btn btn-secondary" data-tickall><span data-copy="returns.tickAll" data-ar="حدد كل طرود {courier}">Tick all for {courier}</span></button></div><ul class="rows"></ul></div></template>
+<template id="t-vr"><li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-copy="returns.row.outcome" data-ar="{id}، {name}: {outcome}">{id}, {name}: {outcome}</span></label></li></template>
+
+<section class="state" data-state="success" id="state-success" hidden><main class="page page-narrow stack">
+<h1 data-copy="returns.title" data-ar="تأكيد المرتجعات">Confirm returns</h1>
+<div class="alert alert-ok" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><p><span class="sr" data-copy="common.alert.success" data-ar="تم">Done</span> <span data-copy="returns.success" data-ar="تم تأكيد المرتجعات. الطرود الآن بحوزة المكتب. أكّدها {user} في {time}." data-v-user="Nada Hassan" data-v-time="17:40">Returns confirmed. The office now holds the parcels. Confirmed by {user} at {time}.</span></p></div>
+<p data-copy="returns.awaiting" data-ar="أُعيدت إلى المكتب. بانتظار قرار المدير.">Returned to office. Awaiting the manager's decision.</p>
+<p class="clk-only" data-copy="returns.managerDecides" data-ar="المدير يحدد الخطوة التالية.">The manager decides the next step.</p>
+<div class="actions"><a class="btn btn-primary clk-only" href="S-05.html"><span data-copy="clerkHome.title" data-ar="الرئيسية">Home</span></a><a class="btn btn-primary mgr-only" href="S-10.html#state-awaiting"><span data-copy="returns.decideNext" data-ar="حدد الخطوة التالية">Decide next step</span></a></div>
+</main></section>
+
+<section class="state" data-state="success-partial" id="state-success-partial" hidden><main class="page page-narrow stack">
+<h1 data-copy="returns.title" data-ar="تأكيد المرتجعات">Confirm returns</h1>
+<div class="alert alert-ok" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><p><span class="sr" data-copy="common.alert.success" data-ar="تم">Done</span> <span data-copy="returns.success" data-ar="تم تأكيد المرتجعات. الطرود الآن بحوزة المكتب. أكّدها {user} في {time}." data-v-user="Nada Hassan" data-v-time="17:40">Returns confirmed. The office now holds the parcels. Confirmed by {user} at {time}.</span></p></div>
+<p data-copy="returns.awaiting" data-ar="أُعيدت إلى المكتب. بانتظار قرار المدير.">Returned to office. Awaiting the manager's decision.</p>
+<p data-copy="returns.stillHeld" data-ar="ما زالت بحوزة المندوب: {ids}" data-v-ids="NE-070405">Still held by the courier: {ids}</p>
+<p class="clk-only" data-copy="returns.managerDecides" data-ar="المدير يحدد الخطوة التالية.">The manager decides the next step.</p>
+<div class="actions"><a class="btn btn-primary clk-only" href="S-05.html"><span data-copy="clerkHome.title" data-ar="الرئيسية">Home</span></a><a class="btn btn-primary mgr-only" href="S-10.html#state-awaiting"><span data-copy="returns.decideNext" data-ar="حدد الخطوة التالية">Decide next step</span></a></div>
+</main></section>
+
+<section class="state" data-state="empty" id="state-empty" hidden><main class="page page-narrow stack">
+<h1 data-copy="returns.title" data-ar="تأكيد المرتجعات">Confirm returns</h1>
+<div class="card"><p data-copy="returns.empty" data-ar="لا توجد مرتجعات بانتظار التأكيد.">No returns are waiting.</p></div>
+</main></section>
+
+<section class="state" data-state="loading" data-base="default" data-mod="skel" id="state-loading" hidden><main class="page page-narrow stack">
+<h1 data-copy="returns.title" data-ar="تأكيد المرتجعات">Confirm returns</h1>
+<p role="status" data-copy="common.loading" data-ar="جارٍ التحميل...">Loading...</p>
+</main></section>
+
+<section class="state" data-state="error" data-base="default" id="state-error" hidden><main class="page page-narrow stack">
+<h1 data-copy="returns.title" data-ar="تأكيد المرتجعات">Confirm returns</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="returns.error" data-ar="لم يتم التأكيد. لم يتغير شيء. أعد المحاولة.">Not confirmed. Nothing changed. Try again.</span></p></div>
+</main></section>
+
+<section class="state" data-state="offline" data-base="default" data-mod="off" id="state-offline" hidden><main class="page page-narrow stack">
+<h1 data-copy="returns.title" data-ar="تأكيد المرتجعات">Confirm returns</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="common.offline.strip" data-ar="لا يوجد اتصال. ما كتبته محفوظ.">No connection. What you typed is kept.</span></p></div>
+</main></section>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-13 states</strong></p><ul><li><a href="#state-default">default</a></li><li><a href="#state-success">success</a></li><li><a href="#state-success&amp;mgr">success, manager</a></li><li><a href="#state-success-partial">success, some left with the courier</a></li><li><a href="#state-volume">variant V40: volume</a></li><li><a href="#state-volume-empty">V40: courier with none</a></li><li><a href="#state-empty">empty</a></li><li><a href="#state-loading">loading</a></li><li><a href="#state-error">error</a></li><li><a href="#state-offline">offline</a></li></ul><p class="mut">SIMULATED client, sample data, S3. Hany's two parcel IDs and names are samples. Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false,mgr=false,D={abs:['Recipient absent','المستلم غائب'],ref:['Refused','رُفض الاستلام'],wa:['Wrong address','العنوان خاطئ']};
+var DEF={office:'07'},LTR={id:1,ids:1,time:1,n:1,office:1};
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);if(v===null)v=DEF[k];if(v==null)return m;if(v.indexOf('key:')===0)return D[v.slice(4)][lang==='ar'?1:0];return'<bdi'+(LTR[k]?' dir="ltr"':'')+' class="v-'+k+'">'+v+'</bdi>'})}
+function field(el){return el.tagName==='INPUT'}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(field(el)){el.setAttribute('placeholder',t);return}if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+function reg(el){el.__en=field(el)?el.getAttribute('placeholder'):el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)}
+var SAVE='<span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span>';
+(function(){var s=$('#state-volume'),N=['Adel Samy','Maha Fouad','Hoda Samir','Sami Barakat','Farida Lotfy'],O=['abs','ref','wa'],i=0;['Omar Saleh','Hany Reda','Tarek Yousef','Karim Nabil','Mostafa Gamal','Youssef Emad','Ahmed Fathy','Sherif Wael'].forEach(function(c){var g=$('#t-vg').content.firstElementChild.cloneNode(true);$$('[data-copy]',g).forEach(function(e){e.setAttribute('data-v-courier',c)});for(var j=0;j<5;j++,i++){var li=$('#t-vr').content.firstElementChild.cloneNode(true),t=$('[data-copy]',li);t.setAttribute('data-v-id','NE-070'+(601+i));t.setAttribute('data-v-name',N[(i+j)%5]);t.setAttribute('data-v-outcome','key:'+O[i%3]);$('.rows',g).appendChild(li)}g.setAttribute('data-c',c);$('.vgroups',s).appendChild(g);var o=d.createElement('option');o.value=c;o.textContent=c;$('#cf').appendChild(o)})})();
+$$('.state[data-base]').forEach(function(s){var dst=$('main',s),mod=s.getAttribute('data-mod');[].slice.call($('.state[data-state="default"] main').children).forEach(function(c){if(!c.matches('h1'))dst.appendChild(c.cloneNode(true))});
+if(mod==='skel'){$$('[data-skel]',dst).forEach(function(e){e.removeAttribute('data-copy');e.innerHTML='<span class="skel"></span>'})}
+if(mod){$$('input,button',dst).forEach(function(e){e.disabled=true});$$('.tk',dst).slice(0,mod==='off'?2:0).forEach(function(c){c.checked=true})}
+if(s.getAttribute('data-state')==='error'){$$('.tk',dst).slice(0,2).forEach(function(c){c.checked=true})}});
+$$('[data-copy]').forEach(reg);
+function ticks(s){var n=$$('.tk:checked',s).length;$$('[data-count]',s).forEach(function(e){e.setAttribute('data-v-n',n);render(e)});$$('[data-ticked]',s).forEach(function(b){b.disabled=!n||!!s.getAttribute('data-mod')})}
+function prov(){var p=$('.prov'),t=$('.oh');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar|mgr)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');if(mgr&&!/S-0[15]/.test(a[0]))t.push('mgr');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+function show(n){var S=$$('.state');if(!S.some(function(s){return s.getAttribute('data-state')===n}))n='default';S.forEach(function(s){s.hidden=s.getAttribute('data-state')!==n});prov()}
+function go(h){if(h.indexOf('#state-')===0){show(h.slice(7));scrollTo(0,0);return}var a=d.createElement('a');a.href=url(h);d.body.appendChild(a);a.click()}
+function hash(first){var st=null,ar=false;location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true;else if(x==='mgr'){mgr=true;d.body.classList.add('mgr');$('.brand').__u='S-14.html';var u=$('.oh-user');u.setAttribute('data-v-user','Layla Karim');render(u)}});if(ar&&lang!=='ar')setLang('ar');else relink();if(st||first)show(st||'default')}
+function look(f){var i=$('input',f),v=i.value.trim();if(!v){i.focus();return}var m=v.toUpperCase().replace(/\s/g,'').match(/^(NE-?)?(\d{6})$/),k={'070411':'not-received','070418':window.KEEP&&/^door=.*~/.test(KEEP.door)?'doorstep':'default','070435':'unassigned','070412':'sms-failed','070440':'new','110218':'other-office'};
+if(m)go(k[m[2]]?'S-09.html#state-'+k[m[2]]:'S-10.html#state-empty&value=NE-'+m[2]);else go((/5550142$/.test(v.replace(/\D/g,''))||/reed|mona/i.test(v)?'S-10.html#state-default':'S-10.html#state-empty')+'&value='+encodeURIComponent(v))}
+d.addEventListener('change',function(e){if(e.target.classList.contains('tk'))ticks(e.target.closest('.state'));if(e.target.id==='cf'){var v=e.target.value;$$('.vgroups [data-group]').forEach(function(g){g.hidden=!!v&&g.getAttribute('data-c')!==v})}});
+d.addEventListener('submit',function(e){e.preventDefault();look(e.target)});
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.closest('.state');if(b.hasAttribute('data-lang'))setLang(lang==='ar'?'en':'ar');else if(b.hasAttribute('data-tickall')){$$('.tk',b.closest('[data-group]')).forEach(function(c){c.checked=true});ticks(s)}else if(b.hasAttribute('data-go')){var left=$$('.tk:not(:checked)',s).map(function(c){return $('[data-v-id]',c.parentNode).getAttribute('data-v-id')});if(left.length){var k=$('#state-success-partial [data-v-ids]');k.setAttribute('data-v-ids',left.join(', '));render(k)}var to=left.length?'#state-success-partial':'#state-success';b.disabled=true;b.innerHTML=SAVE;reg(b.lastChild);setTimeout(function(){go(to)},700)}else{var f=b.closest('.lookup');if(f&&matchMedia('(max-width: 760px)').matches&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');$('input',f).focus()}}});
+addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+$$('.state').forEach(function(s){if($('.tk',s))ticks(s)});
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

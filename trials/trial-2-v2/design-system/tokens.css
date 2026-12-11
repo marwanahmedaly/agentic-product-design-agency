@@ -1,0 +1,58 @@
+/* Nile Express ERP design tokens (TRIAL 2, SIMULATED client). Mirrors tokens.json. */
+:root {
+  --color-text: #14231D;
+  --color-text-muted: #4A5B53;
+  --color-bg: #FFFFFF;
+  --color-surface: #F4F7F5;
+  --color-surface-green: #E3F0EA;
+  --color-border: #D3DDD8;
+  --color-border-strong: #7A8C83;
+  --color-brand: #0F5C43;
+  --color-brand-dark: #0B3D2E;
+  --color-on-brand: #FFFFFF;
+  --color-muted-on-dark: #BFD6CB;
+  --color-action: #C2410C;
+  --color-action-hover: #9A3412;
+  --color-on-action: #FFFFFF;
+  --color-accent: #F26A1B;
+  --color-danger: #B42318;
+  --color-danger-bg: #FDECEA;
+  --color-warning: #7A4B00;
+  --color-warning-bg: #FFF3D1;
+  --color-info: #1D4F91;
+  --color-info-bg: #E6EEF8;
+  --color-disabled-bg: #E5EAE7;
+  --color-disabled-text: #55655D;
+  --color-focus: #1D4F91;
+  --color-focus-on-dark: #FFFFFF;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  --text-small: 14px;
+  --text-label: 15px;
+  --text-body: 17px;
+  --text-lead: 19px;
+  --text-h2: 22px;
+  --text-h1: 30px;
+  --text-figure: 44px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  --tap-min: 44px;
+  --tap-courier: 56px;
+  --tap-primary-courier: 72px;
+  --control-height: 48px;
+  --motion: 120ms;
+}

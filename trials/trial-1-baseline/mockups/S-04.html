@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register a parcel</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-04" data-req="R-001 R-002 R-003 R-004 R-005 R-008 R-009 R-010 R-011 R-058 R-062 R-067 R-068 R-069 R-070 R-071 R-072 R-076 R-077 R-081">
+<!-- uses P-07 (provisional hypothesis), P-06. One column in the order a clerk is told details. Required fields marked in the label text, explained once. Save bar sticks to the bottom so the primary action stays on screen. Price, weight and amounts are illustrative samples (Q-01, Q-18). Snapshot T1n 09:10: new parcel NE-204900, walk-in. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-04 (sample data, illustrative), snapshot T1n 09:10, clerk Mona Hassan</span>
+<a href="#state-default">default (filled)</a><a href="#state-empty">empty (new form)</a><a href="#state-loading">loading</a><a href="#state-error">error: fields</a><a href="#state-error-not-saved">error: not saved</a><a href="#state-offline">offline</a><a href="#state-batch">hub batch mode</a><a href="#state-batch-saved">batch: saved</a><a href="#state-restored">draft restored</a><a href="#state-success">success</a><a href="index.html">index</a></div></div>
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" aria-current="page" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page narrow-form">
+<h1 data-copy="s04.title">Register a parcel</h1>
+
+<section data-state="success" id="state-success">
+<div class="card stack"><p class="alert alert-ok" role="status" data-copy-tpl="parcel.title">Parcel NE-204900</p>
+<a class="btn btn-primary" href="S-05.html#state-registered" data-copy-tpl="parcel.title">Parcel NE-204900</a></div>
+</section>
+
+<section data-state="batch-saved" id="state-batch-saved">
+<div class="card stack"><p class="alert alert-ok" role="status" data-copy-tpl="register.batch.saved">Saved. 4 of 6 in this batch.</p>
+<a class="btn btn-primary" href="#state-batch" data-copy="register.save_next">Save and next parcel</a>
+<a class="btn btn-quiet" href="S-06.html" data-copy="register.batch.back">Back to batch</a></div>
+</section>
+
+<section data-state="error-not-saved" id="state-error-not-saved">
+<div class="card stack"><div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="register.error.not_saved">Not saved. The connection was lost. Nothing was lost. Save again.</p></div>
+<p class="mb-0"><span class="strong">Yasmin Ragab</span>, 27 Sample Street, Zone 2</p>
+<a class="btn btn-primary" href="S-05.html#state-registered" data-copy="register.save_print">Save and print label</a></div>
+</section>
+
+<section data-state="restored" id="state-restored">
+<div class="alert alert-info" role="status"><p class="mb-0" data-copy="register.draft.restored">Your earlier entries are back. Check them, then save.</p></div>
+<div class="card stack mt-3">
+<p class="help" data-copy="register.required_marker">Fields marked * are required.</p>
+<p class="mb-0" data-copy-tpl="register.source.line">Source: Walk-in sender</p>
+<div class="field"><label for="s-r"><span data-copy="register.field.sender">Sender</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="s-r" value="Nadia Sami"></div>
+<div class="field"><label for="rn-r"><span data-copy="register.field.recipient_name">Recipient name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="rn-r" value="Yasmin Ragab"></div>
+<div class="field"><label for="ph-r"><span data-copy="register.field.recipient_phone">Recipient phone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ph-r" inputmode="tel" value="0000 000 0000"><p class="help" data-copy-tpl="register.field.recipient_phone_hint">Format: 0000 000 0000</p></div>
+<div class="field"><label for="ad-r"><span data-copy="register.field.address">Delivery address</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ad-r" value="27 Sample Street, Zone 2"></div>
+<div class="sticky-actions"><a class="btn btn-primary" href="S-05.html#state-registered" data-copy="register.save_print">Save and print label</a><a class="btn btn-quiet" href="S-05.html#state-registered" data-copy="register.save_only">Save without printing</a></div>
+</div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<div class="card stack">
+<p class="help" data-copy="register.required_marker">Fields marked * are required.</p>
+<p class="mb-0" data-copy-tpl="register.source.line">Source: Walk-in sender</p>
+<div class="field"><label for="s-l"><span data-copy="register.field.sender">Sender</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="s-l" value="Nadia Sami" disabled></div>
+<div class="field"><label for="rn-l"><span data-copy="register.field.recipient_name">Recipient name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="rn-l" value="Yasmin Ragab" disabled></div>
+<div class="field"><label for="ph-l"><span data-copy="register.field.recipient_phone">Recipient phone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ph-l" value="0000 000 0000" disabled></div>
+<div class="field"><label for="ad-l"><span data-copy="register.field.address">Delivery address</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ad-l" value="27 Sample Street, Zone 2" disabled></div>
+<div class="sticky-actions"><span class="btn btn-primary is-off" role="button" aria-disabled="true" aria-busy="true" tabindex="0"><span class="spinner" aria-hidden="true"></span><span data-copy="register.loading">Saving...</span></span></div>
+</div>
+</section>
+
+<section data-state="offline" id="state-offline">
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="register.offline">No connection. The parcel is not saved yet. Your entries stay on screen. Save again when the connection returns.</p></div>
+<div class="card stack mt-3">
+<p class="help" data-copy="register.required_marker">Fields marked * are required.</p>
+<div class="field"><label for="s-o"><span data-copy="register.field.sender">Sender</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="s-o" value="Nadia Sami"></div>
+<div class="field"><label for="rn-o"><span data-copy="register.field.recipient_name">Recipient name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="rn-o" value="Yasmin Ragab"></div>
+<div class="sticky-actions"><a class="btn btn-primary" href="S-05.html#state-registered" data-copy="register.save_print">Save and print label</a></div>
+</div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="alert alert-error" role="alert" id="sum"><p class="head mb-0" data-copy-tpl="register.error.summary">3 fields need attention. Your other entries are kept.</p></div>
+<div class="card stack mt-3">
+<p class="help" data-copy="register.required_marker">Fields marked * are required.</p>
+<p class="mb-0" data-copy-tpl="register.source.line">Source: Walk-in sender</p>
+<div class="field"><label for="s-x"><span data-copy="register.field.sender">Sender</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="s-x" value="Nadia Sami"></div>
+<div class="field"><label for="rn-x"><span data-copy="register.field.recipient_name">Recipient name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="rn-x" value="Yasmin Ragab"></div>
+<div class="field"><label for="ph-x"><span data-copy="register.field.recipient_phone">Recipient phone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ph-x" inputmode="tel" value="0000 00" aria-invalid="true" aria-describedby="ph-x-e"><p class="err" id="ph-x-e" data-copy-tpl="register.error.phone">That phone number is not valid. Check the digits and try again. Format: 0000 000 0000.</p></div>
+<div class="field"><label for="ad-x"><span data-copy="register.field.address">Delivery address</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ad-x" value="27 Sample Street, Zone 2"></div>
+<div class="field"><label for="w-x"><span data-copy-tpl="register.field.weight">Weight (kg)</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="w-x" inputmode="decimal" value="1.5"></div>
+<div class="field"><label for="z-x"><span data-copy="register.field.zone">Zone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><select class="input short" id="z-x" aria-invalid="true" aria-describedby="z-x-e"><option data-copy="register.zone.placeholder">Choose a zone</option><option data-copy-tpl="register.zone.options.1">Zone 1</option><option data-copy-tpl="register.zone.options.2">Zone 2</option><option data-copy-tpl="register.zone.options.3">Zone 3</option></select><p class="err" id="z-x-e" data-copy="register.error.required.zone">Choose a zone.</p></div>
+<fieldset><legend><span data-copy="register.field.cod">Cash on delivery</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></legend><div class="choice"><label class="opt is-selected"><input type="radio" name="cod-x" checked><span data-copy="register.cod.yes">Yes</span></label><label class="opt"><input type="radio" name="cod-x"><span data-copy="register.cod.no">No</span></label></div></fieldset>
+<div class="field"><label for="cod-x-a"><span data-copy-tpl="register.cod.amount">Amount to collect (EGP)</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="cod-x-a" inputmode="numeric" aria-invalid="true" aria-describedby="cod-x-e"><p class="err" id="cod-x-e" data-copy="register.error.cod_amount">Enter an amount above 0 for cash on delivery.</p></div>
+<div class="sticky-actions"><a class="btn btn-primary" href="#state-default" data-copy="register.save_print">Save and print label</a><a class="btn btn-quiet" href="#state-empty" data-copy="register.clear">Clear form</a></div>
+</div>
+</section>
+
+<section data-state="batch" id="state-batch">
+<div class="card stack">
+<p class="strong mb-0" data-copy-tpl="register.batch.counter">Parcel 4 of 6 in this batch</p>
+<p class="help" data-copy="register.required_marker">Fields marked * are required.</p>
+<p class="mb-0" data-copy-tpl="register.source.line">Source: From the hub</p>
+<div class="field"><label for="s-b"><span data-copy="register.field.sender">Sender</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="s-b" value="Hub sender"><p class="help" data-copy="register.batch.kept">Kept from the previous parcel. You can edit it.</p></div>
+<div class="field"><label for="z-b"><span data-copy="register.field.zone">Zone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><select class="input short" id="z-b"><option data-copy-tpl="register.zone.options.3">Zone 3</option><option data-copy-tpl="register.zone.options.1">Zone 1</option><option data-copy-tpl="register.zone.options.2">Zone 2</option></select><p class="help" data-copy="register.batch.kept">Kept from the previous parcel. You can edit it.</p></div>
+<div class="field"><label for="rn-b"><span data-copy="register.field.recipient_name">Recipient name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="rn-b"></div>
+<div class="field"><label for="ph-b"><span data-copy="register.field.recipient_phone">Recipient phone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ph-b" inputmode="tel"></div>
+<div class="field"><label for="ad-b"><span data-copy="register.field.address">Delivery address</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ad-b"></div>
+<p class="muted" data-copy="register.price_pending">The price shows after you choose weight and zone.</p>
+<div class="sticky-actions"><a class="btn btn-primary" href="#state-batch-saved" data-copy="register.save_next">Save and next parcel</a><a class="btn btn-quiet" href="S-06.html" data-copy="register.batch.back">Back to batch</a></div>
+</div>
+</section>
+
+<section data-state="empty" id="state-empty">
+<div class="card stack">
+<p class="muted" data-copy="register.empty_note">New parcel. Source is set to walk-in.</p>
+<p class="help" data-copy="register.required_marker">Fields marked * are required.</p>
+<p class="mb-0"><span data-copy-tpl="register.source.line">Source: Walk-in sender</span> <a class="link-btn" href="#state-batch" data-copy="register.source.change">Change</a></p>
+<div class="field"><label for="s-e"><span data-copy="register.field.sender">Sender</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="s-e"></div>
+<div class="field"><label for="rn-e"><span data-copy="register.field.recipient_name">Recipient name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="rn-e"></div>
+<div class="field"><label for="ph-e"><span data-copy="register.field.recipient_phone">Recipient phone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ph-e" inputmode="tel"><p class="help" data-copy-tpl="register.field.recipient_phone_hint">Format: 0000 000 0000</p></div>
+<div class="field"><label for="ad-e"><span data-copy="register.field.address">Delivery address</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ad-e"></div>
+<div class="field"><label for="w-e"><span data-copy-tpl="register.field.weight">Weight (kg)</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="w-e" inputmode="decimal"></div>
+<div class="field"><label for="z-e"><span data-copy="register.field.zone">Zone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><select class="input short" id="z-e"><option data-copy="register.zone.placeholder">Choose a zone</option><option data-copy-tpl="register.zone.options.1">Zone 1</option><option data-copy-tpl="register.zone.options.2">Zone 2</option><option data-copy-tpl="register.zone.options.3">Zone 3</option></select></div>
+<fieldset><legend><span data-copy="register.field.cod">Cash on delivery</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></legend><div class="choice"><label class="opt"><input type="radio" name="cod-e"><span data-copy="register.cod.yes">Yes</span></label><label class="opt"><input type="radio" name="cod-e"><span data-copy="register.cod.no">No</span></label></div></fieldset>
+<div class="price-panel"><p class="mb-0 muted" data-copy="register.price_pending">The price shows after you choose weight and zone.</p></div>
+<div class="sticky-actions"><a class="btn btn-primary" href="#state-error" data-copy="register.save_print">Save and print label</a><a class="btn btn-quiet" href="#state-empty" data-copy="register.clear">Clear form</a></div>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="card stack">
+<p class="help" data-copy="register.required_marker">Fields marked * are required.</p>
+<p class="mb-0"><span data-copy-tpl="register.source.line">Source: Walk-in sender</span> <a class="link-btn" href="#state-batch" data-copy="register.source.change">Change</a></p>
+<div class="field"><label for="s-d"><span data-copy="register.field.sender">Sender</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="s-d" value="Nadia Sami"></div>
+<div class="field"><label for="rn-d"><span data-copy="register.field.recipient_name">Recipient name</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="rn-d" value="Yasmin Ragab"></div>
+<div class="field"><label for="ph-d"><span data-copy="register.field.recipient_phone">Recipient phone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ph-d" inputmode="tel" value="0000 000 0000"><p class="help" data-copy-tpl="register.field.recipient_phone_hint">Format: 0000 000 0000</p></div>
+<div class="field"><label for="ad-d"><span data-copy="register.field.address">Delivery address</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input" id="ad-d" value="27 Sample Street, Zone 2"></div>
+<div class="field"><label for="w-d"><span data-copy-tpl="register.field.weight">Weight (kg)</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="w-d" inputmode="decimal" value="1.5"></div>
+<div class="field"><label for="z-d"><span data-copy="register.field.zone">Zone</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><select class="input short" id="z-d"><option data-copy-tpl="register.zone.options.2">Zone 2</option><option data-copy-tpl="register.zone.options.1">Zone 1</option><option data-copy-tpl="register.zone.options.3">Zone 3</option></select></div>
+<fieldset><legend><span data-copy="register.field.cod">Cash on delivery</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></legend><div class="choice"><label class="opt"><input type="radio" name="cod-d"><span data-copy="register.cod.yes">Yes</span></label><label class="opt is-selected"><input type="radio" name="cod-d" checked><span data-copy="register.cod.no">No</span></label></div></fieldset>
+<div class="price-panel"><p class="big-price" data-copy-tpl="register.price">Price: 30 EGP</p></div>
+<div class="sticky-actions"><a class="btn btn-primary" href="S-05.html#state-registered" data-copy="register.save_print">Save and print label</a><a class="btn btn-quiet" href="S-05.html#state-registered" data-copy="register.save_only">Save without printing</a><a class="btn btn-quiet" href="#state-empty" data-copy="register.clear">Clear form</a></div>
+</div>
+</section>
+
+</main></div></div>
+</body>
+</html>

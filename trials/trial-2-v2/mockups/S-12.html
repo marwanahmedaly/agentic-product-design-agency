@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-12 Hub batch receipt - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-screen="S-12" data-req="R-002 R-017 R-046 R-047 R-090 R-004 R-005 R-051 R-052 R-054 R-057 R-058 R-059 R-060 R-063 R-087 R-069 R-070 R-072 R-079">
+<!-- uses P-09 P-02. Nada Hassan, S1. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<header class="oh"><div class="oh-in">
+<a class="brand" href="S-05.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect class="wm-bg" width="40" height="40" rx="10" /><path class="wm-wave" d="M7 24c4.2-7 8.4-7 12.6 0s8.4 7 12.6 0" /><circle class="wm-dot" cx="29.5" cy="12" r="3.6" /></svg><span><span class="brand-name" data-copy="signin.brand" data-ar="Nile Express">Nile Express</span><span class="brand-sub" data-copy="common.header.office" data-ar="المكتب {office}">Office {office}</span></span></a>
+<form class="lookup" role="search" action="S-10.html" method="get"><label class="sr" for="q" data-copy="lookup.label" data-ar="ابحث عن طرد">Find a parcel</label><input id="q" type="search" autocomplete="off" dir="auto" data-copy="lookup.placeholder" data-ar="رقم الطرد أو رقم الهاتف" placeholder="Parcel ID or phone number"><button type="submit" class="btn-dark"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search" /></svg><span data-copy="lookup.submit" data-ar="بحث">Search</span></button></form>
+<div class="oh-right"><span class="oh-user" data-copy="common.header.user" data-ar="تم تسجيل الدخول باسم {user}" data-v-user="Nada Hassan">Signed in as {user}</span><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button><a class="link-dark" href="S-01.html#state-success"><span data-copy="common.signout" data-ar="تسجيل الخروج">Sign out</span></a></div>
+</div></header>
+<nav class="mnav mgr-only" aria-labelledby="mn"><span class="sr" id="mn" data-copy="mgr.nav.label" data-ar="تنقل المدير">Manager navigation</span><div class="mnav-in"><a href="S-06.html"><span data-copy="mgr.nav.register" data-ar="تسجيل طرد">Register a parcel</span></a><a href="S-12.html" aria-current="page"><span data-copy="mgr.nav.hub" data-ar="استلام شحنة من المركز الرئيسي">Receive a hub batch</span></a><a href="S-15.html"><span data-copy="mgr.nav.assign" data-ar="إسناد الطرود">Assign parcels</span></a><a href="S-16.html"><span data-copy="mgr.nav.couriers" data-ar="المناديب">Couriers</span></a><a href="S-20.html"><span data-copy="mgr.nav.cash" data-ar="تسوية النقد">Cash reconciliation</span></a><a href="S-13.html"><span data-copy="mgr.nav.returns" data-ar="تأكيد المرتجعات">Confirm returns</span></a><a href="S-24.html"><span data-copy="mgr.nav.monthly" data-ar="الأرقام الشهرية">Monthly figures</span></a><a href="S-26.html"><span data-copy="mgr.nav.cover" data-ar="تغطية دور المدير">Cover for the manager</span></a></div></nav>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="page stack">
+<h1 data-copy="hub.title" data-ar="شحنة المركز الرئيسي">Hub batch</h1>
+<div class="panel" data-only><p class="status-word" data-skel data-copy="hub.progress" data-ar="تم استلام {n} من {m}" data-v-n="18" data-v-m="20">{n} of {m} received</p><p data-copy="hub.started" data-ar="بدأت في {time}" data-v-time="07:50">Started at {time}</p></div>
+<div class="actions"><a class="btn btn-primary" href="S-06.html#state-hub"><span data-copy="hub.register" data-ar="سجّل الطرد التالي من المركز الرئيسي">Register next hub parcel</span></a><button type="button" class="btn btn-secondary" data-show="shortfall"><span data-copy="hub.finish" data-ar="أنهِ الشحنة">Finish batch</span></button></div>
+<div class="split">
+<div><h2 data-copy="hub.received.title" data-ar="الطرود المستلمة">Received parcels</h2><ul class="rows got"></ul></div>
+<div><h2 data-copy="hub.missing.title" data-ar="لم تُستلم">Not received</h2><p><b data-skel data-copy="hub.missing.count" data-ar="لم تُستلم: {n}" data-v-n="2">Not received: {n}</b></p><p data-copy="hub.missing.note" data-ar="الطرود غير المستلمة لا يمكن إسنادها. يراها المدير ضمن مشكلات اليوم.">Parcels not received cannot be assigned. The manager sees them in the day's problems.</p></div>
+</div>
+</main></section>
+
+<section class="state" data-state="empty" id="state-empty" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.title" data-ar="شحنة المركز الرئيسي">Hub batch</h1>
+<p data-copy="hub.empty.body" data-ar="لا توجد شحنة مفتوحة. أدخل العدد الذي ذكره المركز الرئيسي لبدء شحنة.">No batch is open. Enter the count the hub gave you to start one.</p>
+<form class="card narrowform" data-to="#state-started" novalidate>
+<div class="field"><label for="cnt" data-copy="hub.expected.label" data-ar="كم طردًا ذكر المركز الرئيسي أنه أرسل؟">How many parcels did the hub say it sent?</label><input class="in" id="cnt" type="text" inputmode="numeric" dir="ltr" autocomplete="off" data-af data-need="e-cnt" data-num="1"><p class="msg" id="e-cnt" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="hub.error.count" data-ar="أدخل العدد كرقم صحيح.">Enter the count as a whole number.</span></span></p></div>
+<div class="actions"><button type="submit" class="btn btn-primary"><span data-copy="hub.start" data-ar="ابدأ الشحنة">Start batch</span></button></div>
+</form>
+</main></section>
+
+<section class="state" data-state="started" id="state-started" hidden><main class="page stack">
+<h1 data-copy="hub.title" data-ar="شحنة المركز الرئيسي">Hub batch</h1>
+<div class="panel"><p class="status-word sent" data-copy="hub.progress" data-ar="تم استلام {n} من {m}" data-v-n="0" data-v-m="20">{n} of {m} received</p><p data-copy="hub.started" data-ar="بدأت في {time}" data-v-time="07:50">Started at {time}</p></div>
+<div class="actions"><a class="btn btn-primary" href="S-06.html#state-hub"><span data-copy="hub.register" data-ar="سجّل الطرد التالي من المركز الرئيسي">Register next hub parcel</span></a><button type="button" class="btn btn-secondary" data-show="success"><span data-copy="hub.finish" data-ar="أنهِ الشحنة">Finish batch</span></button></div>
+</main></section>
+
+<section class="state" data-state="success" id="state-success" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.title" data-ar="شحنة المركز الرئيسي">Hub batch</h1>
+<div class="alert alert-ok" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><p><span class="sr" data-copy="common.alert.success" data-ar="تم">Done</span> <span data-copy="hub.summary" data-ar="انتهت الشحنة: المستلم {n}، وغير المستلم {m}. أكّدها {user} في {time}." data-v-n="18" data-v-m="2" data-v-user="Nada Hassan" data-v-time="08:20">Batch finished: {n} received, {m} not received. Confirmed by {user} at {time}.</span></p></div>
+<div class="actions"><button type="button" class="btn btn-primary" data-show="printed"><span data-copy="hub.printAll" data-ar="اطبع ملصقات هذه الشحنة">Print labels for this batch</span></button><a class="btn btn-secondary" href="#state-record"><span data-copy="hub.shortfall.link" data-ar="افتح سجل النقص">Open shortfall record</span></a><a class="btn btn-secondary" href="S-05.html"><span data-copy="clerkHome.title" data-ar="الرئيسية">Home</span></a></div>
+<p data-copy="hub.missing.note" data-ar="الطرود غير المستلمة لا يمكن إسنادها. يراها المدير ضمن مشكلات اليوم.">Parcels not received cannot be assigned. The manager sees them in the day's problems.</p>
+</main></section>
+
+<section class="state" data-state="printed" id="state-printed" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.title" data-ar="شحنة المركز الرئيسي">Hub batch</h1>
+<div class="alert alert-ok" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><p><span class="sr" data-copy="common.alert.success" data-ar="تم">Done</span> <span data-copy="done.labelSent" data-ar="أُرسل الملصق إلى الطابعة">Label sent to printer</span></p></div>
+<div class="actions"><a class="btn btn-primary" href="S-05.html"><span data-copy="clerkHome.title" data-ar="الرئيسية">Home</span></a><a class="btn btn-secondary" href="S-08.html"><span data-copy="done.printAgain" data-ar="اطبع الملصق مرة أخرى">Print label again</span></a></div>
+</main></section>
+
+<section class="state" data-state="shortfall" id="state-shortfall" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.form.title" data-ar="تسجيل النقص">Record the shortfall</h1>
+<div class="panel is-danger"><p data-copy="hub.shortfall.sent" data-ar="العدد المرسل أصلًا: {n}" data-v-n="20">Originally sent: {n}</p><p data-copy="hub.shortfall.received" data-ar="المستلم: {n}" data-v-n="18">Received: {n}</p><p><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg> <b data-copy="hub.shortfall.missing" data-ar="المفقود من العدد الآن: {n}" data-v-n="2">Missing now: {n}</b></p></div>
+<form class="card stack" data-claims data-to="#state-success" novalidate>
+<div class="field"><label for="ch" data-copy="hub.shortfall.claimHub" data-ar="إفادة المركز الرئيسي">What the hub says</label><textarea class="in" id="ch" rows="2" dir="auto" data-af></textarea></div>
+<div class="field"><label for="co" data-copy="hub.shortfall.claimOffice" data-ar="إفادة المكتب">What the office says</label><textarea class="in" id="co" rows="2" dir="auto"></textarea></div>
+<p class="msg" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="hub.shortfall.error.claim" data-ar="عبّئ الإفادتين لإنهاء الشحنة.">Fill in both statements to finish the batch.</span></span></p>
+<p class="lede" data-copy="hub.shortfall.neutralNote" data-ar="يتم تسجيل الإفادتين. ولا يُسمّى أي شخص مسؤولًا.">Both statements are recorded. No one is named as responsible.</p>
+<div class="actions"><button type="submit" class="btn btn-primary"><span data-copy="hub.shortfall.finish" data-ar="أنهِ وسجّل النقص">Finish and record shortfall</span></button></div>
+</form>
+</main></section>
+
+<section class="state" data-state="shortfall-error" id="state-shortfall-error" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.form.title" data-ar="تسجيل النقص">Record the shortfall</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="hub.shortfall.error.save" data-ar="لم يتم الحفظ. لم تنتهِ الشحنة وإفاداتك محفوظة. أعد المحاولة.">Not saved. The batch is not finished and your statements are kept. Try again.</span></p></div>
+<form class="card stack" data-claims data-to="#state-success" novalidate>
+<div class="field"><label for="ch-e" data-copy="hub.shortfall.claimHub" data-ar="إفادة المركز الرئيسي">What the hub says</label><textarea class="in" id="ch-e" rows="2" dir="auto">driver states 20 parcels on the 07:50 run</textarea></div>
+<div class="field"><label for="co-e" data-copy="hub.shortfall.claimOffice" data-ar="إفادة المكتب">What the office says</label><textarea class="in" id="co-e" rows="2" dir="auto">18 parcels counted and confirmed at Office 07</textarea></div>
+<p class="msg" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="hub.shortfall.error.claim" data-ar="عبّئ الإفادتين لإنهاء الشحنة.">Fill in both statements to finish the batch.</span></span></p>
+<div class="actions"><button type="submit" class="btn btn-primary"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></button></div>
+</form>
+</main></section>
+
+<section class="state" data-state="shortfall-saving" id="state-shortfall-saving" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.form.title" data-ar="تسجيل النقص">Record the shortfall</h1>
+<div class="card stack">
+<div class="field"><label for="ch-s" data-copy="hub.shortfall.claimHub" data-ar="إفادة المركز الرئيسي">What the hub says</label><textarea class="in" id="ch-s" rows="2" dir="auto" readonly>driver states 20 parcels on the 07:50 run</textarea></div>
+<div class="field"><label for="co-s" data-copy="hub.shortfall.claimOffice" data-ar="إفادة المكتب">What the office says</label><textarea class="in" id="co-s" rows="2" dir="auto" readonly>18 parcels counted and confirmed at Office 07</textarea></div>
+<div class="actions"><button type="button" class="btn btn-primary" disabled><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></button></div>
+</div>
+</main></section>
+
+<section class="state" data-state="shortfall-offline" id="state-shortfall-offline" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.form.title" data-ar="تسجيل النقص">Record the shortfall</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="common.offline.strip" data-ar="لا يوجد اتصال. ما كتبته محفوظ.">No connection. What you typed is kept.</span></p></div>
+<div class="card stack">
+<div class="field"><label for="ch-o" data-copy="hub.shortfall.claimHub" data-ar="إفادة المركز الرئيسي">What the hub says</label><textarea class="in" id="ch-o" rows="2" dir="auto">driver states 20 parcels on the 07:50 run</textarea></div>
+<div class="field"><label for="co-o" data-copy="hub.shortfall.claimOffice" data-ar="إفادة المكتب">What the office says</label><textarea class="in" id="co-o" rows="2" dir="auto">18 parcels counted and confirmed at Office 07</textarea></div>
+<div class="actions"><button type="button" class="btn btn-primary" disabled><span data-copy="hub.shortfall.finish" data-ar="أنهِ وسجّل النقص">Finish and record shortfall</span></button><span class="needs"><span data-copy="common.offline.needsConnection" data-ar="يحتاج إلى اتصال">Needs a connection</span></span></div>
+</div>
+</main></section>
+
+<section class="state" data-state="list-loading" id="state-list-loading" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.list.title" data-ar="نواقص شحنات المركز الرئيسي">Hub shortfalls</h1>
+<p role="status" data-copy="common.loading" data-ar="جارٍ التحميل...">Loading...</p>
+<div class="card"><span class="skel"></span><span class="skel"></span></div>
+</main></section>
+
+<section class="state" data-state="list-error" id="state-list-error" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.list.title" data-ar="نواقص شحنات المركز الرئيسي">Hub shortfalls</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="common.error.loadFailed" data-ar="تعذّر التحميل. أعد المحاولة.">This could not load. Try again.</span></p><a class="btn btn-primary" href="#state-list"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></a></div></div>
+</main></section>
+
+<section class="state" data-state="record-loading" id="state-record-loading" hidden><main class="page stack">
+<h1 data-copy="hub.shortfall.list.title" data-ar="نواقص شحنات المركز الرئيسي">Hub shortfalls</h1>
+<p role="status" data-copy="common.loading" data-ar="جارٍ التحميل...">Loading...</p>
+<div class="panel"><span class="skel"></span><span class="skel"></span></div>
+</main></section>
+
+<section class="state" data-state="record-error" id="state-record-error" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.list.title" data-ar="نواقص شحنات المركز الرئيسي">Hub shortfalls</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="common.error.loadFailed" data-ar="تعذّر التحميل. أعد المحاولة.">This could not load. Try again.</span></p><a class="btn btn-primary" href="#state-record"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></a></div></div>
+</main></section>
+
+<section class="state" data-state="record-offline" id="state-record-offline" hidden><main class="page stack">
+<h1 data-copy="hub.shortfall.list.row" data-ar="شحنة بتاريخ {date}. المفقود من العدد: {n}" data-v-date="2026-12-04" data-v-n="2">Batch of {date}. Missing: {n}</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="common.error.noConnection" data-ar="لا يوجد اتصال. لم يتغير شيء. أعد المحاولة عند عودته.">No connection. Nothing was changed. Try again when it is back.</span></p></div>
+<div class="panel is-danger"><p data-copy="hub.shortfall.sent" data-ar="العدد المرسل أصلًا: {n}" data-v-n="20">Originally sent: {n}</p><p data-copy="hub.shortfall.received" data-ar="المستلم: {n}" data-v-n="18">Received: {n}</p><p class="status-word"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg> <span data-copy="hub.shortfall.missing" data-ar="المفقود من العدد الآن: {n}" data-v-n="2">Missing now: {n}</span></p></div>
+<div class="actions"><button type="button" class="btn btn-primary" disabled><span data-copy="hub.shortfall.registerLate" data-ar="سجّل طردًا متأخرًا">Register late parcel</span></button><button type="button" class="btn btn-secondary" disabled><span data-copy="hub.shortfall.correct" data-ar="صحّح العدد">Correct the count</span></button><span class="needs"><span data-copy="common.offline.needsConnection" data-ar="يحتاج إلى اتصال">Needs a connection</span></span></div>
+</main></section>
+
+<section class="state" data-state="correct-saving" id="state-correct-saving" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.correct" data-ar="صحّح العدد">Correct the count</h1>
+<p data-copy="hub.shortfall.correct.original" data-ar="العدد المرسل الأصلي: {n}" data-v-n="20">Original count sent: {n}</p>
+<div class="card stack">
+<div class="field"><label for="nc-s" data-copy="hub.shortfall.correct.count" data-ar="العدد المرسل بعد التصحيح">Corrected count sent</label><input class="in" id="nc-s" type="text" dir="ltr" value="19" readonly></div>
+<div class="field"><label for="nr-s" data-copy="hub.shortfall.correct.reason" data-ar="السبب (مطلوب)">Reason (required)</label><textarea class="in" id="nr-s" rows="2" dir="auto" readonly>hub recount</textarea></div>
+<div class="actions"><button type="button" class="btn btn-primary" disabled><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></button></div>
+</div>
+</main></section>
+
+<section class="state" data-state="correct-failed" id="state-correct-failed" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.correct" data-ar="صحّح العدد">Correct the count</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="hub.shortfall.correct.error.save" data-ar="لم يتم الحفظ. لم يتغير شيء. أعد المحاولة.">Not saved. Nothing changed. Try again.</span></p></div>
+<p data-copy="hub.shortfall.correct.original" data-ar="العدد المرسل الأصلي: {n}" data-v-n="20">Original count sent: {n}</p>
+<form class="card stack" data-claims data-min="18" data-to="#state-record-corrected" novalidate>
+<div class="field"><label for="nc-f" data-copy="hub.shortfall.correct.count" data-ar="العدد المرسل بعد التصحيح">Corrected count sent</label><input class="in" id="nc-f" type="text" inputmode="numeric" dir="ltr" autocomplete="off" value="19"></div>
+<div class="field"><label for="nr-f" data-copy="hub.shortfall.correct.reason" data-ar="السبب (مطلوب)">Reason (required)</label><textarea class="in" id="nr-f" rows="2" dir="auto">hub recount</textarea></div>
+<p class="msg" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="hub.shortfall.correct.error" data-ar="أدخل السبب وعددًا صحيحًا لا يقل عن المستلم: {n}" data-v-n="18">Enter a reason and a whole number, not below the number received: {n}</span></span></p>
+<div class="actions"><button type="submit" class="btn btn-primary"><span data-copy="hub.shortfall.correct.save" data-ar="احفظ التصحيح">Save correction</span></button><a class="btn btn-secondary" href="#state-record"><span data-copy="common.cancel" data-ar="إلغاء">Cancel</span></a></div>
+</form>
+</main></section>
+
+<section class="state" data-state="list" id="state-list" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.list.title" data-ar="نواقص شحنات المركز الرئيسي">Hub shortfalls</h1>
+<ul class="rows"><li><a class="row" href="#state-record"><b class="grow" data-copy="hub.shortfall.list.row" data-ar="شحنة بتاريخ {date}. المفقود من العدد: {n}" data-v-date="2026-12-04" data-v-n="2">Batch of {date}. Missing: {n}</b><span class="chip chip-short" data-copy="hub.shortfall.open" data-ar="مفتوح">Open</span></a></li></ul>
+</main></section>
+
+<section class="state" data-state="list-empty" id="state-list-empty" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.list.title" data-ar="نواقص شحنات المركز الرئيسي">Hub shortfalls</h1>
+<div class="card"><p data-copy="hub.shortfall.list.empty" data-ar="لا توجد نواقص. يظهر هنا سجل عند إنهاء شحنة ناقصة.">No hub shortfalls. A record appears here when a batch is finished short.</p></div>
+</main></section>
+
+<section class="state" data-state="record" id="state-record" hidden><main class="page stack">
+<h1 data-copy="hub.shortfall.list.row" data-ar="شحنة بتاريخ {date}. المفقود من العدد: {n}" data-v-date="2026-12-04" data-v-n="2">Batch of {date}. Missing: {n}</h1>
+<p><span class="chip chip-short" data-copy="hub.shortfall.open" data-ar="مفتوح">Open</span></p>
+<div class="panel is-danger"><p data-copy="hub.shortfall.sent" data-ar="العدد المرسل أصلًا: {n}" data-v-n="20">Originally sent: {n}</p><p data-copy="hub.shortfall.received" data-ar="المستلم: {n}" data-v-n="18">Received: {n}</p><p class="status-word"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg> <span data-copy="hub.shortfall.missing" data-ar="المفقود من العدد الآن: {n}" data-v-n="2">Missing now: {n}</span></p></div>
+<div class="split even"><div><h2 data-copy="hub.shortfall.claimHub" data-ar="إفادة المركز الرئيسي">What the hub says</h2><p><bdi>driver states 20 parcels on the 07:50 run</bdi></p></div><div><h2 data-copy="hub.shortfall.claimOffice" data-ar="إفادة المكتب">What the office says</h2><p><bdi>18 parcels counted and confirmed at Office 07</bdi></p></div></div>
+<p class="lede" data-copy="hub.shortfall.neutralNote" data-ar="يتم تسجيل الإفادتين. ولا يُسمّى أي شخص مسؤولًا.">Both statements are recorded. No one is named as responsible.</p>
+<p data-copy="hub.shortfall.recordedBy" data-ar="سجّله {user} في {time}" data-v-user="Nada Hassan" data-v-time="08:35">Recorded by {user} at {time}</p>
+<div class="actions"><a class="btn btn-primary" href="S-06.html#state-late"><span data-copy="hub.shortfall.registerLate" data-ar="سجّل طردًا متأخرًا">Register late parcel</span></a><a class="btn btn-secondary" href="#state-correct"><span data-copy="hub.shortfall.correct" data-ar="صحّح العدد">Correct the count</span></a></div>
+</main></section>
+
+<section class="state" data-state="record-late" id="state-record-late" hidden><main class="page stack">
+<h1 data-copy="hub.shortfall.list.row" data-ar="شحنة بتاريخ {date}. المفقود من العدد: {n}" data-v-date="2026-12-04" data-v-n="1">Batch of {date}. Missing: {n}</h1>
+<p><span class="chip chip-short" data-copy="hub.shortfall.open" data-ar="مفتوح">Open</span></p>
+<div class="panel is-danger"><p data-copy="hub.shortfall.sent" data-ar="العدد المرسل أصلًا: {n}" data-v-n="20">Originally sent: {n}</p><p data-copy="hub.shortfall.received" data-ar="المستلم: {n}" data-v-n="18">Received: {n}</p><p class="status-word"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg> <span data-copy="hub.shortfall.missing" data-ar="المفقود من العدد الآن: {n}" data-v-n="1">Missing now: {n}</span></p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows"><li><div class="row"><span class="grow" data-copy="hub.shortfall.lateParcel" data-ar="طرد متأخر {id}، سجّله {user} في {time}" data-v-id="NE-070441" data-v-user="Samir Adel" data-v-time="09:10">Late parcel {id}, registered by {user} at {time}</span><bdi dir="ltr">2026-12-05</bdi></div></li></ul>
+<div class="split even"><div><h2 data-copy="hub.shortfall.claimHub" data-ar="إفادة المركز الرئيسي">What the hub says</h2><p><bdi>driver states 20 parcels on the 07:50 run</bdi></p></div><div><h2 data-copy="hub.shortfall.claimOffice" data-ar="إفادة المكتب">What the office says</h2><p><bdi>18 parcels counted and confirmed at Office 07</bdi></p></div></div>
+<div class="actions"><a class="btn btn-primary" href="S-06.html#state-late"><span data-copy="hub.shortfall.registerLate" data-ar="سجّل طردًا متأخرًا">Register late parcel</span></a><a class="btn btn-secondary" href="#state-correct"><span data-copy="hub.shortfall.correct" data-ar="صحّح العدد">Correct the count</span></a></div>
+</main></section>
+
+<section class="state" data-state="record-closed" id="state-record-closed" hidden><main class="page stack">
+<h1 data-copy="hub.shortfall.list.row" data-ar="شحنة بتاريخ {date}. المفقود من العدد: {n}" data-v-date="2026-12-04" data-v-n="0">Batch of {date}. Missing: {n}</h1>
+<p><span class="chip chip-ok" data-copy="hub.shortfall.closed" data-ar="مغلق">Closed</span></p>
+<div class="panel"><p data-copy="hub.shortfall.sent" data-ar="العدد المرسل أصلًا: {n}" data-v-n="20">Originally sent: {n}</p><p data-copy="hub.shortfall.received" data-ar="المستلم: {n}" data-v-n="18">Received: {n}</p><p class="status-word" data-copy="hub.shortfall.missing" data-ar="المفقود من العدد الآن: {n}" data-v-n="0">Missing now: {n}</p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows"><li><div class="row"><span class="grow" data-copy="hub.shortfall.lateParcel" data-ar="طرد متأخر {id}، سجّله {user} في {time}" data-v-id="NE-070441" data-v-user="Samir Adel" data-v-time="09:10">Late parcel {id}, registered by {user} at {time}</span></div></li><li><div class="row"><span class="grow" data-copy="hub.shortfall.lateParcel" data-ar="طرد متأخر {id}، سجّله {user} في {time}" data-v-id="NE-070442" data-v-user="Samir Adel" data-v-time="09:14">Late parcel {id}, registered by {user} at {time}</span></div></li></ul>
+<div class="split even"><div><h2 data-copy="hub.shortfall.claimHub" data-ar="إفادة المركز الرئيسي">What the hub says</h2><p><bdi>driver states 20 parcels on the 07:50 run</bdi></p></div><div><h2 data-copy="hub.shortfall.claimOffice" data-ar="إفادة المكتب">What the office says</h2><p><bdi>18 parcels counted and confirmed at Office 07</bdi></p></div></div>
+</main></section>
+
+<section class="state" data-state="record-corrected" id="state-record-corrected" hidden><main class="page stack">
+<h1 data-copy="hub.shortfall.list.row" data-ar="شحنة بتاريخ {date}. المفقود من العدد: {n}" data-v-date="2026-12-04" data-v-n="1">Batch of {date}. Missing: {n}</h1>
+<p><span class="chip chip-short" data-copy="hub.shortfall.open" data-ar="مفتوح">Open</span></p>
+<div class="panel is-danger"><p data-copy="hub.shortfall.sent" data-ar="العدد المرسل أصلًا: {n}" data-v-n="20">Originally sent: {n}</p><p data-copy="hub.shortfall.received" data-ar="المستلم: {n}" data-v-n="18">Received: {n}</p><p class="status-word"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg> <span data-copy="hub.shortfall.missing" data-ar="المفقود من العدد الآن: {n}" data-v-n="1">Missing now: {n}</span></p></div>
+<h2 data-copy="parcel.history.title" data-ar="السجل">History</h2><ul class="rows"><li><div class="row"><span class="grow" data-copy="hub.shortfall.correct.history" data-ar="صُحّح العدد المرسل من {old} إلى {new}. السبب: {reason}. {user}، {time}" data-v-old="20" data-v-new="19" data-v-reason="hub recount" data-v-user="Layla Karim" data-v-time="09:30">Count sent corrected from {old} to {new}. Reason: {reason}. {user}, {time}</span></div></li></ul>
+<div class="split even"><div><h2 data-copy="hub.shortfall.claimHub" data-ar="إفادة المركز الرئيسي">What the hub says</h2><p><bdi>driver states 20 parcels on the 07:50 run</bdi></p></div><div><h2 data-copy="hub.shortfall.claimOffice" data-ar="إفادة المكتب">What the office says</h2><p><bdi>18 parcels counted and confirmed at Office 07</bdi></p></div></div>
+<div class="actions"><a class="btn btn-primary" href="S-06.html#state-late"><span data-copy="hub.shortfall.registerLate" data-ar="سجّل طردًا متأخرًا">Register late parcel</span></a><a class="btn btn-secondary" href="#state-correct"><span data-copy="hub.shortfall.correct" data-ar="صحّح العدد">Correct the count</span></a></div>
+</main></section>
+
+<section class="state" data-state="correct" id="state-correct" hidden><main class="page page-narrow stack">
+<h1 data-copy="hub.shortfall.correct" data-ar="صحّح العدد">Correct the count</h1>
+<p data-copy="hub.shortfall.correct.original" data-ar="العدد المرسل الأصلي: {n}" data-v-n="20">Original count sent: {n}</p>
+<form class="card stack" data-claims data-min="18" data-to="#state-record-corrected" novalidate>
+<div class="field"><label for="nc" data-copy="hub.shortfall.correct.count" data-ar="العدد المرسل بعد التصحيح">Corrected count sent</label><input class="in" id="nc" type="text" inputmode="numeric" dir="ltr" autocomplete="off" data-af></div>
+<div class="field"><label for="nr" data-copy="hub.shortfall.correct.reason" data-ar="السبب (مطلوب)">Reason (required)</label><textarea class="in" id="nr" rows="2" dir="auto"></textarea></div>
+<p class="msg" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="hub.shortfall.correct.error" data-ar="أدخل السبب وعددًا صحيحًا لا يقل عن المستلم: {n}" data-v-n="18">Enter a reason and a whole number, not below the number received: {n}</span></span></p>
+<div class="actions"><button type="submit" class="btn btn-primary"><span data-copy="hub.shortfall.correct.save" data-ar="احفظ التصحيح">Save correction</span></button><a class="btn btn-secondary" href="#state-record"><span data-copy="common.cancel" data-ar="إلغاء">Cancel</span></a></div>
+</form>
+</main></section>
+
+<section class="state" data-state="permission-denied" id="state-permission-denied" hidden><main class="page page-narrow stack">
+<h1 data-copy="denied.title" data-ar="هذه الصفحة غير متاحة لدورك">This is not available for your role</h1>
+<p data-copy="denied.body.shortfall" data-ar="سجلات نقص شحنات المركز الرئيسي مخصصة للموظفين ومدير المكتب. اطلب ذلك من أحدهم.">Hub shortfall records are for clerks and the office manager. Ask one of them.</p>
+<a class="btn btn-primary" href="S-27.html"><span data-copy="denied.home" data-ar="اذهب إلى صفحتي الرئيسية">Go to my home</span></a>
+</main></section>
+
+<section class="state" data-state="loading" data-base="default" data-mod="skel" id="state-loading" hidden><main class="page stack">
+<h1 data-copy="hub.title" data-ar="شحنة المركز الرئيسي">Hub batch</h1>
+<p role="status" data-copy="common.loading" data-ar="جارٍ التحميل...">Loading...</p>
+<div class="panel"><span class="skel"></span><span class="skel"></span></div>
+</main></section>
+
+<section class="state" data-state="error" data-base="default" id="state-error" hidden><main class="page stack">
+<h1 data-copy="hub.title" data-ar="شحنة المركز الرئيسي">Hub batch</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="hub.error.print" data-ar="لم تُطبع بعض الملصقات. يبقى كل طرد بعلامة &quot;لم تتم طباعة الملصق&quot;. أعد المحاولة.">Some labels did not print. Each parcel keeps "Label not printed". Try again.</span></p><button type="button" class="btn btn-secondary" data-show="printed"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></button></div></div>
+</main></section>
+
+<section class="state" data-state="offline" data-base="default" data-mod="off" id="state-offline" hidden><main class="page stack">
+<h1 data-copy="hub.title" data-ar="شحنة المركز الرئيسي">Hub batch</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="common.offline.strip" data-ar="لا يوجد اتصال. ما كتبته محفوظ.">No connection. What you typed is kept.</span></p></div>
+<div class="panel"><p class="status-word" data-copy="hub.progress" data-ar="تم استلام {n} من {m}" data-v-n="18" data-v-m="20">{n} of {m} received</p></div>
+</main></section>
+</div>
+<template id="rec"><li><div class="row"><span class="grow" data-skel data-copy="hub.received.row" data-ar="{id}، أكّده {user} في {time}" data-v-user="Nada Hassan">{id}, confirmed by {user} at {time}</span></div></li></template>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-12 states</strong></p><ul><li><a href="#state-default">default (18 of 20)</a></li><li><a href="#state-empty">no open batch</a></li><li><a href="#state-started">just started</a></li><li><a href="#state-success">finished</a></li><li><a href="#state-printed">labels sent</a></li><li><a href="#state-loading">loading</a></li><li><a href="#state-error">print failed</a></li><li><a href="#state-offline">offline</a></li><li><a href="#state-shortfall">shortfall form</a></li><li><a href="#state-shortfall-saving">shortfall saving</a></li><li><a href="#state-shortfall-error">shortfall save failed</a></li><li><a href="#state-shortfall-offline">shortfall form offline</a></li><li><a href="#state-list-loading">shortfall list loading</a></li><li><a href="#state-list-error">shortfall list failed</a></li><li><a href="#state-record-loading">record loading</a></li><li><a href="#state-record-error">record failed</a></li><li><a href="#state-record-offline">record offline</a></li><li><a href="#state-correct-saving">correction saving</a></li><li><a href="#state-correct-failed">correction save failed</a></li><li><a href="#state-list">shortfall list</a></li><li><a href="#state-list-empty">shortfall list, none</a></li><li><a href="#state-record">shortfall record (open)</a></li><li><a href="#state-record-late">variant L: one late parcel</a></li><li><a href="#state-record-closed">variant L0: closed</a></li><li><a href="#state-record-corrected">variant Q: corrected count</a></li><li><a href="#state-correct">count correction</a></li><li><a href="#state-permission-denied">permission denied</a></li></ul><p class="mut">SIMULATED client, sample data. Parcel IDs in the received list are samples. The browser print dialog is not opened. Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,t=d.getElementById('rec').content.firstElementChild,u=d.querySelector('.got');
+var hm=location.hash.match(/[#&]hub=(\d+)~/),n=hm?Math.min(+hm[1],200):18;for(var i=0;i<n;i++){var li=t.cloneNode(true),s=li.querySelector('[data-copy]'),m=51+i;s.setAttribute('data-v-id','NE-070'+(411+i));s.setAttribute('data-v-time',m<60?'07:'+m:'08:'+('0'+(m-60)).slice(-2));u.appendChild(li)}
+})();
+</script>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false,mgr=false;
+var DEF={office:'07'},LTR={id:1,time:1,n:1,m:1,office:1,date:1,old:1,new:1};
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){t=t.replace(/(\S+) \{(n|m|time|id|office)\}/g,'<span class="nw">$1 {$2}</span>');return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);if(v===null)v=DEF[k];return v==null?m:'<bdi'+(LTR[k]?' dir="ltr"':'')+' class="v-'+k+'">'+String(v).replace(/</g,'&lt;')+'</bdi>'})}
+function field(el){return el.tagName==='INPUT'}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(field(el)){el.setAttribute('placeholder',t);return}if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+function reg(el){el.__en=field(el)?el.getAttribute('placeholder'):el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)}
+var SAVE='<span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span>';
+$$('.state[data-base]').forEach(function(s){var dst=$('main',s),mod=s.getAttribute('data-mod');[].slice.call($('.state[data-state="default"] main').children).forEach(function(c){if(!c.matches('h1,[data-only]'))dst.appendChild(c.cloneNode(true))});
+if(mod==='skel'){$$('[data-skel]',dst).forEach(function(e){e.removeAttribute('data-copy');e.innerHTML='<span class="skel"></span>'});$$('button',dst).forEach(function(b){b.disabled=true})}
+if(mod==='off'){$$('button',dst).forEach(function(b){b.disabled=true});var a=$('.btn-primary',dst);a.removeAttribute('href');a.setAttribute('aria-disabled','true')}});
+$$('[data-copy]').forEach(reg);
+function prov(){var p=$('.prov'),t=$('.oh');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar|mgr)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');if(mgr&&!/S-0[15]/.test(a[0]))t.push('mgr');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+/* D-98, W-74, W-75, W-80, F-04: one batch for the whole visit; hub=received~sent~finished~late~hubClaim~officeClaim travels in the address (nothing stored or sent) */
+var H={g:18,m:20,f:0,L:0,ch:'',co:'',c:null,old:null,why:''},TOK=false;
+function dec(v){try{return decodeURIComponent(v||'')}catch(e){return''}}
+(function(){var m=location.hash.match(/[#&]hub=([^&]*)/);if(!m)return;var a=m[1].split('~');if(a.length<2||isNaN(+a[0])||isNaN(+a[1]))return;TOK=true;H.g=+a[0];H.m=+a[1];H.f=+a[2]||0;H.L=+a[3]||0;H.ch=dec(a[4]);H.co=dec(a[5])})();
+function keepHub(){function en(v){return encodeURIComponent(v.replace(/~/g,' '))}if(window.KEEP)KEEP.hub='hub='+[H.g,H.m,H.f,H.L,en(H.ch),en(H.co)].join('~')}
+function val(el,k,v){el.setAttribute('data-v-'+k,v);render(el)}
+function all(s,key,k,v){$$(s+' [data-copy="'+key+'"]').forEach(function(e){val(e,k,v)})}
+function paint(){var sent=H.c==null?H.m:H.c,miss=Math.max(0,sent-H.g-H.L),not=Math.max(0,H.m-H.g);
+['default','offline','error'].forEach(function(n){var s='#state-'+n;$$(s+' [data-copy="hub.progress"]').forEach(function(e){e.setAttribute('data-v-n',H.g);val(e,'m',H.m)});all(s,'hub.missing.count','n',not)});
+$$('#state-default [data-show],#state-started [data-show]').forEach(function(b){b.setAttribute('data-show',H.g<H.m?'shortfall':'success')});
+all('#state-shortfall','hub.shortfall.sent','n',H.m);all('#state-shortfall','hub.shortfall.received','n',H.g);all('#state-shortfall','hub.shortfall.missing','n',not);
+var sum=$('#state-success [data-copy="hub.summary"]');sum.setAttribute('data-v-n',H.g);val(sum,'m',not);
+$('#state-success a[href$="#state-record"]').hidden=!not;$('#state-success [data-copy="hub.missing.note"]').hidden=!not;
+var late=$('#state-record-late ul.rows');if(!late.__li)late.__li=late.firstElementChild.cloneNode(true);
+['record','record-late','record-corrected'].forEach(function(n){if(n==='record-corrected'&&H.c==null)return;var s=$('#state-'+n),L=n==='record-late'?Math.max(H.L,1):H.L,left=n==='record-corrected'?miss:Math.max(0,H.m-H.g-L),shut=!left;
+all('#state-'+n,'hub.shortfall.sent','n',H.m);all('#state-'+n,'hub.shortfall.received','n',H.g);all('#state-'+n,'hub.shortfall.missing','n',left);val($('h1',s),'n',left);
+var chip=$('.chip',s);chip.className='chip '+(shut?'chip-ok':'chip-short');chip.setAttribute('data-copy',shut?'hub.shortfall.closed':'hub.shortfall.open');chip.setAttribute('data-ar',shut?'مغلق':'مفتوح');chip.textContent=shut?'Closed':'Open';reg(chip);
+var p=$('.panel',s);p.classList.toggle('is-danger',!shut);var ic=$('.panel svg',s);if(ic)ic.style.display=shut?'none':'';$('.actions',s).hidden=shut;
+var b=$$('.split bdi',s);if(H.ch)b[0].textContent=H.ch;if(H.co)b[1].textContent=H.co;
+if(n!=='record'){var ul=$('ul.rows',s);$$('[data-late]',ul).forEach(function(x){x.remove()});if(n==='record-late')ul.innerHTML='';for(var i=0;i<L;i++){var li=late.__li.cloneNode(true),t=$('[data-copy]',li);li.setAttribute('data-late','');t.__en='Late parcel {id}, registered by {user} at {time}';val(t,'id','NE-070'+(441+i));ul.appendChild(li)}}});
+if(H.c!=null){var h=$('#state-record-corrected [data-copy="hub.shortfall.correct.history"]');h.setAttribute('data-v-old',H.old);h.setAttribute('data-v-new',H.c);val(h,'reason',H.why)}
+var row=$('#state-list .row'),r=$('b',row),c=$('.chip',row);val(r,'n',miss);c.className='chip '+(miss?'chip-short':'chip-ok');c.setAttribute('data-copy',miss?'hub.shortfall.open':'hub.shortfall.closed');c.setAttribute('data-ar',miss?'مفتوح':'مغلق');c.textContent=miss?'Open':'Closed';reg(c);
+$$('form[data-min]').forEach(function(f){f.setAttribute('data-min',H.g+H.L);val($('.msg-text',f),'n',H.g+H.L)});$$('#state-correct,#state-correct-failed').forEach(function(s){all('#'+s.id,'hub.shortfall.correct.original','n',H.m)})}
+function route(n){if(n==='default'&&H.f)return'empty';if(n==='record-late'&&!H.L&&H.c==null)H.L=1;if(/^record(-late)?$/.test(n)&&H.c!=null)return'record-corrected';if(n==='record'&&H.L)return'record-late';return n}
+function finish(){H.f=1;keepHub();paint()}
+function claims(f){var i=f.querySelector('input');if(!i){var t=$$('textarea',f);H.ch=t[0].value.trim();H.co=t[1].value.trim();finish();return}H.old=H.c==null?H.m:H.c;H.c=Number(i.value.trim());H.why=$('textarea',f).value.trim();H.f=1;keepHub();paint()}
+function start(n){H={g:0,m:n,f:0,L:0,ch:'',co:'',c:null,old:null,why:''};TOK=true;$$('.got').forEach(function(u){u.innerHTML=''});$$('#state-shortfall textarea').forEach(function(t){t.value=''});keepHub();paint()}
+function show(n){n=route(n);if(TOK&&/^record(-late)?$/.test(n)){keepHub();paint()}var S=$$('.state');if(!S.some(function(s){return s.getAttribute('data-state')===n}))n='default';S.forEach(function(s){s.hidden=s.getAttribute('data-state')!==n});prov();var f=$('.state:not([hidden]) [data-af]');if(f)f.focus({preventScroll:true})}
+function go(h){if(h.indexOf('#state-')===0){show(h.slice(7));scrollTo(0,0);return}var a=d.createElement('a');a.href=url(h);d.body.appendChild(a);a.click()}
+function hash(first){var st=null,ar=false;location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true;else if(x==='mgr'){mgr=true;d.body.classList.add('mgr');$('.brand').__u='S-14.html';var u=$('.oh-user');u.setAttribute('data-v-user','Layla Karim');render(u)}});if(ar&&lang!=='ar')setLang('ar');else relink();if(st||first)show(st||'default')}
+function look(f){var i=$('input',f),v=i.value.trim();if(!v){i.focus();return}var m=v.toUpperCase().replace(/\s/g,'').match(/^(NE-?)?(\d{6})$/),k={'070411':'not-received','070418':window.KEEP&&/^door=.*~/.test(KEEP.door)?'doorstep':'default','070435':'unassigned','070412':'sms-failed','070440':'new','110218':'other-office'};
+if(m)go(k[m[2]]?'S-09.html#state-'+k[m[2]]:'S-10.html#state-empty&value=NE-'+m[2]);else go((/5550142$/.test(v.replace(/\D/g,''))||/reed|mona/i.test(v)?'S-10.html#state-default':'S-10.html#state-empty')+'&value='+encodeURIComponent(v))}
+function good(i){var v=Number(i.value);return i.value.trim()!==''&&Number.isInteger(v)&&v>=1}
+d.addEventListener('input',function(e){var i=e.target;if(i.id==='cnt'&&good(i)){i.removeAttribute('aria-invalid');$('#e-cnt').hidden=true}});
+d.addEventListener('submit',function(e){e.preventDefault();var f=e.target;if(f.classList.contains('lookup')){look(f);return}if(f.hasAttribute('data-claims')){var bad=null,min=Number(f.getAttribute('data-min'));$$('textarea,input',f).forEach(function(x){var v=x.value.trim(),k=!v||(x.tagName==='INPUT'&&!(Number.isInteger(Number(v))&&Number(v)>=min));if(k){x.setAttribute('aria-invalid','true');bad=bad||x}else x.removeAttribute('aria-invalid')});$('.msg',f).hidden=!bad;if(bad){bad.focus();return}TOK=true;claims(f);go(f.getAttribute('data-to'));return}var i=$('#cnt',f),ok=good(i);$('#e-cnt').hidden=ok;if(!ok){i.setAttribute('aria-invalid','true');i.focus();return}i.removeAttribute('aria-invalid');var p=$('.sent');p.setAttribute('data-v-m',Number(i.value));render(p);start(Number(i.value));go('#state-started')});
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-lang'))setLang(lang==='ar'?'en':'ar');else if(b.hasAttribute('data-show')){if(b.getAttribute('data-show')==='success'&&b.closest('#state-default,#state-started')){TOK=true;finish()}show(b.getAttribute('data-show'));scrollTo(0,0)}else{var f=b.closest('.lookup');if(f&&matchMedia('(max-width: 760px)').matches&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');$('input',f).focus()}}});
+if(TOK){var sp=$('#state-started .sent');sp.setAttribute('data-v-n',H.g);val(sp,'m',H.m);paint()}
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>S-01 Today (fixture)</title><link rel="stylesheet" href="style.css"></head>
+<body data-screen="S-01"><span class="client-mark" id="client"></span><div class="review-bar">Review bar</div>
+<main>
+<section class="state state-default" data-state="default" id="state-default">
+  <h1 data-copy="today.heading">Today</h1>
+  <a href="S-02.html" data-copy="today.add">Add task</a>
+  <button type="button" data-copy="today.dead">Open calendar (dead)</button>
+  <a href="S-02.html" data-copy="nav.calendar">Calendar (wrong link)</a>
+  <button type="button" data-copy="row.tick" onclick="window.scrollBy(0,120)">Tick (scrolls page)</button>
+  <button type="button" data-copy="row.tick_ok" onclick="this.textContent='Ticked'">Tick (clean)</button>
+  <div style="height:1400px"></div>
+  <h2 data-copy="today.undated_heading">Undated (pushed below the fold)</h2>
+</section>
+<section class="state" data-state="success" id="state-success">
+  <h1 data-copy="today.heading">Today</h1>
+  <p data-copy="add.saved">Task added.</p><p>Buy milk</p>
+</section>
+</main></body></html>

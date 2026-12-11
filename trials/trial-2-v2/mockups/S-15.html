@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-15 Assign parcels - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="mgr" data-screen="S-15" data-req="R-015 R-016 R-017 R-018 R-019 R-020 R-048 R-059 R-087 R-058 R-077 R-063 R-069 R-070 R-072 R-079 R-092">
+<!-- uses P-06. Layla Karim, S1. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<header class="oh"><div class="oh-in">
+<a class="brand" href="S-14.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect class="wm-bg" width="40" height="40" rx="10" /><path class="wm-wave" d="M7 24c4.2-7 8.4-7 12.6 0s8.4 7 12.6 0" /><circle class="wm-dot" cx="29.5" cy="12" r="3.6" /></svg><span><span class="brand-name" data-copy="signin.brand" data-ar="Nile Express">Nile Express</span><span class="brand-sub" data-copy="common.header.office" data-ar="المكتب {office}">Office {office}</span></span></a>
+<form class="lookup" role="search" action="S-10.html" method="get"><label class="sr" for="q" data-copy="lookup.label" data-ar="ابحث عن طرد">Find a parcel</label><input id="q" type="search" autocomplete="off" dir="auto" data-copy="lookup.placeholder" data-ar="رقم الطرد أو رقم الهاتف" placeholder="Parcel ID or phone number"><button type="submit" class="btn-dark"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search" /></svg><span data-copy="lookup.submit" data-ar="بحث">Search</span></button></form>
+<div class="oh-right"><span class="oh-user" data-copy="common.header.user" data-ar="تم تسجيل الدخول باسم {user}" data-v-user="Layla Karim">Signed in as {user}</span><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button><a class="link-dark" href="S-01.html#state-success"><span data-copy="common.signout" data-ar="تسجيل الخروج">Sign out</span></a></div>
+</div></header>
+<nav class="mnav" aria-labelledby="mn"><span class="sr" id="mn" data-copy="mgr.nav.label" data-ar="تنقل المدير">Manager navigation</span><div class="mnav-in"><a href="S-06.html"><span data-copy="mgr.nav.register" data-ar="تسجيل طرد">Register a parcel</span></a><a href="S-12.html"><span data-copy="mgr.nav.hub" data-ar="استلام شحنة من المركز الرئيسي">Receive a hub batch</span></a><a href="S-15.html" aria-current="page"><span data-copy="mgr.nav.assign" data-ar="إسناد الطرود">Assign parcels</span></a><a href="S-16.html"><span data-copy="mgr.nav.couriers" data-ar="المناديب">Couriers</span></a><a href="S-20.html"><span data-copy="mgr.nav.cash" data-ar="تسوية النقد">Cash reconciliation</span></a><a href="S-13.html"><span data-copy="mgr.nav.returns" data-ar="تأكيد المرتجعات">Confirm returns</span></a><a href="S-24.html"><span data-copy="mgr.nav.monthly" data-ar="الأرقام الشهرية">Monthly figures</span></a><a href="S-26.html"><span data-copy="mgr.nav.cover" data-ar="تغطية دور المدير">Cover for the manager</span></a></div></nav>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="page stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<div class="split even">
+<fieldset><legend data-copy="assign.count" data-ar="طرود غير مسندة: {n}" data-v-n="5">Unassigned parcels: {n}</legend>
+<ul class="rows">
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="assign.row" data-ar="{id}، {name}، {zone}، {amount} {currency}" data-v-id="NE-070431" data-v-name="Adel Samy" data-v-zone="key:z1" data-v-amount="key:no" data-nocod>{id}, {name}, {zone}, {amount} {currency}</span></label></li>
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="assign.row" data-ar="{id}، {name}، {zone}، {amount} {currency}" data-v-id="NE-070432" data-v-name="Maha Fouad" data-v-zone="key:z1" data-nocod>{id}, {name}, {zone}, {amount} {currency}</span></label></li>
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="assign.row" data-ar="{id}، {name}، {zone}، {amount} {currency}" data-v-id="NE-070433" data-v-name="Hoda Samir" data-v-zone="key:z2" data-nocod>{id}, {name}, {zone}, {amount} {currency}</span></label></li>
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="assign.row" data-ar="{id}، {name}، {zone}، {amount} {currency}" data-v-id="NE-070434" data-v-name="Sami Barakat" data-v-zone="key:z3" data-nocod>{id}, {name}, {zone}, {amount} {currency}</span></label></li>
+<li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-skel data-copy="assign.row" data-ar="{id}، {name}، {zone}، {amount} {currency}" data-v-id="NE-070435" data-v-name="Farida Lotfy" data-v-zone="key:z3" data-nocod>{id}, {name}, {zone}, {amount} {currency}</span></label></li>
+</ul></fieldset>
+<fieldset><legend data-copy="assign.courier.select" data-ar="اختر مندوبًا">Choose a courier</legend>
+<ul class="rows">
+<li><label class="row"><input type="radio" name="courier" value="Omar Saleh" data-held="12"><span class="grow" data-skel data-copy="assign.courier.row" data-ar="{courier}: بحوزته {n}، قيمة الدفع عند الاستلام بالحيازة {amount} {currency}" data-v-courier="Omar Saleh" data-v-n="12" data-v-amount="895.00">{courier}: holds {n}, cash on delivery value held {amount} {currency}</span></label></li>
+<li><label class="row"><input type="radio" name="courier" value="Hany Reda" data-held="8"><span class="grow" data-skel data-copy="assign.courier.row" data-ar="{courier}: بحوزته {n}، قيمة الدفع عند الاستلام بالحيازة {amount} {currency}" data-v-courier="Hany Reda" data-v-n="8" data-v-amount="405.00">{courier}: holds {n}, cash on delivery value held {amount} {currency}</span></label></li>
+<li><label class="row"><input type="radio" name="courier" value="Tarek Yousef" data-held="0"><span class="grow" data-skel data-copy="assign.courier.row" data-ar="{courier}: بحوزته {n}، قيمة الدفع عند الاستلام بالحيازة {amount} {currency}" data-v-courier="Tarek Yousef" data-v-n="0" data-v-amount="0.00">{courier}: holds {n}, cash on delivery value held {amount} {currency}</span></label></li>
+</ul></fieldset>
+</div>
+<div class="actions"><button type="button" class="btn btn-primary act" disabled data-go="#state-success"><span class="off" data-copy="assign.action.disabled" data-ar="حدد طرودًا واختر مندوبًا">Select parcels and a courier</span><span class="on" hidden data-copy="assign.action" data-ar="أسند المحدد ({n}) إلى {courier}" data-v-n="0" data-v-courier="…">Assign selected ({n}) to {courier}</span></button></div>
+<div><h2 data-copy="assign.notReceived.title" data-ar="لم تُستلم بعد">Not received yet</h2><p><span data-copy="mgr.problem.notReceived" data-ar="استلامات المركز الرئيسي غير المؤكدة: {n}" data-v-n="2">Hub receipts not confirmed: {n}</span>. <span data-copy="assign.notReceived.reason" data-ar="لا يمكن إسنادها حتى يؤكد المكتب وصولها.">These cannot be assigned until the office confirms they arrived.</span></p></div>
+</main></section>
+
+<section class="state" data-state="success" id="state-success" hidden><main class="page page-narrow stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<div class="alert alert-ok" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><p><span class="sr" data-copy="common.alert.success" data-ar="تم">Done</span> <span class="done" data-copy="assign.success" data-ar="تم الإسناد إلى {courier}: {n}. بانتظار تأكيد المندوب." data-v-courier="Tarek Yousef" data-v-n="3">Assigned to {courier}: {n}. Waiting for the courier to confirm.</span></p></div>
+<p data-copy="assign.count" data-ar="طرود غير مسندة: {n}" data-v-n="2" class="left">Unassigned parcels: {n}</p>
+<ul class="rows"><li><div class="row"><span class="grow after" data-copy="assign.courier.row" data-ar="{courier}: بحوزته {n}، قيمة الدفع عند الاستلام بالحيازة {amount} {currency}" data-v-courier="Tarek Yousef" data-v-n="3" data-v-amount="0.00">{courier}: holds {n}, cash on delivery value held {amount} {currency}</span><span class="chip chip-prov" data-copy="parcel.status.assignedNotConfirmed" data-ar="تم الإسناد ولم يُؤكَّد">Assigned, not confirmed</span></div></li></ul>
+<div class="actions"><a class="btn btn-primary" href="S-16.html"><span data-copy="mgr.nav.couriers" data-ar="المناديب">Couriers</span></a><a class="btn btn-secondary" href="S-14.html"><span data-copy="mgr.title" data-ar="مشكلات اليوم">The day's problems</span></a></div>
+</main></section>
+
+<section class="state" data-state="workload" data-base="default" id="state-workload" hidden><main class="page stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<div class="alert alert-warn" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.warning" data-ar="تنبيه">Warning</span> <span data-copy="assign.workload" data-ar="حمل كبير: سيصبح لدى {courier} {n} طردًا (الحد {limit}). ما زال بإمكانك الإسناد." data-v-courier="Omar Saleh" data-v-n="41" data-v-limit="40">Heavy load: {courier} would hold {n} parcels (limit {limit}). You can still assign.</span></p></div>
+</main></section>
+
+<section class="state" data-state="empty" id="state-empty" hidden><main class="page page-narrow stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<div class="card stack"><p data-copy="assign.empty.parcels" data-ar="لا توجد طرود بانتظار الإسناد.">No parcels are waiting to be assigned.</p><p data-copy="assign.empty.couriers" data-ar="لا يوجد مندوب نشط في هذا المكتب. تواصل مع {adminContact} لإضافة مناديب." data-v-adminContact="+99 1 555 0100">No courier is active in this office. Contact {adminContact} to add couriers.</p></div>
+<h2 data-copy="assign.notReceived.title" data-ar="لم تُستلم بعد">Not received yet</h2><p data-copy="assign.notReceived.reason" data-ar="لا يمكن إسنادها حتى يؤكد المكتب وصولها.">These cannot be assigned until the office confirms they arrived.</p>
+</main></section>
+
+<section class="state" data-state="loading" data-base="default" data-mod="skel" id="state-loading" hidden><main class="page stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<p role="status" data-copy="common.loading" data-ar="جارٍ التحميل...">Loading...</p>
+</main></section>
+
+<section class="state" data-state="error" data-base="default" id="state-error" hidden><main class="page stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="assign.error.save" data-ar="لم يتم الإسناد. اختيارك محفوظ. أعد المحاولة.">Not assigned. Your selection is kept. Try again.</span></p></div>
+</main></section>
+
+<section class="state" data-state="error-parcel" data-base="default" id="state-error-parcel" hidden><main class="page stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="assign.error.parcel" data-ar="لا يمكن إسناد الطرد {id}: {reason}. أزله وأعد المحاولة." data-v-id="NE-070432" data-v-reason="key:chg">Parcel {id} cannot be assigned: {reason}. Remove it and try again.</span></p></div>
+</main></section>
+
+<section class="state" data-state="offline" data-base="default" data-mod="off" id="state-offline" hidden><main class="page stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="common.offline.strip" data-ar="لا يوجد اتصال. ما كتبته محفوظ.">No connection. What you typed is kept.</span></p></div>
+</main></section>
+
+<section class="state" data-state="attempt" id="state-attempt" hidden><main class="page page-narrow stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<p data-copy="assign.count" data-ar="طرود غير مسندة: {n}" data-v-n="1">Unassigned parcels: {n}</p>
+<ul class="rows"><li><label class="row"><input type="checkbox" class="tk"><span class="grow"><span data-copy="assign.row" data-ar="{id}، {name}، {zone}، {amount} {currency}" data-v-id="NE-070415" data-v-name="Mahmoud Ali" data-v-zone="key:z3" data-v-amount="150.00">{id}, {name}, {zone}, {amount} {currency}</span><span class="sub" data-copy="assign.row.attempt" data-ar="المحاولة رقم {n}. النتيجة السابقة: {outcome}" data-v-n="2" data-v-outcome="key:abs">Attempt {n}. Earlier outcome: {outcome}</span></span></label></li></ul>
+<ul class="rows"><li><label class="row"><input type="radio" name="courier-att" value="Hany Reda" data-held="8"><span class="grow" data-copy="assign.courier.row" data-ar="{courier}: بحوزته {n}، قيمة الدفع عند الاستلام بالحيازة {amount} {currency}" data-v-courier="Hany Reda" data-v-n="8" data-v-amount="405.00">{courier}: holds {n}, cash on delivery value held {amount} {currency}</span></label></li></ul>
+<div class="actions"><button type="button" class="btn btn-primary act" disabled data-go="#state-success"><span class="off" data-copy="assign.action.disabled" data-ar="حدد طرودًا واختر مندوبًا">Select parcels and a courier</span><span class="on" hidden data-copy="assign.action" data-ar="أسند المحدد ({n}) إلى {courier}" data-v-n="0" data-v-courier="…">Assign selected ({n}) to {courier}</span></button></div>
+</main></section>
+
+<!-- C-32 volume variant V120: 120 unassigned, 8 couriers. Rows are built from the two templates below. -->
+<section class="state" data-state="volume" id="state-volume" hidden><main class="page stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<p><b data-copy="assign.count" data-ar="طرود غير مسندة: {n}" data-v-n="120">Unassigned parcels: {n}</b></p>
+<div class="vtools"><label for="zf" data-copy="assign.filter.zone" data-ar="تصفية حسب المنطقة">Filter by zone</label>
+<select class="in" id="zf"><option value="0" data-copy="assign.filter.option" data-ar="{zone}: {n}" data-v-zone="key:zall" data-v-n="120">{zone}: {n}</option><option value="1" data-copy="assign.filter.option" data-ar="{zone}: {n}" data-v-zone="key:z1" data-v-n="50">{zone}: {n}</option><option value="2" data-copy="assign.filter.option" data-ar="{zone}: {n}" data-v-zone="key:z2" data-v-n="40">{zone}: {n}</option><option value="3" data-copy="assign.filter.option" data-ar="{zone}: {n}" data-v-zone="key:z3" data-v-n="30">{zone}: {n}</option></select>
+<button type="button" class="btn btn-secondary" data-all><span data-copy="assign.selectAllShown" data-ar="حدد كل المعروض">Select all shown</span></button><button type="button" class="btn btn-quiet" data-none><span data-copy="assign.clear" data-ar="ألغِ التحديد">Clear selection</span></button>
+<span role="status"><b class="selc" data-copy="assign.selected" data-ar="المحدد: {n}" data-v-n="0">Selected: {n}</b></span></div>
+<div class="split even">
+<ul class="rows vlist"></ul>
+<div class="vside"><fieldset><legend data-copy="assign.courier.select" data-ar="اختر مندوبًا">Choose a courier</legend><ul class="rows vcour"></ul></fieldset>
+<div class="actions"><button type="button" class="btn btn-primary act" disabled data-go="#state-success"><span class="off" data-copy="assign.action.disabled" data-ar="حدد طرودًا واختر مندوبًا">Select parcels and a courier</span><span class="on" hidden data-copy="assign.action" data-ar="أسند المحدد ({n}) إلى {courier}" data-v-n="0" data-v-courier="…">Assign selected ({n}) to {courier}</span></button></div></div>
+</div>
+</main></section>
+
+<section class="state" data-state="volume-error" id="state-volume-error" hidden><main class="page stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="assign.error.save" data-ar="لم يتم الإسناد. اختيارك محفوظ. أعد المحاولة.">Not assigned. Your selection is kept. Try again.</span></p><p data-copy="assign.error.parcel" data-ar="لا يمكن إسناد الطرد {id}: {reason}. أزله وأعد المحاولة." data-v-id="NE-071001" data-v-reason="key:chg">Parcel {id} cannot be assigned: {reason}. Remove it and try again.</p></div></div>
+</main></section>
+
+<section class="state" data-state="volume-empty" id="state-volume-empty" hidden><main class="page page-narrow stack">
+<h1 data-copy="assign.title" data-ar="إسناد الطرود">Assign parcels</h1>
+<p data-copy="assign.filter.empty" data-ar="لا توجد طرود غير مسندة في {zone}. اختر &quot;كل المناطق&quot; لرؤية الباقي." data-v-zone="key:z2">No unassigned parcels in {zone}. Choose All zones to see the rest.</p>
+<div><a class="btn btn-secondary" href="#state-volume"><span data-copy="assign.filter.all" data-ar="كل المناطق">All zones</span></a></div>
+</main></section>
+
+<template id="t-vrow"><li><label class="row"><input type="checkbox" class="tk"><span class="grow" data-copy="assign.row" data-ar="{id}، {name}، {zone}، {amount} {currency}">{id}, {name}, {zone}, {amount} {currency}</span></label></li></template>
+<template id="t-vcour"><li><label class="row"><input type="radio" name="courier-v"><span class="grow" data-copy="assign.courier.row" data-ar="{courier}: بحوزته {n}، قيمة الدفع عند الاستلام بالحيازة {amount} {currency}">{courier}: holds {n}, cash on delivery value held {amount} {currency}</span></label></li></template>
+
+<section class="state" data-state="permission-denied" id="state-permission-denied" hidden><main class="page page-narrow stack">
+<h1 data-copy="denied.title" data-ar="هذه الصفحة غير متاحة لدورك">This is not available for your role</h1>
+<p data-copy="denied.body.assign" data-ar="إسناد الطرود من مهام مدير المكتب. اطلب ذلك من مديرك.">Assigning parcels is for the office manager. Ask your manager.</p>
+<a class="btn btn-primary" href="S-05.html"><span data-copy="denied.home" data-ar="اذهب إلى صفحتي الرئيسية">Go to my home</span></a>
+</main></section>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-15 states</strong></p><ul><li><a href="#state-default">default (S1)</a></li><li><a href="#state-success">assigned</a></li><li><a href="#state-workload">heavy load</a></li><li><a href="#state-empty">empty</a></li><li><a href="#state-loading">loading</a></li><li><a href="#state-error">save failed</a></li><li><a href="#state-error-parcel">parcel changed</a></li><li><a href="#state-offline">offline</a></li><li><a href="#state-permission-denied">permission denied</a></li><li><a href="#state-attempt">new delivery attempt (variant R)</a></li><li><a href="#state-volume">variant V120: volume</a></li><li><a href="#state-volume-error">V120: assign failed</a></li><li><a href="#state-volume-empty">V120: empty zone filter</a></li></ul><p class="mut">SIMULATED client, sample data, S1. Recipient names and zones of the 5 parcels are samples; none is cash on delivery. The contact number is a placeholder (Q-66). Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false,D={z1:['Zone 1','المنطقة 1'],z2:['Zone 2','المنطقة 2'],z3:['Zone 3','المنطقة 3'],zall:['All zones','كل المناطق'],abs:['Recipient absent','المستلم غائب'],no:['no cash','بلا مبلغ'],chg:['someone else changed it','غيّره شخص آخر']};
+(function(){var s=d.querySelector('.state[data-state="volume"]'),r=d.getElementById('t-vrow').content.firstElementChild,c=d.getElementById('t-vcour').content.firstElementChild,N=['Adel Samy','Maha Fouad','Hoda Samir','Sami Barakat','Farida Lotfy','Nour Hamdy'],Z=[50,40,30],i=0;
+Z.forEach(function(n,z){for(var j=0;j<n;j++){var li=r.cloneNode(true),t=li.querySelector('[data-copy]');li.setAttribute('data-zone',z+1);t.setAttribute('data-v-id','NE-07'+(1000+i));t.setAttribute('data-v-name',N[i%6]);t.setAttribute('data-v-zone','key:z'+(z+1));t.setAttribute('data-nocod','');s.querySelector('.vlist').appendChild(li);i++}});
+[['Omar Saleh',12,'895.00'],['Hany Reda',8,'405.00'],['Tarek Yousef',0,'0.00'],['Karim Nabil',10,'620.00'],['Mostafa Gamal',7,'310.00'],['Youssef Emad',9,'480.00'],['Ahmed Fathy',14,'955.00'],['Sherif Wael',6,'240.00']].forEach(function(p){var li=c.cloneNode(true),t=li.querySelector('[data-copy]');li.querySelector('input').value=p[0];li.querySelector('input').setAttribute('data-held',p[1]);t.setAttribute('data-v-courier',p[0]);t.setAttribute('data-v-n',p[1]);t.setAttribute('data-v-amount',p[2]);s.querySelector('.vcour').appendChild(li)})})();
+var DEF={currency:'CUR',office:'07'},LTR={id:1,n:1,office:1,limit:1,adminContact:1};
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function val(k){return D[k][lang==='ar'?1:0]}
+function fill(t,el){if(el.hasAttribute('data-nocod'))t=t.replace(/\{amount\} \{currency\}/,val('no'));t=t.replace(/\{amount\}\s\{currency\}/g,'<bdi class="money" dir="ltr">{amount} {currency}</bdi>');return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k.toLowerCase());if(v===null)v=DEF[k];if(v==null)return m;if(v.indexOf('key:')===0)return val(v.slice(4));if(k==='amount'||k==='currency')return v;return'<bdi'+(LTR[k]?' dir="ltr"':'')+' class="v-'+k+'">'+v+'</bdi>'})}
+function field(el){return el.tagName==='INPUT'}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(field(el)){el.setAttribute('placeholder',t);return}if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+function reg(el){el.__en=field(el)?el.getAttribute('placeholder'):el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)}
+var SAVE='<span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span>';
+$$('.state[data-base]').forEach(function(s){var dst=$('main',s),x='-'+s.getAttribute('data-state'),mod=s.getAttribute('data-mod');[].slice.call($('.state[data-state="default"] main').children).forEach(function(c){if(c.matches('h1'))return;var k=c.cloneNode(true);$$('[name]',k).forEach(function(e){e.name+=x});dst.appendChild(k)});
+if(mod==='skel'){$$('[data-skel]',dst).forEach(function(e){e.removeAttribute('data-copy');e.innerHTML='<span class="skel"></span>'})}
+else{$$('.tk',dst).slice(0,3).forEach(function(c){c.checked=true});$$('input[type=radio]',dst)[x==='-workload'?0:2].checked=true}
+if(mod){$$('input,button',dst).forEach(function(e){e.disabled=true})}});
+/* V120 assign failed: same list and couriers, selection and zone filter kept */
+(function(){var dst=$('.state[data-state="volume-error"] main');[].slice.call($('.state[data-state="volume"] main').children).forEach(function(c){if(c.tagName!=='H1')dst.appendChild(c.cloneNode(true))});
+$$('[name]',dst).forEach(function(e){e.name+='-ve'});var z=$('#zf',dst);z.id='zf-ve';$('label[for="zf"]',dst).htmlFor='zf-ve';z.value='1';z.options[1].setAttribute('selected','');$$('.vlist li',dst).forEach(function(l){l.hidden=l.getAttribute('data-zone')!=='1'});$$('.tk',dst).slice(0,3).forEach(function(c){c.checked=true});$$('input[type=radio]',dst)[2].checked=true})();
+$$('[data-copy]').forEach(reg);
+function upd(s){var a=$('.act',s);if(!a)return;var n=$$('.tk:checked',s).length,c=$('input[type=radio]:checked',s),t=$('.on',a),o=$('.off',a);if(!t)return;t.setAttribute('data-v-n',n);t.setAttribute('data-v-courier',c?c.value:'…');render(t);var ok=!!n&&!!c;t.hidden=!ok;o.hidden=ok;a.disabled=!ok||!!s.getAttribute('data-mod');var k=$('.selc',s);if(k){k.setAttribute('data-v-n',n);render(k)}}
+d.addEventListener('change',function(e){if(!e.target.matches('.vtools select'))return;var z=e.target.value;$$('.vlist li',e.target.closest('.state')).forEach(function(l){l.hidden=z!=='0'&&l.getAttribute('data-zone')!==z})});
+d.addEventListener('click',function(e){var b=e.target.closest('[data-all],[data-none]');if(!b)return;var s=b.closest('.state');if(b.hasAttribute('data-all'))$$('.vlist li',s).forEach(function(l){if(!l.hidden)$('.tk',l).checked=true});else $$('.tk',s).forEach(function(x){x.checked=false});upd(s)});
+function prov(){var p=$('.prov'),t=$('.mnav');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar|mgr)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');if(!/S-0[15]/.test(a[0]))t.push('mgr');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+function show(n){var S=$$('.state');if(!S.some(function(s){return s.getAttribute('data-state')===n}))n='default';S.forEach(function(s){s.hidden=s.getAttribute('data-state')!==n});prov()}
+function go(h){if(h.indexOf('#state-')===0){show(h.slice(7));scrollTo(0,0);return}var a=d.createElement('a');a.href=url(h);d.body.appendChild(a);a.click()}
+function hash(first){var st=null,ar=false;location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true});if(ar&&lang!=='ar')setLang('ar');else relink();if(st||first)show(st||'default')}
+function look(f){var i=$('input',f),v=i.value.trim();if(!v){i.focus();return}var m=v.toUpperCase().replace(/\s/g,'').match(/^(NE-?)?(\d{6})$/),k={'070411':'not-received','070418':window.KEEP&&/^door=.*~/.test(KEEP.door)?'doorstep':'default','070435':'unassigned','070412':'sms-failed','070440':'new','110218':'other-office'};
+if(m)go(k[m[2]]?'S-09.html#state-'+k[m[2]]:'S-10.html#state-empty&value=NE-'+m[2]);else go((/5550142$/.test(v.replace(/\D/g,''))||/reed|mona/i.test(v)?'S-10.html#state-default':'S-10.html#state-empty')+'&value='+encodeURIComponent(v))}
+d.addEventListener('change',function(e){var s=e.target.closest('.state');if(s)upd(s)});
+d.addEventListener('submit',function(e){e.preventDefault();look(e.target)});
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-lang'))setLang(lang==='ar'?'en':'ar');else if(b.hasAttribute('data-go')){var s=b.closest('.state'),n=$$('.tk:checked',s).length,c=$('input[type=radio]:checked',s),nm=c.value;
+[['.done',{courier:nm,n:n}],['.left',{n:({volume:120,'volume-error':120,attempt:1}[s.getAttribute('data-state')]||5)-n}],['.after',{courier:nm,n:+c.getAttribute('data-held')+n,amount:c.closest('label').querySelector('[data-copy]').getAttribute('data-v-amount')}]].forEach(function(p){var el=$(p[0]);for(var k in p[1])el.setAttribute('data-v-'+k,p[1][k]);render(el)});
+var h=b.innerHTML,to=b.getAttribute('data-go');b.disabled=true;b.innerHTML=SAVE;reg(b.lastChild);setTimeout(function(){b.innerHTML=h;$$('[data-copy]',b).forEach(reg);b.disabled=false;go(to)},700)}else{var f=b.closest('.lookup');if(f&&matchMedia('(max-width: 760px)').matches&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');$('input',f).focus()}}});
+$$('.state').forEach(upd);
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

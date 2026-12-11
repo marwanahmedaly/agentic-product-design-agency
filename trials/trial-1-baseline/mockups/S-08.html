@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return check</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-08" data-req="R-053 R-050 R-054 R-039 R-057 R-078 R-067 R-068 R-069 R-071 R-077 R-081 R-083">
+<!-- Fix round 2: ticks are static in this mockup (no JavaScript). Default "Confirm returns" leads to the "3 of 3 ticked" state (sample count shown), whose Confirm leads to success; the nothing-ticked warning (error-zero) stays reachable from the reviewer bar only. Every state is one main landmark with one level-1 heading. -->
+<!-- uses P-08 (provisional hypothesis, Q-06 unanswered), P-05. Shared by clerk and manager (D-fix-03): navigation follows the signed-in role, so each state carries its own header; only the default state holds the real h1. Opens at 0 of 3 with nothing ticked (D-fix-09). Snapshot E1 17:30, Omar Saleh: NE-204881 absent, NE-204883 refused, NE-204892 wrong address. Ahmed waits (unsynced), Karim has nothing to return. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-08 (sample data, illustrative), snapshot E1 17:30</span>
+<a href="#state-default">default 0 of 3 (clerk)</a><a href="#state-manager">default 0 of 3 (manager)</a><a href="#state-ready">3 of 3 ticked</a><a href="#state-error-zero">confirm at 0 of 3</a><a href="#state-error">error: 2 of 3</a><a href="#state-error-unsynced">error: Ahmed unsynced</a><a href="#state-empty">empty: Karim</a><a href="#state-loading">loading</a><a href="#state-success">success (clerk)</a><a href="#state-success-manager">success (manager)</a><a href="index.html">index</a></div></div>
+
+<section data-state="manager" id="state-manager">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-m" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-m" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" aria-current="page" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="return.title">Return check</div>
+<div class="field"><label for="c-m" data-copy="return.courier">Courier</label><select class="input short" id="c-m"><option>Omar Saleh</option><option>Ahmed Nabil</option><option>Karim Wael</option></select></div>
+<p class="mb-0" data-copy-tpl="return.undelivered">Not delivered: 3</p>
+<p class="big-count" role="status" data-copy-tpl="return.progress">0 of 3 returned</p>
+<ul class="list">
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204881</a><span class="name">Dina Mostafa</span><span class="chips"><span class="chip" data-copy="lookup.status.absent">Recipient absent</span></span></span><span data-copy="return.tick">Returned</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204883</a><span class="name">Nadia Fawzy</span><span class="chips"><span class="chip" data-copy="lookup.status.refused">Refused</span></span></span><span data-copy="return.tick">Returned</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204892</a><span class="name">Samir Fouad</span><span class="chips"><span class="chip" data-copy="lookup.status.wrong_address">Wrong address</span></span></span><span data-copy="return.tick">Returned</span></label></li></ul>
+<a class="btn btn-primary" href="#state-success-manager" data-copy="return.confirm">Confirm returns</a>
+</main></div></div>
+</section>
+
+<section data-state="success-manager" id="state-success-manager">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-n" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-n" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" aria-current="page" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="return.title">Return check</div>
+<p class="alert alert-ok" role="status" data-copy-tpl="return.confirmed.summary">3 of 3 returned. Held by the office.</p>
+<ul class="list">
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204881</a><span class="name">Dina Mostafa</span></span><span class="chip" data-copy="return.held">Held by office</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204883</a><span class="name">Nadia Fawzy</span></span><span class="chip" data-copy="return.held">Held by office</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html#state-manager">NE-204892</a><span class="name">Samir Fouad</span></span><span class="chip" data-copy="return.held">Held by office</span></li></ul>
+<div class="actions"><a class="btn btn-primary" href="S-12.html" data-copy="return.go_recon">Go to cash reconciliation</a><a class="btn btn-quiet" href="S-08.html#state-manager" data-copy="return.next">Next courier</a></div>
+</main></div></div>
+</section>
+
+<section data-state="success" id="state-success">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-s" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-s" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" aria-current="page" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="return.title">Return check</div>
+<p class="alert alert-ok" role="status" data-copy-tpl="return.confirmed.summary">3 of 3 returned. Held by the office.</p>
+<ul class="list">
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204881</a><span class="name">Dina Mostafa</span></span><span class="chip" data-copy="return.held">Held by office</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204883</a><span class="name">Nadia Fawzy</span></span><span class="chip" data-copy="return.held">Held by office</span></li>
+<li class="item"><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span></span><span class="chip" data-copy="return.held">Held by office</span></li></ul>
+<a class="btn btn-primary" href="S-08.html#state-default" data-copy="return.next">Next courier</a>
+</main></div></div>
+</section>
+
+<section data-state="empty" id="state-empty">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-e" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-e" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" aria-current="page" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="return.title">Return check</div>
+<div class="field"><label for="c-e" data-copy="return.courier">Courier</label><select class="input short" id="c-e"><option>Karim Wael</option></select></div>
+<p data-copy-tpl="return.empty">Karim Wael delivered everything. Nothing to return.</p>
+<a class="btn btn-primary" href="S-08.html#state-default" data-copy="return.next">Next courier</a>
+</main></div></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-l" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-l" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" aria-current="page" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="return.title">Return check</div>
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="return.loading">Loading parcels...</span></p>
+<div aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span></div>
+</main></div></div>
+</section>
+
+<section data-state="error-unsynced" id="state-error-unsynced">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-u" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-u" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" aria-current="page" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="return.title">Return check</div>
+<div class="field"><label for="c-u" data-copy="return.courier">Courier</label><select class="input short" id="c-u"><option>Ahmed Nabil</option></select><p class="chips"><span class="chip act" data-copy-tpl="return.flag.pending">2 records not sent from this courier's phone</span></p></div>
+<div class="alert alert-error" role="alert"><p class="mb-0 head" data-copy-tpl="return.unsynced">Ahmed Nabil has 2 records not sent yet. The check waits until they arrive.</p></div>
+<a class="btn btn-quiet" href="S-08.html#state-default" data-copy="return.next">Next courier</a>
+</main></div></div>
+</section>
+
+<section data-state="error-zero" id="state-error-zero">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-z" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-z" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" aria-current="page" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="return.title">Return check</div>
+<p class="big-count" role="status" data-copy-tpl="return.progress">0 of 3 returned</p>
+<div class="alert alert-error" role="alert"><p class="mb-0 head" data-copy-tpl="return.missing">Parcel NE-204881 is neither delivered nor returned. It is raised as an exception.</p></div>
+<a class="btn btn-quiet" href="S-08.html#state-default" data-copy="return.title">Return check</a>
+</main></div></div>
+</section>
+
+<section data-state="error" id="state-error">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-r" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-r" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" aria-current="page" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="return.title">Return check</div>
+<div class="alert alert-error" role="alert"><p class="mb-0 head" data-copy-tpl="return.missing">Parcel NE-204892 is neither delivered nor returned. It is raised as an exception.</p></div>
+<p class="big-count" role="status" data-copy-tpl="return.progress">2 of 3 returned</p>
+<ul class="list">
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204881</a><span class="name">Dina Mostafa</span><span class="chips"><span class="chip" data-copy="lookup.status.absent">Recipient absent</span></span></span><span data-copy="return.tick">Returned</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204883</a><span class="name">Nadia Fawzy</span><span class="chips"><span class="chip" data-copy="lookup.status.refused">Refused</span></span></span><span data-copy="return.tick">Returned</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span><span class="chips"><span class="chip" data-copy="lookup.status.wrong_address">Wrong address</span></span></span><span data-copy="return.tick">Returned</span></label></li></ul>
+<a class="btn btn-primary" href="#state-success" data-copy="return.confirm">Confirm returns</a>
+</main></div></div>
+</section>
+
+<section data-state="ready" id="state-ready">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-k" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-k" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" aria-current="page" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="return.title">Return check</div>
+<p class="big-count" role="status" data-copy-tpl="return.progress">3 of 3 returned</p>
+<ul class="list">
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204881</a><span class="name">Dina Mostafa</span><span class="chips"><span class="chip" data-copy="lookup.status.absent">Recipient absent</span></span></span><span data-copy="return.tick">Returned</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204883</a><span class="name">Nadia Fawzy</span><span class="chips"><span class="chip" data-copy="lookup.status.refused">Refused</span></span></span><span data-copy="return.tick">Returned</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span><span class="chips"><span class="chip" data-copy="lookup.status.wrong_address">Wrong address</span></span></span><span data-copy="return.tick">Returned</span></label></li></ul>
+<a class="btn btn-primary" href="#state-success" data-copy="return.confirm">Confirm returns</a>
+</main></div></div>
+</section>
+
+<section data-state="default" id="state-default">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" aria-current="page" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<h1 data-copy="s08.title">Return check</h1>
+<div class="field"><label for="c-d" data-copy="return.courier">Courier</label><select class="input short" id="c-d"><option>Omar Saleh</option><option>Ahmed Nabil</option><option>Karim Wael</option></select></div>
+<p class="mb-0" data-copy-tpl="return.undelivered">Not delivered: 3</p>
+<p class="big-count" role="status" data-copy-tpl="return.progress">0 of 3 returned</p>
+<ul class="list">
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204881</a><span class="name">Dina Mostafa</span><span class="chips"><span class="chip" data-copy="lookup.status.absent">Recipient absent</span></span></span><span data-copy="return.tick">Returned</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204883</a><span class="name">Nadia Fawzy</span><span class="chips"><span class="chip" data-copy="lookup.status.refused">Refused</span></span></span><span data-copy="return.tick">Returned</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span><span class="chips"><span class="chip" data-copy="lookup.status.wrong_address">Wrong address</span></span></span><span data-copy="return.tick">Returned</span></label></li></ul>
+<a class="btn btn-primary" href="#state-ready" data-copy="return.confirm">Confirm returns</a>
+</main></div></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-06 Register parcel - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-screen="S-06" data-req="R-001 R-002 R-003 R-004 R-005 R-007 R-008 R-009 R-014 R-017 R-060 R-077 R-083 R-087 R-090 R-093 R-063 R-069 R-070 R-071 R-072 R-079 R-081">
+<!-- Hero screen 1 of 3. Clerk, desktop 1366 first. Uses P-02 (remembered data, short form), P-01 (lookup in header), P-07 (mixed text isolated). Sample: Samir Adel, snapshot S1 09:12, parcel NE-070440. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5" /><path d="M12 7.6v.1" /></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M15.5 14.2c-.5-.4-1-.7-1.6-.9" /><path d="M12 18v.1" /></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5v-8h8l9 9-8 8-9-9z" /><path d="M8 8.5v.1" /></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol>
+</svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+
+<header class="oh">
+  <div class="oh-in">
+    <a class="brand" href="S-05.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect class="wm-bg" width="40" height="40" rx="10" /><path class="wm-wave" d="M7 24c4.2-7 8.4-7 12.6 0s8.4 7 12.6 0" /><circle class="wm-dot" cx="29.5" cy="12" r="3.6" /></svg>
+      <span><span class="brand-name" data-copy="signin.brand" data-ar="Nile Express"><b>Nile</b> <span>Express</span></span><span class="brand-sub" data-copy="common.header.office" data-ar="المكتب {office}" data-v-office="07">Office {office}</span></span>
+    </a>
+    <form class="lookup" role="search" action="S-10.html" method="get">
+      <label class="sr" for="q" data-copy="lookup.label" data-ar="ابحث عن طرد">Find a parcel</label>
+      <input id="q" name="q" type="search" autocomplete="off" dir="auto" data-copy="lookup.placeholder" data-ar="رقم الطرد أو رقم الهاتف" placeholder="Parcel ID or phone number">
+      <button type="submit" class="btn-dark"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search" /></svg><span data-copy="lookup.submit" data-ar="بحث">Search</span></button>
+    </form>
+    <div class="oh-right">
+      <span class="oh-user" data-copy="common.header.user" data-ar="تم تسجيل الدخول باسم {user}" data-v-user="Samir Adel">Signed in as {user}</span>
+      <button type="button" class="btn-dark" id="lang"><span data-copy="lang.toggle" data-ar="English">العربية</span></button>
+      <a class="link-dark" href="S-01.html#state-success"><span data-copy="common.signout" data-ar="تسجيل الخروج">Sign out</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="mnav mgr-only" aria-labelledby="mn"><span class="sr" id="mn" data-copy="mgr.nav.label" data-ar="تنقل المدير">Manager navigation</span><div class="mnav-in"><a href="S-06.html" aria-current="page"><span data-copy="mgr.nav.register" data-ar="تسجيل طرد">Register a parcel</span></a><a href="S-12.html"><span data-copy="mgr.nav.hub" data-ar="استلام شحنة من المركز الرئيسي">Receive a hub batch</span></a><a href="S-15.html"><span data-copy="mgr.nav.assign" data-ar="إسناد الطرود">Assign parcels</span></a><a href="S-16.html"><span data-copy="mgr.nav.couriers" data-ar="المناديب">Couriers</span></a><a href="S-20.html"><span data-copy="mgr.nav.cash" data-ar="تسوية النقد">Cash reconciliation</span></a><a href="S-13.html"><span data-copy="mgr.nav.returns" data-ar="تأكيد المرتجعات">Confirm returns</span></a><a href="S-24.html"><span data-copy="mgr.nav.monthly" data-ar="الأرقام الشهرية">Monthly figures</span></a><a href="S-26.html"><span data-copy="mgr.nav.cover" data-ar="تغطية دور المدير">Cover for the manager</span></a></div></nav>
+<div class="states" id="content" tabindex="-1">
+
+<!-- default: blank form for a walk-in, origin not chosen -->
+<section class="state" data-state="default" id="state-default">
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.walkin" data-ar="تسجيل طرد من زائر">Register a walk-in parcel</h1>
+    <p class="legend" data-copy="common.required.legend" data-ar="الحقول المعلَّمة بعلامة * مطلوبة.">Fields marked * are required.</p>
+    <div class="alert alert-error al-miss" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reg.error.missing" data-ar="ناقص: {fields}. عبّئها لتتمكن من الحفظ." data-v-fields="keys:reg.field.sender">Missing: {fields}. Fill them in to save.</span></p></div>
+    <form class="card" id="form-d" data-mode="walkin" action="S-07.html" method="post" novalidate>
+      <fieldset><legend><span data-copy="reg.origin.label" data-ar="من أين وصل الطرد؟">Where is it from?</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg"><div><input type="radio" id="ow-d" autofocus name="origin-d" value="walkin"><label for="ow-d" data-copy="reg.origin.walkin" data-ar="زائر">Walk-in</label></div><div><input type="radio" id="oh-d" name="origin-d" value="hub"><label for="oh-d" data-copy="reg.origin.hub" data-ar="المركز الرئيسي">Hub</label></div></div>
+        <p class="msg e-origin" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.originMissing" data-ar="اختر مصدر الطرد.">Choose where the parcel is from.</span></span></p>
+      </fieldset>
+      <div class="field"><label for="snd-d"><span data-copy="reg.field.sender" data-ar="اسم المرسل">Sender name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-sender" id="snd-d" name="sender" type="text" dir="auto" autocomplete="off"><div class="suggest" hidden><span class="suggest-h" data-copy="reg.sender.suggestions" data-ar="أسماء مرسلين سابقين في هذا المكتب">Earlier sender names at this office</span><ul></ul></div></div>
+      <div class="field"><label for="nm-d"><span data-copy="reg.field.name" data-ar="اسم المستلم">Recipient name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-name" id="nm-d" name="name" type="text" dir="auto" autocomplete="off"></div>
+      <div class="field"><label for="ph-d"><span data-copy="reg.field.phone" data-ar="هاتف المستلم">Recipient phone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-phone" id="ph-d" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="off" aria-describedby="ephone-d">
+        <p class="msg e-phone" id="ephone-d" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.phone" data-ar="أدخل رقم هاتف صحيحًا، مثل {phoneExample}." data-v-phoneExample="+99 1 555 0177">Enter a valid phone number, for example {phoneExample}.</span></span></p></div>
+      <div class="field"><label for="ad-d"><span data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-address" id="ad-d" name="address" type="text" dir="auto" autocomplete="off"></div>
+      <fieldset><legend><span data-copy="reg.field.zone" data-ar="المنطقة">Zone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-zone"><div><input type="radio" id="z1-d" name="zone-d" value="1"><label for="z1-d" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="1">Zone {n}</label></div><div><input type="radio" id="z2-d" name="zone-d" value="2"><label for="z2-d" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="2">Zone {n}</label></div><div><input type="radio" id="z3-d" name="zone-d" value="3"><label for="z3-d" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="3">Zone {n}</label></div></div>
+      </fieldset>
+      <div class="field"><label for="wt-d"><span data-copy="reg.field.weight" data-ar="الوزن (كجم)">Weight (kg)</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-weight" id="wt-d" name="weight" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></div>
+      <fieldset><legend><span data-copy="reg.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-codchoice"><div><input type="radio" id="cy-d" name="cod-d" value="yes"><label for="cy-d" data-copy="reg.cod.yes" data-ar="نعم">Yes</label></div><div><input type="radio" id="cn-d" name="cod-d" value="no"><label for="cn-d" data-copy="reg.cod.no" data-ar="لا">No</label></div></div>
+      </fieldset>
+      <div class="field amt" hidden><label for="am-d"><span data-copy="reg.cod.amount" data-ar="المبلغ المطلوب تحصيله ({currency})">Amount to collect ({currency})</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-amt" id="am-d" name="amount" type="text" inputmode="decimal" dir="ltr" autocomplete="off" aria-describedby="ecod-d">
+        <p class="msg e-cod" id="ecod-d" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.codAmount" data-ar="أدخل مبلغًا أكبر من صفر، أو اختر &quot;لا&quot;.">Enter an amount above zero, or choose No.</span></span></p></div>
+      <div class="price" aria-live="polite"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tag" /></svg><p class="price-line" data-copy="reg.price.line" data-ar="السعر: {amount} {currency}" data-v-amount="0.00" hidden>Price: {amount} {currency}</p><p class="price-pending" data-copy="reg.price.pending" data-ar="يظهر السعر بعد اختيار المنطقة وإدخال الوزن.">The price shows after you choose a zone and enter the weight.</p></div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary js-primary"><span class="lbl" data-copy="reg.save.print" data-ar="احفظ واطبع الملصق">Save and print label</span><span class="busy" hidden><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></span></button>
+        <button type="button" class="btn btn-quiet js-clear"><span data-copy="reg.clear" data-ar="امسح النموذج">Clear form</span></button>
+      </div>
+    </form>
+  </main>
+</section>
+
+<!-- empty: draft kept after a lookup, four fields filled -->
+<section class="state" data-state="empty" id="state-empty" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.walkin" data-ar="تسجيل طرد من زائر">Register a walk-in parcel</h1>
+    <p class="legend" data-copy="common.required.legend" data-ar="الحقول المعلَّمة بعلامة * مطلوبة.">Fields marked * are required.</p>
+    <div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="reg.draftKept" data-ar="تم الاحتفاظ بالمسودة: عدد الحقول المعبأة {n}." data-v-n="4">Draft kept: {n} fields filled.</span></p></div>
+    <div class="alert alert-error al-miss" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reg.error.missing" data-ar="ناقص: {fields}. عبّئها لتتمكن من الحفظ." data-v-fields="keys:reg.field.sender">Missing: {fields}. Fill them in to save.</span></p></div>
+    <form class="card" id="form-e" data-mode="walkin" action="S-07.html" method="post" novalidate>
+      <fieldset><legend><span data-copy="reg.origin.label" data-ar="من أين وصل الطرد؟">Where is it from?</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg"><div><input type="radio" id="ow-e" name="origin-e" value="walkin"><label for="ow-e" data-copy="reg.origin.walkin" data-ar="زائر">Walk-in</label></div><div><input type="radio" id="oh-e" name="origin-e" value="hub"><label for="oh-e" data-copy="reg.origin.hub" data-ar="المركز الرئيسي">Hub</label></div></div>
+        <p class="msg e-origin" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.originMissing" data-ar="اختر مصدر الطرد.">Choose where the parcel is from.</span></span></p>
+      </fieldset>
+      <div class="field"><label for="snd-e"><span data-copy="reg.field.sender" data-ar="اسم المرسل">Sender name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-sender" id="snd-e" name="sender" type="text" dir="auto" autocomplete="off" value="Delta Store"></div>
+      <div class="field"><label for="nm-e"><span data-copy="reg.field.name" data-ar="اسم المستلم">Recipient name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-name" id="nm-e" name="name" type="text" dir="auto" autocomplete="off" value="Youssef Nabil"></div>
+      <div class="field"><label for="ph-e"><span data-copy="reg.field.phone" data-ar="هاتف المستلم">Recipient phone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-phone" id="ph-e" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="off" value="+99 1 555 0177" aria-describedby="ephone-e">
+        <p class="msg e-phone" id="ephone-e" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.phone" data-ar="أدخل رقم هاتف صحيحًا، مثل {phoneExample}." data-v-phoneExample="+99 1 555 0177">Enter a valid phone number, for example {phoneExample}.</span></span></p></div>
+      <div class="field"><label for="ad-e"><span data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-address" id="ad-e" name="address" type="text" dir="auto" autocomplete="off"></div>
+      <fieldset><legend><span data-copy="reg.field.zone" data-ar="المنطقة">Zone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-zone"><div><input type="radio" id="z1-e" name="zone-e" value="1"><label for="z1-e" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="1">Zone {n}</label></div><div><input type="radio" id="z2-e" name="zone-e" value="2"><label for="z2-e" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="2">Zone {n}</label></div><div><input type="radio" id="z3-e" name="zone-e" value="3"><label for="z3-e" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="3">Zone {n}</label></div></div>
+      </fieldset>
+      <div class="field"><label for="wt-e"><span data-copy="reg.field.weight" data-ar="الوزن (كجم)">Weight (kg)</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-weight" id="wt-e" name="weight" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="1.2"></div>
+      <fieldset><legend><span data-copy="reg.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-codchoice"><div><input type="radio" id="cy-e" name="cod-e" value="yes"><label for="cy-e" data-copy="reg.cod.yes" data-ar="نعم">Yes</label></div><div><input type="radio" id="cn-e" name="cod-e" value="no"><label for="cn-e" data-copy="reg.cod.no" data-ar="لا">No</label></div></div>
+      </fieldset>
+      <div class="field amt" hidden><label for="am-e"><span data-copy="reg.cod.amount" data-ar="المبلغ المطلوب تحصيله ({currency})">Amount to collect ({currency})</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-amt" id="am-e" name="amount" type="text" inputmode="decimal" dir="ltr" autocomplete="off" aria-describedby="ecod-e">
+        <p class="msg e-cod" id="ecod-e" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.codAmount" data-ar="أدخل مبلغًا أكبر من صفر، أو اختر &quot;لا&quot;.">Enter an amount above zero, or choose No.</span></span></p></div>
+      <div class="price" aria-live="polite"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tag" /></svg><p class="price-line" data-copy="reg.price.line" data-ar="السعر: {amount} {currency}" data-v-amount="0.00" hidden>Price: {amount} {currency}</p><p class="price-pending" data-copy="reg.price.pending" data-ar="يظهر السعر بعد اختيار المنطقة وإدخال الوزن.">The price shows after you choose a zone and enter the weight.</p></div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary js-primary"><span class="lbl" data-copy="reg.save.print" data-ar="احفظ واطبع الملصق">Save and print label</span><span class="busy" hidden><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></span></button>
+        <button type="button" class="btn btn-quiet js-clear"><span data-copy="reg.clear" data-ar="امسح النموذج">Clear form</span></button>
+      </div>
+    </form>
+  </main>
+</section>
+
+<!-- loading: saving, the primary action shows it is working and cannot be pressed twice -->
+<section class="state" data-state="loading" id="state-loading" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.walkin" data-ar="تسجيل طرد من زائر">Register a walk-in parcel</h1>
+    <p class="legend" data-copy="common.required.legend" data-ar="الحقول المعلَّمة بعلامة * مطلوبة.">Fields marked * are required.</p>
+    <form class="card" id="form-l" data-mode="walkin" action="S-07.html" method="post" novalidate aria-busy="true">
+      <fieldset disabled><legend><span data-copy="reg.origin.label" data-ar="من أين وصل الطرد؟">Where is it from?</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg"><div><input type="radio" id="ow-l" name="origin-l" value="walkin" checked><label for="ow-l" data-copy="reg.origin.walkin" data-ar="زائر">Walk-in</label></div><div><input type="radio" id="oh-l" name="origin-l" value="hub"><label for="oh-l" data-copy="reg.origin.hub" data-ar="المركز الرئيسي">Hub</label></div></div>
+      </fieldset>
+      <div class="field"><label for="snd-l"><span data-copy="reg.field.sender" data-ar="اسم المرسل">Sender name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in" id="snd-l" disabled type="text" dir="auto" value="Delta Store"></div>
+      <div class="field"><label for="nm-l"><span data-copy="reg.field.name" data-ar="اسم المستلم">Recipient name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in" id="nm-l" disabled type="text" dir="auto" value="Youssef Nabil"></div>
+      <div class="field"><label for="ph-l"><span data-copy="reg.field.phone" data-ar="هاتف المستلم">Recipient phone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in" id="ph-l" disabled type="tel" dir="ltr" value="+99 1 555 0177"></div>
+      <div class="field"><label for="ad-l"><span data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in" id="ad-l" disabled type="text" dir="auto" value="Building B7, شارع النيل 14"></div>
+      <fieldset disabled><legend><span data-copy="reg.field.zone" data-ar="المنطقة">Zone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg"><div><input type="radio" id="z1-l" name="zone-l" value="1" checked><label for="z1-l" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="1">Zone {n}</label></div><div><input type="radio" id="z2-l" name="zone-l" value="2"><label for="z2-l" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="2">Zone {n}</label></div><div><input type="radio" id="z3-l" name="zone-l" value="3"><label for="z3-l" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="3">Zone {n}</label></div></div>
+      </fieldset>
+      <div class="field"><label for="wt-l"><span data-copy="reg.field.weight" data-ar="الوزن (كجم)">Weight (kg)</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in" id="wt-l" disabled type="text" dir="ltr" value="1.2"></div>
+      <fieldset disabled><legend><span data-copy="reg.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg"><div><input type="radio" id="cy-l" name="cod-l" value="yes" checked><label for="cy-l" data-copy="reg.cod.yes" data-ar="نعم">Yes</label></div><div><input type="radio" id="cn-l" name="cod-l" value="no"><label for="cn-l" data-copy="reg.cod.no" data-ar="لا">No</label></div></div>
+      </fieldset>
+      <div class="field"><label for="am-l"><span data-copy="reg.cod.amount" data-ar="المبلغ المطلوب تحصيله ({currency})">Amount to collect ({currency})</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in" id="am-l" disabled type="text" dir="ltr" value="180.00"></div>
+      <div class="price"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tag" /></svg><p class="price-line" data-copy="reg.price.line" data-ar="السعر: {amount} {currency}" data-v-amount="35.00">Price: {amount} {currency}</p></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" disabled><span class="busy"><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></span></button>
+      </div>
+    </form>
+  </main>
+</section>
+
+<!-- error: validation (missing fields named, phone beside the field, COD amount) -->
+<section class="state" data-state="error" id="state-error" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.walkin" data-ar="تسجيل طرد من زائر">Register a walk-in parcel</h1>
+    <p class="legend" data-copy="common.required.legend" data-ar="الحقول المعلَّمة بعلامة * مطلوبة.">Fields marked * are required.</p>
+    <div class="alert alert-error al-miss" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reg.error.missing" data-ar="ناقص: {fields}. عبّئها لتتمكن من الحفظ." data-v-fields="keys:reg.field.address,reg.field.zone">Missing: {fields}. Fill them in to save.</span></p></div>
+    <form class="card" id="form-x" data-mode="walkin" action="S-07.html" method="post" novalidate>
+      <fieldset><legend><span data-copy="reg.origin.label" data-ar="من أين وصل الطرد؟">Where is it from?</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg"><div><input type="radio" id="ow-x" name="origin-x" value="walkin" checked><label for="ow-x" data-copy="reg.origin.walkin" data-ar="زائر">Walk-in</label></div><div><input type="radio" id="oh-x" name="origin-x" value="hub"><label for="oh-x" data-copy="reg.origin.hub" data-ar="المركز الرئيسي">Hub</label></div></div>
+        <p class="msg e-origin" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.originMissing" data-ar="اختر مصدر الطرد.">Choose where the parcel is from.</span></span></p>
+      </fieldset>
+      <div class="field"><label for="snd-x"><span data-copy="reg.field.sender" data-ar="اسم المرسل">Sender name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-sender" id="snd-x" name="sender" type="text" dir="auto" autocomplete="off" value="Delta Store"></div>
+      <div class="field"><label for="nm-x"><span data-copy="reg.field.name" data-ar="اسم المستلم">Recipient name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-name" id="nm-x" name="name" type="text" dir="auto" autocomplete="off" value="Youssef Nabil"></div>
+      <div class="field"><label for="ph-x"><span data-copy="reg.field.phone" data-ar="هاتف المستلم">Recipient phone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-phone" id="ph-x" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="off" value="555 01" aria-invalid="true" aria-describedby="ephone-x">
+        <p class="msg e-phone" id="ephone-x"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.phone" data-ar="أدخل رقم هاتف صحيحًا، مثل {phoneExample}." data-v-phoneExample="+99 1 555 0177">Enter a valid phone number, for example {phoneExample}.</span></span></p></div>
+      <div class="field"><label for="ad-x"><span data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-address" id="ad-x" name="address" type="text" dir="auto" autocomplete="off" aria-invalid="true"></div>
+      <fieldset><legend><span data-copy="reg.field.zone" data-ar="المنطقة">Zone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-zone" data-invalid="true"><div><input type="radio" id="z1-x" name="zone-x" value="1"><label for="z1-x" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="1">Zone {n}</label></div><div><input type="radio" id="z2-x" name="zone-x" value="2"><label for="z2-x" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="2">Zone {n}</label></div><div><input type="radio" id="z3-x" name="zone-x" value="3"><label for="z3-x" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="3">Zone {n}</label></div></div>
+      </fieldset>
+      <div class="field"><label for="wt-x"><span data-copy="reg.field.weight" data-ar="الوزن (كجم)">Weight (kg)</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-weight" id="wt-x" name="weight" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="1.2"></div>
+      <fieldset><legend><span data-copy="reg.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-codchoice"><div><input type="radio" id="cy-x" name="cod-x" value="yes" checked><label for="cy-x" data-copy="reg.cod.yes" data-ar="نعم">Yes</label></div><div><input type="radio" id="cn-x" name="cod-x" value="no"><label for="cn-x" data-copy="reg.cod.no" data-ar="لا">No</label></div></div>
+      </fieldset>
+      <div class="field amt"><label for="am-x"><span data-copy="reg.cod.amount" data-ar="المبلغ المطلوب تحصيله ({currency})">Amount to collect ({currency})</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-amt" id="am-x" name="amount" type="text" inputmode="decimal" dir="ltr" autocomplete="off" aria-invalid="true" aria-describedby="ecod-x">
+        <p class="msg e-cod" id="ecod-x"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.codAmount" data-ar="أدخل مبلغًا أكبر من صفر، أو اختر &quot;لا&quot;.">Enter an amount above zero, or choose No.</span></span></p></div>
+      <div class="price" aria-live="polite"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tag" /></svg><p class="price-line" data-copy="reg.price.line" data-ar="السعر: {amount} {currency}" data-v-amount="0.00" hidden>Price: {amount} {currency}</p><p class="price-pending" data-copy="reg.price.pending" data-ar="يظهر السعر بعد اختيار المنطقة وإدخال الوزن.">The price shows after you choose a zone and enter the weight.</p></div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary js-primary"><span class="lbl" data-copy="reg.save.print" data-ar="احفظ واطبع الملصق">Save and print label</span><span class="busy" hidden><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></span></button>
+        <button type="button" class="btn btn-quiet js-clear"><span data-copy="reg.clear" data-ar="امسح النموذج">Clear form</span></button>
+      </div>
+    </form>
+  </main>
+</section>
+
+<!-- error: save failed, nothing lost -->
+<section class="state" data-state="save-failed" id="state-save-failed" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.walkin" data-ar="تسجيل طرد من زائر">Register a walk-in parcel</h1>
+    <p class="legend" data-copy="common.required.legend" data-ar="الحقول المعلَّمة بعلامة * مطلوبة.">Fields marked * are required.</p>
+    <div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reg.error.saveFailed" data-ar="لم يتم الحفظ. لم يضع شيء. أعد المحاولة.">Not saved. Nothing was lost. Try again.</span></p></div>
+    <form class="card" id="form-s" data-mode="walkin" action="S-07.html" method="post" novalidate>
+      <fieldset><legend><span data-copy="reg.origin.label" data-ar="من أين وصل الطرد؟">Where is it from?</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg"><div><input type="radio" id="ow-s" name="origin-s" value="walkin" checked><label for="ow-s" data-copy="reg.origin.walkin" data-ar="زائر">Walk-in</label></div><div><input type="radio" id="oh-s" name="origin-s" value="hub"><label for="oh-s" data-copy="reg.origin.hub" data-ar="المركز الرئيسي">Hub</label></div></div>
+        <p class="msg e-origin" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.originMissing" data-ar="اختر مصدر الطرد.">Choose where the parcel is from.</span></span></p>
+      </fieldset>
+      <div class="field"><label for="snd-s"><span data-copy="reg.field.sender" data-ar="اسم المرسل">Sender name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-sender" id="snd-s" name="sender" type="text" dir="auto" autocomplete="off" value="Delta Store"></div>
+      <div class="field"><label for="nm-s"><span data-copy="reg.field.name" data-ar="اسم المستلم">Recipient name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-name" id="nm-s" name="name" type="text" dir="auto" autocomplete="off" value="Youssef Nabil"></div>
+      <div class="field"><label for="ph-s"><span data-copy="reg.field.phone" data-ar="هاتف المستلم">Recipient phone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-phone" id="ph-s" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="off" value="+99 1 555 0177" aria-describedby="ephone-s">
+        <p class="msg e-phone" id="ephone-s" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.phone" data-ar="أدخل رقم هاتف صحيحًا، مثل {phoneExample}." data-v-phoneExample="+99 1 555 0177">Enter a valid phone number, for example {phoneExample}.</span></span></p></div>
+      <div class="field"><label for="ad-s"><span data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-address" id="ad-s" name="address" type="text" dir="auto" autocomplete="off" value="Building B7, شارع النيل 14"></div>
+      <fieldset><legend><span data-copy="reg.field.zone" data-ar="المنطقة">Zone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-zone"><div><input type="radio" id="z1-s" name="zone-s" value="1" checked><label for="z1-s" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="1">Zone {n}</label></div><div><input type="radio" id="z2-s" name="zone-s" value="2"><label for="z2-s" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="2">Zone {n}</label></div><div><input type="radio" id="z3-s" name="zone-s" value="3"><label for="z3-s" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="3">Zone {n}</label></div></div>
+      </fieldset>
+      <div class="field"><label for="wt-s"><span data-copy="reg.field.weight" data-ar="الوزن (كجم)">Weight (kg)</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-weight" id="wt-s" name="weight" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="1.2"></div>
+      <fieldset><legend><span data-copy="reg.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-codchoice"><div><input type="radio" id="cy-s" name="cod-s" value="yes" checked><label for="cy-s" data-copy="reg.cod.yes" data-ar="نعم">Yes</label></div><div><input type="radio" id="cn-s" name="cod-s" value="no"><label for="cn-s" data-copy="reg.cod.no" data-ar="لا">No</label></div></div>
+      </fieldset>
+      <div class="field amt"><label for="am-s"><span data-copy="reg.cod.amount" data-ar="المبلغ المطلوب تحصيله ({currency})">Amount to collect ({currency})</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-amt" id="am-s" name="amount" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="180.00" aria-describedby="ecod-s">
+        <p class="msg e-cod" id="ecod-s" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.codAmount" data-ar="أدخل مبلغًا أكبر من صفر، أو اختر &quot;لا&quot;.">Enter an amount above zero, or choose No.</span></span></p></div>
+      <div class="price" aria-live="polite"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tag" /></svg><p class="price-line" data-copy="reg.price.line" data-ar="السعر: {amount} {currency}" data-v-amount="35.00">Price: {amount} {currency}</p><p class="price-pending" data-copy="reg.price.pending" data-ar="يظهر السعر بعد اختيار المنطقة وإدخال الوزن." hidden>The price shows after you choose a zone and enter the weight.</p></div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary js-primary"><span class="lbl" data-copy="reg.save.print" data-ar="احفظ واطبع الملصق">Save and print label</span><span class="busy" hidden><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></span></button>
+        <button type="button" class="btn btn-quiet js-clear"><span data-copy="reg.clear" data-ar="امسح النموذج">Clear form</span></button>
+      </div>
+    </form>
+  </main>
+</section>
+
+<!-- offline: says so, keeps what was typed, offers Retry -->
+<section class="state" data-state="offline" id="state-offline" hidden>
+<!-- V-06: one offline message only: the alert below carries the same words plus the action, so no top strip here -->
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.walkin" data-ar="تسجيل طرد من زائر">Register a walk-in parcel</h1>
+    <p class="legend" data-copy="common.required.legend" data-ar="الحقول المعلَّمة بعلامة * مطلوبة.">Fields marked * are required.</p>
+    <div class="alert alert-warn" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.warning" data-ar="تنبيه">Warning</span> <span data-copy="reg.error.noConnection" data-ar="لا يوجد اتصال. ما كتبته محفوظ. اضغط &quot;أعد المحاولة&quot; عند عودته.">No connection. What you typed is kept. Press Try again when it is back.</span></p><button type="button" class="btn btn-secondary js-retry"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></button></div></div>
+    <form class="card" id="form-o" data-mode="walkin" action="S-07.html" method="post" novalidate>
+      <fieldset><legend><span data-copy="reg.origin.label" data-ar="من أين وصل الطرد؟">Where is it from?</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg"><div><input type="radio" id="ow-o" name="origin-o" value="walkin" checked><label for="ow-o" data-copy="reg.origin.walkin" data-ar="زائر">Walk-in</label></div><div><input type="radio" id="oh-o" name="origin-o" value="hub"><label for="oh-o" data-copy="reg.origin.hub" data-ar="المركز الرئيسي">Hub</label></div></div>
+        <p class="msg e-origin" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.originMissing" data-ar="اختر مصدر الطرد.">Choose where the parcel is from.</span></span></p>
+      </fieldset>
+      <div class="field"><label for="snd-o"><span data-copy="reg.field.sender" data-ar="اسم المرسل">Sender name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-sender" id="snd-o" name="sender" type="text" dir="auto" autocomplete="off" value="Delta Store"></div>
+      <div class="field"><label for="nm-o"><span data-copy="reg.field.name" data-ar="اسم المستلم">Recipient name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-name" id="nm-o" name="name" type="text" dir="auto" autocomplete="off" value="Youssef Nabil"></div>
+      <div class="field"><label for="ph-o"><span data-copy="reg.field.phone" data-ar="هاتف المستلم">Recipient phone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-phone" id="ph-o" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="off" value="+99 1 555 0177" aria-describedby="ephone-o">
+        <p class="msg e-phone" id="ephone-o" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.phone" data-ar="أدخل رقم هاتف صحيحًا، مثل {phoneExample}." data-v-phoneExample="+99 1 555 0177">Enter a valid phone number, for example {phoneExample}.</span></span></p></div>
+      <div class="field"><label for="ad-o"><span data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-address" id="ad-o" name="address" type="text" dir="auto" autocomplete="off" value="Building B7, شارع النيل 14"></div>
+      <fieldset><legend><span data-copy="reg.field.zone" data-ar="المنطقة">Zone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-zone"><div><input type="radio" id="z1-o" name="zone-o" value="1" checked><label for="z1-o" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="1">Zone {n}</label></div><div><input type="radio" id="z2-o" name="zone-o" value="2"><label for="z2-o" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="2">Zone {n}</label></div><div><input type="radio" id="z3-o" name="zone-o" value="3"><label for="z3-o" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="3">Zone {n}</label></div></div>
+      </fieldset>
+      <div class="field"><label for="wt-o"><span data-copy="reg.field.weight" data-ar="الوزن (كجم)">Weight (kg)</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-weight" id="wt-o" name="weight" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="1.2"></div>
+      <fieldset><legend><span data-copy="reg.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-codchoice"><div><input type="radio" id="cy-o" name="cod-o" value="yes" checked><label for="cy-o" data-copy="reg.cod.yes" data-ar="نعم">Yes</label></div><div><input type="radio" id="cn-o" name="cod-o" value="no"><label for="cn-o" data-copy="reg.cod.no" data-ar="لا">No</label></div></div>
+      </fieldset>
+      <div class="field amt"><label for="am-o"><span data-copy="reg.cod.amount" data-ar="المبلغ المطلوب تحصيله ({currency})">Amount to collect ({currency})</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-amt" id="am-o" name="amount" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="180.00" aria-describedby="ecod-o">
+        <p class="msg e-cod" id="ecod-o" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.codAmount" data-ar="أدخل مبلغًا أكبر من صفر، أو اختر &quot;لا&quot;.">Enter an amount above zero, or choose No.</span></span></p></div>
+      <div class="price" aria-live="polite"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tag" /></svg><p class="price-line" data-copy="reg.price.line" data-ar="السعر: {amount} {currency}" data-v-amount="35.00">Price: {amount} {currency}</p><p class="price-pending" data-copy="reg.price.pending" data-ar="يظهر السعر بعد اختيار المنطقة وإدخال الوزن." hidden>The price shows after you choose a zone and enter the weight.</p></div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary js-primary"><span class="lbl" data-copy="reg.save.print" data-ar="احفظ واطبع الملصق">Save and print label</span><span class="busy" hidden><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></span></button>
+        <span class="needs"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><span data-copy="common.offline.needsConnection" data-ar="يحتاج إلى اتصال">Needs a connection</span></span>
+        <button type="button" class="btn btn-quiet js-clear"><span data-copy="reg.clear" data-ar="امسح النموذج">Clear form</span></button>
+      </div>
+    </form>
+  </main>
+</section>
+
+<!-- hub mode: counter, origin kept as Hub, save and register next -->
+<section class="state" data-state="hub" id="state-hub" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.hub" data-ar="شحنة المركز الرئيسي، الطرد {n} من {m}" data-v-n="19" data-v-m="20">Hub batch, parcel {n} of {m}</h1>
+    <p class="legend" data-copy="common.required.legend" data-ar="الحقول المعلَّمة بعلامة * مطلوبة.">Fields marked * are required.</p>
+    <div class="alert alert-error al-miss" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reg.error.missing" data-ar="ناقص: {fields}. عبّئها لتتمكن من الحفظ." data-v-fields="keys:reg.field.sender">Missing: {fields}. Fill them in to save.</span></p></div>
+    <form class="card" id="form-h" data-mode="hub" action="S-06.html" method="post" novalidate>
+      <fieldset><legend><span data-copy="reg.origin.label" data-ar="من أين وصل الطرد؟">Where is it from?</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg"><div><input type="radio" id="ow-h" name="origin-h" value="walkin"><label for="ow-h" data-copy="reg.origin.walkin" data-ar="زائر">Walk-in</label></div><div><input type="radio" id="oh-h" name="origin-h" value="hub" checked><label for="oh-h" data-copy="reg.origin.hub" data-ar="المركز الرئيسي">Hub</label></div></div>
+        <p class="msg e-origin" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.originMissing" data-ar="اختر مصدر الطرد.">Choose where the parcel is from.</span></span></p>
+      </fieldset>
+      <div class="field"><label for="snd-h"><span data-copy="reg.field.sender" data-ar="اسم المرسل">Sender name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-sender" id="snd-h" name="sender" type="text" dir="auto" autocomplete="off"><div class="suggest" hidden><span class="suggest-h" data-copy="reg.sender.suggestions" data-ar="أسماء مرسلين سابقين في هذا المكتب">Earlier sender names at this office</span><ul></ul></div></div>
+      <div class="field"><label for="nm-h"><span data-copy="reg.field.name" data-ar="اسم المستلم">Recipient name</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-name" id="nm-h" name="name" type="text" dir="auto" autocomplete="off"></div>
+      <div class="field"><label for="ph-h"><span data-copy="reg.field.phone" data-ar="هاتف المستلم">Recipient phone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-phone" id="ph-h" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="off" aria-describedby="ephone-h">
+        <p class="msg e-phone" id="ephone-h" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.phone" data-ar="أدخل رقم هاتف صحيحًا، مثل {phoneExample}." data-v-phoneExample="+99 1 555 0177">Enter a valid phone number, for example {phoneExample}.</span></span></p></div>
+      <div class="field"><label for="ad-h"><span data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-address" id="ad-h" name="address" type="text" dir="auto" autocomplete="off"></div>
+      <fieldset><legend><span data-copy="reg.field.zone" data-ar="المنطقة">Zone</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-zone"><div><input type="radio" id="z1-h" name="zone-h" value="1"><label for="z1-h" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="1">Zone {n}</label></div><div><input type="radio" id="z2-h" name="zone-h" value="2"><label for="z2-h" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="2">Zone {n}</label></div><div><input type="radio" id="z3-h" name="zone-h" value="3"><label for="z3-h" data-copy="common.zone" data-ar="المنطقة {n}" data-v-n="3">Zone {n}</label></div></div>
+      </fieldset>
+      <div class="field"><label for="wt-h"><span data-copy="reg.field.weight" data-ar="الوزن (كجم)">Weight (kg)</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-weight" id="wt-h" name="weight" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></div>
+      <fieldset><legend><span data-copy="reg.field.cod" data-ar="الدفع عند الاستلام">Cash on delivery</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></legend>
+        <div class="seg f-codchoice"><div><input type="radio" id="cy-h" name="cod-h" value="yes"><label for="cy-h" data-copy="reg.cod.yes" data-ar="نعم">Yes</label></div><div><input type="radio" id="cn-h" name="cod-h" value="no"><label for="cn-h" data-copy="reg.cod.no" data-ar="لا">No</label></div></div>
+      </fieldset>
+      <div class="field amt" hidden><label for="am-h"><span data-copy="reg.cod.amount" data-ar="المبلغ المطلوب تحصيله ({currency})">Amount to collect ({currency})</span><span class="req" aria-hidden="true">*</span><span class="sr" data-copy="common.required.sr" data-ar="مطلوب">required</span></label><input class="in f-amt" id="am-h" name="amount" type="text" inputmode="decimal" dir="ltr" autocomplete="off" aria-describedby="ecod-h">
+        <p class="msg e-cod" id="ecod-h" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="reg.error.codAmount" data-ar="أدخل مبلغًا أكبر من صفر، أو اختر &quot;لا&quot;.">Enter an amount above zero, or choose No.</span></span></p></div>
+      <div class="price" aria-live="polite"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tag" /></svg><p class="price-line" data-copy="reg.price.line" data-ar="السعر: {amount} {currency}" data-v-amount="0.00" hidden>Price: {amount} {currency}</p><p class="price-pending" data-copy="reg.price.pending" data-ar="يظهر السعر بعد اختيار المنطقة وإدخال الوزن.">The price shows after you choose a zone and enter the weight.</p></div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary js-primary"><span class="lbl" data-copy="reg.save.next" data-ar="احفظ وسجّل التالي">Save and register next</span><span class="busy" hidden><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></span></button>
+        <a class="btn btn-secondary" href="S-12.html"><svg class="ic flip" aria-hidden="true" focusable="false"><use href="#i-arrow-left" /></svg><span data-copy="reg.backToBatch" data-ar="العودة إلى الشحنة">Back to batch</span></a>
+        <button type="button" class="btn btn-quiet js-clear"><span data-copy="reg.clear" data-ar="امسح النموذج">Clear form</span></button>
+      </div>
+    </form>
+  </main>
+</section>
+
+<!-- C-33: sender memory (D-57). The form is cloned from hub mode. -->
+<section class="state" data-state="repeat-sender" id="state-repeat-sender" data-clone="sender" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.hub" data-ar="شحنة المركز الرئيسي، الطرد {n} من {m}" data-v-n="19" data-v-m="20">Hub batch, parcel {n} of {m}</h1>
+  </main>
+</section>
+
+<!-- C-22: over-count warning; does not block -->
+<section class="state" data-state="over-count" id="state-over-count" data-clone="over" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.hub" data-ar="شحنة المركز الرئيسي، الطرد {n} من {m}" data-v-n="21" data-v-m="20">Hub batch, parcel {n} of {m}</h1>
+    <div class="alert alert-warn" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.warning" data-ar="تنبيه">Warning</span> <span data-copy="reg.hub.moreThanSent" data-ar="هذا هو الطرد {n}، لكن المركز الرئيسي ذكر أنه أرسل {m}. راجع العدد." data-v-n="21" data-v-m="20">This is parcel {n}, but the hub said it sent {m}. Check the count.</span></p></div>
+  </main>
+</section>
+
+<!-- R-090: late parcel registered against a shortfall record -->
+<section class="state" data-state="late" id="state-late" data-clone="late" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.late.context" data-ar="طرد متأخر من شحنة المركز الرئيسي {batch}. المفقود من العدد: {n}" data-v-batch="2026-12-04 07:50" data-v-n="2">Late parcel for hub batch {batch}. Missing: {n}</h1>
+    <div><a class="btn btn-secondary" href="S-12.html#state-record"><span data-copy="reg.late.back" data-ar="العودة إلى سجل النقص">Back to shortfall record</span></a></div>
+  </main>
+</section>
+
+<!-- C-30: edit mode (R-093) -->
+<section class="state" data-state="edit" id="state-edit" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.edit" data-ar="تعديل الطرد {id}" data-v-id="NE-070412">Edit parcel {id}</h1>
+    <form class="card stack" data-edit novalidate>
+      <div class="alert alert-error al-edit" role="alert" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reg.error.missing" data-ar="ناقص: {fields}. عبّئها لتتمكن من الحفظ." data-v-fields="keys:reg.field.sender">Missing: {fields}. Fill them in to save.</span></p></div>
+      <div class="field"><label for="snd-ed" data-copy="reg.field.sender" data-ar="اسم المرسل">Sender name</label><input class="in" id="snd-ed" type="text" dir="auto" autocomplete="off" value="Cedar Home" data-k="reg.field.sender"></div>
+      <div class="field"><label for="nm-ed" data-copy="reg.field.name" data-ar="اسم المستلم">Recipient name</label><input class="in" id="nm-ed" type="text" dir="auto" autocomplete="off" value="Hassan Nour" data-label data-k="reg.field.name"></div>
+      <div class="field"><label for="ph-ed" data-copy="reg.field.phone" data-ar="هاتف المستلم">Recipient phone</label><input class="in" id="ph-ed" type="tel" dir="ltr" autocomplete="off" value="+99 1 555 0112" data-k="reg.field.phone"></div>
+      <div class="field"><label for="ad-ed" data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</label><input class="in" id="ad-ed" type="text" dir="auto" autocomplete="off" value="7 Canal Rd" data-label data-k="reg.field.address"></div>
+      <div class="field"><label for="wt-ed" data-copy="reg.field.weight" data-ar="الوزن (كجم)">Weight (kg)</label><input class="in" id="wt-ed" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="1.0" data-k="reg.field.weight"></div>
+      <div class="field"><label for="am-ed" data-copy="reg.cod.amount" data-ar="المبلغ المطلوب تحصيله ({currency})">Amount to collect ({currency})</label><input class="in" id="am-ed" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="100.00" data-label data-k="reg.field.cod"></div>
+      <div class="alert alert-warn reprint" role="status" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.warning" data-ar="تنبيه">Warning</span> <span data-copy="reg.edit.labelWillReprint" data-ar="هذا التغيير يمس الملصق. يُعلَّم الطرد بأن ملصقه غير مطبوع حتى تطبعه من جديد.">This changes the label. The parcel is marked not printed until you print it again.</span></p></div>
+      <div class="actions"><button type="submit" class="btn btn-primary"><span data-copy="reg.edit.save" data-ar="احفظ التغييرات">Save changes</span></button><a class="btn btn-secondary" href="S-09.html#state-unassigned"><span data-copy="reg.edit.cancel" data-ar="إلغاء">Cancel</span></a></div>
+    </form>
+  </main>
+</section>
+
+<section class="state" data-state="edit-saving" id="state-edit-saving" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.edit" data-ar="تعديل الطرد {id}" data-v-id="NE-070412">Edit parcel {id}</h1>
+    <div class="card stack" aria-busy="true">
+      <div class="field"><label for="ad-es" data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</label><input class="in" id="ad-es" type="text" dir="auto" value="9 Canal Rd" disabled></div>
+      <div class="actions"><button type="button" class="btn btn-primary" disabled><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></button></div>
+    </div>
+  </main>
+</section>
+
+<section class="state" data-state="edit-failed" id="state-edit-failed" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.edit" data-ar="تعديل الطرد {id}" data-v-id="NE-070412">Edit parcel {id}</h1>
+    <div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reg.error.saveFailed" data-ar="لم يتم الحفظ. لم يضع شيء. أعد المحاولة.">Not saved. Nothing was lost. Try again.</span></p></div>
+    <div class="card stack">
+      <div class="field"><label for="ad-ef" data-copy="reg.field.address" data-ar="عنوان التسليم">Delivery address</label><input class="in" id="ad-ef" type="text" dir="auto" value="9 Canal Rd"></div>
+      <div class="actions"><a class="btn btn-primary" href="S-09.html#state-edited"><span data-copy="common.retry" data-ar="أعد المحاولة">Try again</span></a><a class="btn btn-secondary" href="S-09.html#state-unassigned"><span data-copy="reg.edit.cancel" data-ar="إلغاء">Cancel</span></a></div>
+    </div>
+  </main>
+</section>
+
+<section class="state" data-state="late-closed" id="state-late-closed" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.late.context" data-ar="طرد متأخر من شحنة المركز الرئيسي {batch}. المفقود من العدد: {n}" data-v-batch="2026-12-04 07:50" data-v-n="0">Late parcel for hub batch {batch}. Missing: {n}</h1>
+    <div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reg.error.shortfallClosed" data-ar="لم يتم الحفظ. سجل النقص هذا مغلق بالفعل. ارجع إلى السجل.">Not saved. This shortfall record is already closed. Go back to the record.</span></p></div>
+    <div class="actions"><a class="btn btn-primary" href="S-12.html#state-record"><span data-copy="reg.late.back" data-ar="العودة إلى سجل النقص">Back to shortfall record</span></a></div>
+  </main>
+</section>
+
+<section class="state" data-state="edit-refused" id="state-edit-refused" hidden>
+  <main class="page page-narrow stack">
+    <h1 data-copy="reg.title.edit" data-ar="تعديل الطرد {id}" data-v-id="NE-070412">Edit parcel {id}</h1>
+    <div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><div class="alert-body"><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reg.error.editLocked.changed" data-ar="لم يتم الحفظ. غيّر شخص آخر هذا الطرد. افتحه من جديد وراجعه قبل التعديل.">Not saved. Someone else changed this parcel. Open it again and check before editing.</span></p><a class="btn btn-primary" href="S-09.html#state-edited"><span data-copy="done.open" data-ar="افتح الطرد">Open parcel</span></a></div></div>
+  </main>
+</section>
+
+</div>
+
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+  <p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+  <details class="rv">
+    <summary>Review</summary>
+    <div class="rv-panel">
+      <p><strong>S-06 states</strong> (also reachable by plain links)</p>
+      <ul>
+        <li><a href="#state-default">default (blank)</a></li>
+        <li><a href="#state-empty">empty (draft kept)</a></li>
+        <li><a href="#state-loading">loading</a></li>
+        <li><a href="#state-error">error (validation)</a></li>
+        <li><a href="#state-save-failed">error (save failed)</a></li>
+        <li><a href="#state-offline">offline</a></li>
+        <li><a href="#state-hub">hub mode</a></li>
+        <li><a href="#state-repeat-sender">repeat sender suggestions</a></li>
+        <li><a href="#state-over-count">hub over-count warning</a></li>
+        <li><a href="#state-late">late parcel (variant L)</a></li>
+        <li><a href="#state-edit">edit mode</a></li>
+        <li><a href="#state-edit-refused">edit refused: parcel changed</a></li>
+        <li><a href="#state-edit-saving">edit: saving</a></li>
+        <li><a href="#state-edit-failed">edit: save failed</a></li>
+        <li><a href="#state-late-closed">late parcel: record already closed</a></li>
+      </ul>
+      <p class="mut">SIMULATED client, sample data. Walk-in sample NE-070440 at S1 09:12 (Delta Store, Youssef Nabil, Zone 1, 1.2 kg, 180.00 CUR cash on delivery, price 35.00 CUR). CUR and +99 are placeholders (Q-65). The price formula in this prototype is a placeholder (Q-10, Q-77). Arabic is provisional. Success moves to S-07. Hub mode shows parcel 19 of 20 and Save moves on to parcel 20.</p>
+      <p class="mut">Open with #client to hide this review bar.</p>
+    </div>
+  </details>
+</footer>
+
+<script>
+(function () {
+  var d = document, root = d.documentElement, lang = 'en', client = false;
+  var DICT = {
+    'reg.field.sender': ['Sender name', 'اسم المرسل'],
+    'reg.field.name': ['Recipient name', 'اسم المستلم'],
+    'reg.field.phone': ['Recipient phone', 'هاتف المستلم'],
+    'reg.field.address': ['Delivery address', 'عنوان التسليم'],
+    'reg.field.zone': ['Zone', 'المنطقة'],
+    'reg.field.weight': ['Weight (kg)', 'الوزن (كجم)'],
+    'reg.field.cod': ['Cash on delivery', 'الدفع عند الاستلام']
+  };
+  var DEF = { currency: 'CUR', office: '07' };
+  var LTR = { id: 1, time: 1, n: 1, m: 1, office: 1, phoneExample: 1, date: 1, seconds: 1 };
+  function pick(e) { return e ? e[lang === 'ar' ? 1 : 0] : ''; }
+  function fill(tpl, el) {
+    tpl = tpl.replace(/\{amount\}[  ]\{currency\}/g, '<bdi class="money" dir="ltr">{amount} {currency}</bdi>');
+    return tpl.replace(/\{(\w+)\}/g, function (m, k) {
+      var v = el.getAttribute('data-v-' + k);
+      if (v === null) v = DEF[k];
+      if (v === null || v === undefined) return m;
+      if (v.indexOf('key:') === 0) return pick(DICT[v.slice(4)]) || v;
+      if (v.indexOf('keys:') === 0) return v.slice(5).split(',').map(function (x) { return pick(DICT[x]); }).join(lang === 'ar' ? '، ' : ', ');
+      if (k === 'amount' || k === 'currency') return v;
+      if (LTR[k]) return '<bdi dir="ltr" class="v-' + k + '">' + v + '</bdi>';
+      return v;
+    });
+  }
+  function render(el) {
+    var tpl = lang === 'ar' ? el.getAttribute('data-ar') : el.__en;
+    if (tpl === null || tpl === undefined) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { el.setAttribute('placeholder', tpl); return; }
+    if (tpl.indexOf('{') < 0) {
+      /* V-03: going back to English restores the saved original markup; nothing is stored beyond the page */
+      if (lang === 'en') { if (el.__enHTML !== undefined && el.innerHTML !== el.__enHTML) el.innerHTML = el.__enHTML; return; }
+      if (el.__same) return;
+    }
+    el.innerHTML = fill(tpl, el);
+  }
+  /* states that reuse the hub form */
+  d.querySelectorAll('.state[data-clone]').forEach(function (s) {
+    var kind = s.getAttribute('data-clone'), f = d.getElementById('form-h').cloneNode(true), x = '-' + kind;
+    f.id = 'form' + x;
+    [].forEach.call(f.querySelectorAll('[id],[for],[name],[aria-describedby]'), function (e) { ['id', 'for', 'name', 'aria-describedby'].forEach(function (a) { if (e.hasAttribute(a) && !(a === 'name' && e.tagName !== 'INPUT')) e.setAttribute(a, e.getAttribute(a) + x); }); });
+    if (kind === 'late') { f.setAttribute('data-mode', 'late'); f.setAttribute('data-next', 'S-07.html#state-late'); }
+    if (kind === 'sender') { f.querySelector('.f-sender').setAttribute('value', 'De'); }
+    s.querySelector('main').appendChild(f);
+  });
+  d.querySelectorAll('[data-copy]').forEach(function (el) {
+    el.__en =(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') ? el.getAttribute('placeholder') : el.textContent.replace(/\s+/g, ' ').trim();
+    el.__enHTML = el.innerHTML;
+    if (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') el.setAttribute('data-en', el.__en);
+    el.__same = el.__en === el.getAttribute('data-ar');
+    render(el);
+  });
+  /* V-09: the provisional notice sits directly under the header */
+  function placeProv() {
+    var p = d.querySelector('.prov'), h = d.querySelector('.oh, .tb');
+    if (p && h) h.insertAdjacentElement('afterend', p);
+  }
+  function setLang(l) {
+    lang = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    d.querySelectorAll('[data-copy]').forEach(render);
+    var p = d.querySelector('.prov'); if (p) p.hidden = l !== 'ar';
+    placeProv();
+    if (typeof relink === 'function') relink();
+  }
+  /* V-04: on narrow screens the search is an icon button; first press opens the field */
+  d.querySelectorAll('.lookup').forEach(function (f) {
+    var b = f.querySelector('button'), i = f.querySelector('input');
+    b.addEventListener('click', function (e) {
+      if (window.matchMedia('(max-width: 760px)').matches && !f.classList.contains('open')) { e.preventDefault(); f.classList.add('open'); i.focus(); }
+    });
+  });
+  var lb = d.getElementById('lang');
+  if (lb) lb.addEventListener('click', function () { setLang(lang === 'ar' ? 'en' : 'ar'); });
+
+  var secs = [].slice.call(d.querySelectorAll('.state'));
+  function show(n) {
+    var found = false;
+    secs.forEach(function (s) { var on = s.getAttribute('data-state') === n; s.hidden = !on; if (on) found = true; });
+    if (!found) show('default');
+  }
+  /* hash form: #state-x&client&ar&mgr (shared with the other screens) */
+  var mgr = false;
+  function url(h) {
+    var a = h.split('#'), t = (a[1] ? a[1].split('&') : []).filter(function (x) { return !/^(client|ar|mgr)$/.test(x); });
+    if (client) t.push('client'); if (lang === 'ar') t.push('ar'); if (mgr && !/S-0[15]/.test(a[0])) t.push('mgr');
+    return a[0] + (t.length ? '#' + t.join('&') : '');
+  }
+  function relink() {
+    d.querySelectorAll('a[href]').forEach(function (a) {
+      if (a.__u === undefined) a.__u = a.getAttribute('href');
+      if (/\.html/.test(a.__u)) a.setAttribute('href', url(a.__u));
+    });
+  }
+  function fromHash() {
+    var st = null, ar = false;
+    location.hash.slice(1).split('&').forEach(function (x) {
+      if (x.indexOf('state-') === 0) st = x.slice(6);
+      else if (x === 'client') { client = true; d.body.classList.add('client'); }
+      else if (x === 'ar') ar = true;
+      else if (x === 'mgr') { mgr = true; d.body.classList.add('mgr'); }
+    });
+    restore();
+    if (!HB) hubIn();
+    if (ar && lang !== 'ar') setLang('ar'); else relink();
+    if (st) { show(st); window.scrollTo(0, 0); }
+  }
+  /* D-98, W-74: the batch count travels as hub=received~sent~finished~late~claims (nothing stored or sent) */
+  var HB;
+  function hubIn() {
+    var t = location.hash.slice(1).split('&').filter(function (x) { return x.indexOf('hub=') === 0; })[0];
+    HB = t ? t.slice(4).split('~') : ['18', '20', '0', '0', '', ''];
+    if (!t) return;
+    ['hub', 'repeat-sender'].forEach(function (n) { var h = d.querySelector('#state-' + n + ' h1'); h.setAttribute('data-v-n', String(+HB[0] + 1)); h.setAttribute('data-v-m', HB[1]); render(h); });
+    var l = d.querySelector('#state-late h1'); l.setAttribute('data-v-n', String(Math.max(0, HB[1] - HB[0] - (+HB[3] || 0)))); render(l);
+  }
+  function hubOut() { if (window.KEEP) KEEP.hub = 'hub=' + HB.join('~'); }
+  /* D-96, W-14: the unsaved draft travels with a lookup and comes back; nothing is stored or sent */
+  var SEL = ['.f-sender', '.f-name', '.f-phone', '.f-address', '.f-weight', '.f-amt'];
+  function draft() {
+    var f = d.querySelector('.state:not([hidden]) form[data-mode]'); if (!f) return '';
+    function r(n) { var e = f.querySelector('input[name^="' + n + '"]:checked'); return e ? e.value : ''; }
+    var a = [r('origin'), r('zone'), r('cod')].concat(SEL.map(function (s) { var e = f.querySelector(s); return e ? e.value : ''; }));
+    return a.join('') ? '&draft=' + encodeURIComponent(JSON.stringify(a)) : '';
+  }
+  function restore() {
+    var t = location.hash.slice(1).split('&').filter(function (x) { return x.indexOf('draft=') === 0; })[0]; if (!t) return;
+    var a = JSON.parse(decodeURIComponent(t.slice(6))), f = d.getElementById('form-e');
+    ['origin', 'zone', 'cod'].forEach(function (n, i) { [].forEach.call(f.querySelectorAll('input[name^="' + n + '"]'), function (e) { e.checked = e.value === a[i]; }); });
+    SEL.forEach(function (s, i) { f.querySelector(s).value = a[i + 3]; });
+    f.querySelector('.amt').hidden = a[2] !== 'yes';
+    var k = d.querySelector('#state-empty [data-copy="reg.draftKept"]'); k.setAttribute('data-v-n', String(a.filter(Boolean).length)); render(k);
+  }
+  /* D-96, W-17: what was typed is what S-07, the label and the new parcel show */
+  function saved(f) {
+    function v(s) { var e = f.querySelector(s); return e ? e.value.trim() : ''; }
+    function r(n) { var e = f.querySelector('input[name^="' + n + '"]:checked'); return e ? e.value : ''; }
+    var to = f.getAttribute('data-next') || 'S-07.html#state-default';
+    return to + '&name=' + encodeURIComponent(v('.f-name')) + '&phone=' + encodeURIComponent(v('.f-phone')) + '&address=' + encodeURIComponent(v('.f-address')) + '&zone=' + r('zone') + '&origin=' + r('origin') + '&cod=' + (r('cod') === 'yes' ? (parseFloat(v('.f-amt').replace(',', '.')) || 0).toFixed(2) : '');
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  function go(h) { var a = d.createElement('a'); a.href = url(h); d.body.appendChild(a); a.click(); }
+  /* header lookup: an exact parcel ID opens the parcel in one press (T1) */
+  d.querySelectorAll('.lookup').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = f.querySelector('input').value.trim(); if (!v) { f.querySelector('input').focus(); return; }
+      var m = v.toUpperCase().replace(/\s/g, '').match(/^(NE-?)?(\d{6})$/);
+      var k = { '070411': 'not-received', '070418': window.KEEP && /^door=.*~/.test(KEEP.door) ? 'doorstep' : 'default', '070435': 'unassigned', '070412': 'sms-failed', '070440': 'new', '110218': 'other-office' };
+      if (m) go(k[m[2]] ? 'S-09.html#state-' + k[m[2]] + '&reg' + draft() : 'S-10.html#state-empty&value=NE-' + m[2]);
+      else go((/5550142$/.test(v.replace(/\D/g, '')) || /reed|mona/i.test(v) ? 'S-10.html#state-default' : 'S-10.html#state-empty') + '&value=' + encodeURIComponent(v));
+    });
+  });
+
+  /* ---- the register form: segmented choices, live price, validation, save ---- */
+  var BASE = { 1: 20, 2: 28, 3: 36 }; /* placeholder price table (Q-10, Q-77) */
+  function wire(f) {
+    var mode = f.getAttribute('data-mode');
+    function q(s) { return f.querySelector(s); }
+    function qa(s) { return [].slice.call(f.querySelectorAll(s)); }
+    var sec = f.closest('.state');
+    function alertBox() { return sec.querySelector('.al-miss'); }
+    function upd() {
+      var yes = q('input[name^="cod"][value="yes"]'), amt = q('.amt');
+      if (amt) amt.hidden = !(yes && yes.checked);
+      var z = q('input[name^="zone"]:checked'), w = parseFloat((q('.f-weight').value || '').replace(',', '.'));
+      var pl = q('.price-line'), pp = q('.price-pending');
+      if (z && w > 0) {
+        pl.setAttribute('data-v-amount', (BASE[z.value] + 12.5 * w).toFixed(2)); render(pl); pl.hidden = false; pp.hidden = true;
+      } else { pl.hidden = true; pp.hidden = false; }
+    }
+    function mark(el, bad) { if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
+    function check() {
+      var miss = [], bad = [];
+      var origin = q('input[name^="origin"]:checked');
+      q('.e-origin').hidden = !!origin; if (!origin) bad.push(q('input[name^="origin"]'));
+      [['.f-sender', 'reg.field.sender'], ['.f-name', 'reg.field.name'], ['.f-phone', 'reg.field.phone'], ['.f-address', 'reg.field.address'], ['.f-weight', 'reg.field.weight']].forEach(function (p) {
+        var el = q(p[0]), empty = !el.value.trim();
+        mark(el, empty); if (empty) { miss.push(p[1]); bad.push(el); }
+      });
+      var ph = q('.f-phone'), phv = ph.value.trim(), digits = phv.replace(/\D/g, '').length;
+      var phBad = phv !== '' && (!/^[+\d][\d ()-]*$/.test(phv) || digits < 8);
+      q('.e-phone').hidden = !phBad; if (phBad) { mark(ph, true); bad.push(ph); }
+      var zone = q('input[name^="zone"]:checked'); q('.f-zone').setAttribute('data-invalid', zone ? 'false' : 'true');
+      if (!zone) { miss.push('reg.field.zone'); bad.push(q('input[name^="zone"]')); }
+      var cod = q('input[name^="cod"]:checked'); q('.f-codchoice').setAttribute('data-invalid', cod ? 'false' : 'true');
+      if (!cod) { miss.push('reg.field.cod'); bad.push(q('input[name^="cod"]')); }
+      var amt = q('.f-amt'), av = parseFloat((amt.value || '').replace(',', '.'));
+      var codBad = !!cod && cod.value === 'yes' && !(av > 0);
+      q('.e-cod').hidden = !codBad; mark(amt, codBad); if (codBad) bad.push(amt);
+      var box = alertBox();
+      f.__tried = true; f.__miss = miss.slice();
+      if (box) {
+        if (miss.length) { var s = box.querySelector('[data-v-fields]'); s.setAttribute('data-v-fields', 'keys:' + miss.join(',')); render(s); box.hidden = false; } else box.hidden = true;
+      }
+      if (bad.length) bad[0].focus();
+      return bad.length === 0;
+    }
+    function setBusy(b, on) { b.disabled = on; b.querySelector('.lbl').hidden = on; b.querySelector('.busy').hidden = !on; if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); }
+    function clearAll() {
+      f.__tried = false;
+      qa('input[type="text"], input[type="tel"]').forEach(function (i) { i.value = ''; i.removeAttribute('aria-invalid'); });
+      qa('input[type="radio"]').forEach(function (r) { r.checked = (mode === 'hub' && r.name.indexOf('origin') === 0 && r.value === 'hub'); });
+      qa('.msg').forEach(function (m) { m.hidden = true; });
+      qa('.seg[data-invalid]').forEach(function (s) { s.setAttribute('data-invalid', 'false'); });
+      var box = alertBox(); if (box) box.hidden = true;
+      upd();
+    }
+    f.addEventListener('change', upd); f.addEventListener('input', upd); upd();
+    /* W-07: after a refused Save, clear each message as soon as its field is fixed. Never adds a message, never moves focus. */
+    function recheck() {
+      if (!f.__tried) return;
+      if (q('input[name^="origin"]:checked')) q('.e-origin').hidden = true;
+      var still = [];
+      [['.f-sender', 'reg.field.sender'], ['.f-name', 'reg.field.name'], ['.f-phone', 'reg.field.phone'], ['.f-address', 'reg.field.address'], ['.f-weight', 'reg.field.weight']].forEach(function (p) {
+        var el = q(p[0]), v = el.value.trim();
+        if (!v) { still.push(p[1]); return; }
+        if (p[0] !== '.f-phone') mark(el, false);
+        else if (/^[+\d][\d ()-]*$/.test(v) && v.replace(/\D/g, '').length >= 8) { mark(el, false); q('.e-phone').hidden = true; }
+      });
+      if (q('input[name^="zone"]:checked')) q('.f-zone').setAttribute('data-invalid', 'false'); else still.push('reg.field.zone');
+      var cod = q('input[name^="cod"]:checked'), amt = q('.f-amt');
+      if (cod) q('.f-codchoice').setAttribute('data-invalid', 'false'); else still.push('reg.field.cod');
+      if (cod && (cod.value === 'no' || parseFloat((amt.value || '').replace(',', '.')) > 0)) { q('.e-cod').hidden = true; mark(amt, false); }
+      var box = alertBox();
+      if (box && !box.hidden) {
+        f.__miss = f.__miss.filter(function (k) { return still.indexOf(k) >= 0; });
+        if (!f.__miss.length) box.hidden = true;
+        else { var s = box.querySelector('[data-v-fields]'); s.setAttribute('data-v-fields', 'keys:' + f.__miss.join(',')); render(s); }
+      }
+    }
+    f.addEventListener('change', recheck); f.addEventListener('input', recheck);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!check()) return;
+      var b = q('.js-primary'); setBusy(b, true);
+      if (mode === 'hub') {
+        setTimeout(function () {
+          setBusy(b, false); clearAll();
+          var h1 = sec.querySelector('h1'), n = parseInt(h1.getAttribute('data-v-n'), 10) + 1;
+          h1.setAttribute('data-v-n', String(n)); render(h1); q('.f-sender').focus();
+          HB[0] = String(n - 1); HB[1] = h1.getAttribute('data-v-m'); hubOut();
+          d.title = h1.textContent.replace(/\s+/g, ' ').trim() + ' - Nile Express'; /* W-73 */
+          if (n > parseInt(h1.getAttribute('data-v-m'), 10)) { var o = d.querySelector('.state[data-state="over-count"]'); o.querySelector('h1').setAttribute('data-v-n', String(n)); var w = o.querySelector('[data-copy="reg.hub.moreThanSent"]'); w.setAttribute('data-v-n', String(n)); render(o.querySelector('h1')); render(w); show('over-count'); }
+        }, 900);
+      } else {
+        if (mode === 'late') { HB[2] = '1'; HB[3] = String((+HB[3] || 0) + 1); hubOut(); }
+        var to = saved(f); setTimeout(function () { go(to); }, 1000);
+      }
+    });
+    var cl = q('.js-clear'); if (cl) cl.addEventListener('click', clearAll);
+    var rt = sec.querySelector('.js-retry');
+    if (rt) rt.addEventListener('click', function () { var b = q('.js-primary'), to = saved(f); setBusy(b, true); setTimeout(function () { go(to); }, 1000); });
+  }
+  d.querySelectorAll('form[data-mode]:not([aria-busy])').forEach(wire);
+
+  /* sender suggestions (D-57): arrows plus Enter or Tab accept; clicking also works; nothing fills unasked */
+  var SENDERS = ['Delta Store', 'Delta Pharmacy', 'Reed Books', 'Cedar Home'];
+  d.querySelectorAll('.suggest').forEach(function (box) {
+    var input = box.parentNode.querySelector('.f-sender'), list = box.querySelector('ul'), at = -1;
+    function close() { box.hidden = true; at = -1; }
+    function pickName(n) { input.value = n; close(); input.dispatchEvent(new Event('change', { bubbles: true })); }
+    function open() {
+      var v = input.value.trim().toLowerCase(); list.innerHTML = ''; at = -1;
+      var hit = v ? SENDERS.filter(function (n) { return n.toLowerCase().indexOf(v) === 0 && n.toLowerCase() !== v; }) : [];
+      hit.forEach(function (n) { var li = d.createElement('li'), b = d.createElement('button'); b.type = 'button'; b.className = 'btn btn-secondary'; b.textContent = n; b.addEventListener('mousedown', function (e) { e.preventDefault(); }); b.addEventListener('click', function () { pickName(n); }); li.appendChild(b); list.appendChild(li); });
+      box.hidden = !hit.length;
+    }
+    input.addEventListener('input', open);
+    input.addEventListener('blur', function () { setTimeout(function () { if (!box.contains(d.activeElement)) close(); }, 100); });
+    input.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      var bs = list.querySelectorAll('button');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : bs.length - 1) + bs.length) % bs.length; [].forEach.call(bs, function (b, i) { if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+      else if ((e.key === 'Enter' || e.key === 'Tab') && at >= 0) { if (e.key === 'Enter') e.preventDefault(); pickName(bs[at].textContent); }
+      else if (e.key === 'Escape') close();
+    });
+    if (input.value) open();
+  });
+
+  var ef = d.querySelector('form[data-edit]');
+  if (ef) {
+    ef.addEventListener('input', function (e) { if (e.target.hasAttribute('data-label')) ef.querySelector('.reprint').hidden = false; });
+    ef.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var miss = [].filter.call(ef.querySelectorAll('input'), function (i) { var k = !i.value.trim(); if (k) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); return k; });
+      var box = ef.querySelector('.al-edit'); box.hidden = !miss.length;
+      if (miss.length) { var s = box.querySelector('[data-v-fields]'); s.setAttribute('data-v-fields', 'keys:' + miss.map(function (i) { return i.getAttribute('data-k'); }).join(',')); render(s); miss[0].focus(); return; }
+      show('edit-saving'); setTimeout(function () { go('S-09.html#state-edited'); }, 900);
+    });
+  }
+})();
+</script>
+</body>
+</html>

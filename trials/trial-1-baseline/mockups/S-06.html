@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub batch check</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-06" data-req="R-003 R-011 R-050 R-051 R-054 R-057 R-067 R-068 R-069 R-071 R-077 R-078 R-081">
+<!-- Fix round 2: ticks are static in this mockup (no JavaScript). Default "Close batch" leads to the "6 of 6 ticked" state (sample count), whose Close batch leads to success. The short-by-6 error and the exception path stay reachable from the reviewer bar. Close batch sits in a sticky action bar so it is never below the fold. -->
+<!-- uses P-08 (provisional hypothesis, Q-06/Q-05 unanswered), P-02. Custody list starts unticked at 0 of 6 (D-fix-09). The list is the parcels entered for this batch, not a hub feed (Q-05). Snapshot T0 07:50: expected 6, NE-204890..204895; error example 5 of 6 (NE-204895 unticked, exception EX-102). Clerk and manager chrome differ, so each state carries its own header; only the default state holds the real h1. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-06 (sample data, illustrative), snapshot T0 07:50, expected 6</span>
+<a href="#state-default">default 0 of 6</a><a href="#state-ready">6 of 6 ticked</a><a href="#state-error">error: 5 of 6 (short)</a><a href="#state-error-none">error: close at 0 of 6</a><a href="#state-error-expected">error: no expected count</a><a href="#state-error-save">error: not saved</a><a href="#state-success">success (clerk)</a><a href="#state-success-exception">success with exception (clerk)</a><a href="#state-success-manager">success (manager)</a><a href="#state-success-exception-manager">success with exception (manager)</a><a href="#state-empty">empty (clerk)</a><a href="#state-manager">empty (manager)</a><a href="#state-loading">loading</a><a href="index.html">index</a></div></div>
+
+<section data-state="manager" id="state-manager">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-m" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-m" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<p data-copy="hub.empty">No hub batch is open. Start one when parcels arrive from the hub.</p>
+<div class="actions"><a class="btn btn-primary" href="S-06.html#state-default" data-copy="hub.start">Start a hub batch</a><a class="btn btn-quiet" href="S-09.html" data-copy="hub.go_assign">Go to assign parcels</a></div>
+</main></div></div>
+</section>
+
+<section data-state="empty" id="state-empty">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-e" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-e" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<p data-copy="hub.empty">No hub batch is open. Start one when parcels arrive from the hub.</p>
+<a class="btn btn-primary" href="S-06.html#state-default" data-copy="hub.start">Start a hub batch</a>
+</main></div></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-l" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-l" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="hub.loading">Loading parcels...</span></p>
+<div aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+</main></div></div>
+</section>
+
+<section data-state="error-save" id="state-error-save">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-v" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-v" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="hub.error.save">Not saved. The connection was lost. Your ticks are kept. Try again.</p></div>
+<p class="big-count" role="status" data-copy-tpl="hub.progress">6 of 6 received</p>
+<a class="btn btn-primary" href="#state-success" data-copy="hub.close">Close batch</a>
+</main></div></div>
+</section>
+
+<section data-state="error-expected" id="state-error-expected">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-x" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-x" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<div class="field"><label for="exp-x"><span data-copy="hub.expected">Expected parcels</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="exp-x" inputmode="numeric" aria-invalid="true" aria-describedby="exp-x-e"><p class="err" id="exp-x-e" data-copy="hub.error.expected_required">Enter how many parcels you expect.</p></div>
+<a class="btn btn-primary" href="S-06.html#state-default" data-copy="hub.close">Close batch</a>
+</main></div></div>
+</section>
+
+<section data-state="error-none" id="state-error-none">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-z" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-z" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<p class="big-count" role="status" data-copy-tpl="hub.progress">0 of 6 received</p>
+<div class="alert alert-error" role="alert"><p class="head" data-copy-tpl="hub.short">Short by 6. 6 expected parcels were not received.</p><p class="mb-0" data-copy="hub.banner_next">Close the batch to record this as an exception. Your manager can then see it.</p></div>
+<div class="actions"><a class="btn btn-primary" href="#state-success-exception" data-copy="hub.close_exception">Close batch with exception</a><a class="btn btn-quiet" href="#state-default" data-copy="hub.missing_list">Not received yet</a></div>
+</main></div></div>
+</section>
+
+<section data-state="success-exception-manager" id="state-success-exception-manager">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-w" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-w" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<div class="alert alert-ok" role="status"><p data-copy-tpl="hub.exception_id">Exception EX-102 created.</p><p class="mb-0" data-copy="hub.exception_created_one">Exception created for 1 parcel.</p></div>
+<p>5 of 6 received. <span class="pid">NE-204895</span> Khaled Nour</p>
+<div class="actions"><a class="btn btn-primary" href="S-14.html" data-copy="hub.go_exceptions">Open exceptions</a><a class="btn btn-quiet" href="S-09.html" data-copy="hub.go_assign">Go to assign parcels</a><a class="btn btn-quiet" href="#state-manager" data-copy="hub.next_batch">Start next batch</a></div>
+</main></div></div>
+</section>
+
+<section data-state="success-manager" id="state-success-manager">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-y" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-y" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<p class="alert alert-ok" role="status" data-copy-tpl="hub.closed.summary">6 of 6 received. 6 parcels are now waiting to be assigned.</p>
+<div class="actions"><a class="btn btn-primary" href="S-09.html" data-copy="hub.go_assign">Go to assign parcels</a><a class="btn btn-quiet" href="#state-manager" data-copy="hub.next_batch">Start next batch</a></div>
+</main></div></div>
+</section>
+
+<section data-state="success-exception" id="state-success-exception">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-u" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-u" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<div class="alert alert-ok" role="status"><p data-copy-tpl="hub.exception_id">Exception EX-102 created.</p><p data-copy="hub.exception_created_one">Exception created for 1 parcel.</p><p class="mb-0" data-copy="hub.exception_clerk">Your office manager will see this exception.</p></div>
+<p>5 of 6 received. <span class="pid">NE-204895</span> Khaled Nour</p>
+<a class="btn btn-primary" href="S-06.html#state-empty" data-copy="hub.next_batch">Start next batch</a>
+</main></div></div>
+</section>
+
+<section data-state="success" id="state-success">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-s" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-s" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<p class="alert alert-ok" role="status" data-copy-tpl="hub.closed.summary">6 of 6 received. 6 parcels are now waiting to be assigned.</p>
+<a class="btn btn-primary" href="S-06.html#state-empty" data-copy="hub.next_batch">Start next batch</a>
+</main></div></div>
+</section>
+
+<section data-state="error" id="state-error">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-r" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-r" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<div class="alert alert-error" role="alert"><p class="head" data-copy="hub.short_one">Short by 1. 1 expected parcel was not received.</p><p class="mb-0" data-copy="hub.banner_next">Close the batch to record this as an exception. Your manager can then see it.</p></div>
+<p class="big-count" role="status" data-copy-tpl="hub.progress">5 of 6 received</p>
+<ul class="list">
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204890</a><span class="name">Tarek Zaki</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204891</a><span class="name">Mariam Adel</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204893</a><span class="name">Laila Hosny</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204894</a><span class="name">Rania Saeed</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204895</a><span class="name">Khaled Nour</span></span><span data-copy="hub.tick">Received</span></label></li></ul>
+<a class="btn btn-primary" href="#state-success-exception" data-copy="hub.close_exception">Close batch with exception</a>
+</main></div></div>
+</section>
+
+<section data-state="ready" id="state-ready">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq-k" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq-k" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="hub.title">Hub batch check</div>
+<div class="field"><label for="exp-k"><span data-copy="hub.expected">Expected parcels</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="exp-k" inputmode="numeric" value="6"></div>
+<p class="big-count" role="status" data-copy-tpl="hub.progress">6 of 6 received</p>
+<ul class="list">
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204890</a><span class="name">Tarek Zaki</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204891</a><span class="name">Mariam Adel</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204893</a><span class="name">Laila Hosny</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204894</a><span class="name">Rania Saeed</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item is-selected"><input type="checkbox" checked><span class="grow"><a class="pid" href="S-05.html">NE-204895</a><span class="name">Khaled Nour</span></span><span data-copy="hub.tick">Received</span></label></li></ul>
+<div class="sticky-actions"><a class="btn btn-primary" href="#state-success" data-copy="hub.close">Close batch</a><a class="btn btn-quiet" href="S-04.html#state-batch" data-copy="hub.add">Add parcel</a></div>
+</main></div></div>
+</section>
+
+<section data-state="default" id="state-default">
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-02.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Mona Hassan</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-02.html" data-copy="nav.lookup">Find a parcel</a></li>
+<li><a href="S-04.html" data-copy="nav.register">Register parcel</a></li>
+<li><a href="S-06.html" aria-current="page" data-copy="nav.hub">Hub batch</a></li>
+<li><a href="S-07.html" data-copy="nav.handover">Hand over</a></li>
+<li><a href="S-08.html" data-copy="nav.return">Return check</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<h1 data-copy="s06.title">Hub batch check</h1>
+<div class="field"><label for="exp-d"><span data-copy="hub.expected">Expected parcels</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="exp-d" inputmode="numeric" value="6"></div>
+<p class="big-count" role="status" data-copy-tpl="hub.progress">0 of 6 received</p>
+<ul class="list">
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204890</a><span class="name">Tarek Zaki</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204891</a><span class="name">Mariam Adel</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204892</a><span class="name">Samir Fouad</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204893</a><span class="name">Laila Hosny</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204894</a><span class="name">Rania Saeed</span></span><span data-copy="hub.tick">Received</span></label></li>
+<li><label class="item"><input type="checkbox"><span class="grow"><a class="pid" href="S-05.html">NE-204895</a><span class="name">Khaled Nour</span></span><span data-copy="hub.tick">Received</span></label></li></ul>
+<div class="sticky-actions"><a class="btn btn-primary" href="#state-ready" data-copy="hub.close">Close batch</a><a class="btn btn-quiet" href="S-04.html#state-batch" data-copy="hub.add">Add parcel</a></div>
+</main></div></div>
+</section>
+
+</body>
+</html>

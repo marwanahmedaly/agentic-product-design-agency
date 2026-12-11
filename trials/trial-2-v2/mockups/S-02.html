@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-02 Session warning - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-screen="S-02" data-req="R-064 R-009 R-069 R-070 R-072">
+<!-- uses P-08. Office screens only. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<div class="oh"><div class="oh-right" style="padding:8px 16px;justify-content:flex-end"><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button></div></div>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="dialogwrap"><div class="dialog" role="alertdialog" aria-labelledby="dl dt" aria-describedby="db">
+<span class="sr" id="dl" data-copy="session.dialog.label" data-ar="تنبيه الجلسة">Session warning</span>
+<h1 id="dt" data-copy="session.warn.title" data-ar="هل ما زلت معنا؟">Still there?</h1>
+<p id="db"><span class="count" data-copy="session.warn.body" data-ar="الثواني المتبقية قبل تسجيل خروجك: {seconds}. الإدخالات غير المحفوظة ستضيع." data-v-seconds="60">You will be signed out in {seconds} seconds of no activity. Unsaved entries will be lost.</span></p>
+<p class="sr say" role="status"></p>
+<div class="actions"><a class="btn btn-primary stay" href="S-05.html" data-af><span data-copy="session.warn.stay" data-ar="ابقَ مسجّلًا">Stay signed in</span></a><a class="btn btn-secondary" href="S-01.html#state-success"><span data-copy="session.warn.signout" data-ar="سجّل الخروج الآن">Sign out now</span></a></div>
+</div></main></section>
+
+<section class="state" data-state="error" id="state-error" hidden><main class="dialogwrap"><div class="dialog" role="alertdialog" aria-labelledby="dl2 dt2">
+<span class="sr" id="dl2" data-copy="session.dialog.label" data-ar="تنبيه الجلسة">Session warning</span>
+<h1 id="dt2" data-copy="session.warn.title" data-ar="هل ما زلت معنا؟">Still there?</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="session.warn.draftLost" data-ar="تعذّر تمديد الجلسة. سيتم تسجيل خروجك في {time}. الإدخالات غير المحفوظة ستضيع." data-v-time="11:42">Could not extend the session. You will be signed out at {time}. Unsaved entries will be lost.</span></p></div>
+<div class="actions"><a class="btn btn-primary" href="S-05.html" data-af><span data-copy="session.warn.stay" data-ar="ابقَ مسجّلًا">Stay signed in</span></a><a class="btn btn-secondary" href="S-01.html#state-success"><span data-copy="session.warn.signout" data-ar="سجّل الخروج الآن">Sign out now</span></a></div>
+</div></main></section>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-02 states</strong></p><ul><li><a href="#state-default">default (counting down)</a></li><li><a href="#state-error">could not extend</a></li></ul><p class="mut">SIMULATED client. The 60 second warning is a provisional default (Q-16). The screen underneath is not drawn; Stay signed in returns to the clerk home in this prototype. At zero the sign-in screen shows "session ended". Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false,left=60;
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);return v==null?m:'<bdi dir="ltr">'+v+'</bdi>'})}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+$$('[data-copy]').forEach(function(el){el.__en=el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)});
+function prov(){var p=$('.prov'),t=$('.oh');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar|mgr)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function count(){var c=$('.count');c.setAttribute('data-v-seconds',left);render(c)}
+function say(){$('.say').textContent=$('.count').textContent}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);count();var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+function show(n){var S=$$('.state');if(!S.some(function(s){return s.getAttribute('data-state')===n}))n='default';S.forEach(function(s){s.hidden=s.getAttribute('data-state')!==n});prov();left=60;count();var f=$('.state:not([hidden]) [data-af]');if(f)f.focus({preventScroll:true})}
+function go(h){var a=d.createElement('a');a.href=url(h);d.body.appendChild(a);a.click()}
+function hash(first){var st=null,ar=false;location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true});if(ar&&lang!=='ar')setLang('ar');else relink();if(st||first)show(st||'default')}
+setInterval(function(){if($('#state-default').hidden||left<1)return;left--;count();if(left%10===0&&left>0)say();if(left===0)go('S-01.html#state-session-ended')},1000);
+d.addEventListener('click',function(e){if(e.target.closest('[data-lang]'))setLang(lang==='ar'?'en':'ar')});
+function active(e){if(e.target.closest&&e.target.closest('a,button,summary'))return;if(left<60){left=60;count()}}
+d.addEventListener('keydown',active);d.addEventListener('pointerdown',active);
+addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

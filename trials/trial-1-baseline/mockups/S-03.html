@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البحث عن طرد</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-03" data-req="R-002 R-044 R-045 R-046 R-048 R-049 R-058 R-061 R-067 R-068 R-069 R-070 R-071 R-072 R-075 R-076 R-077 R-081 R-083">
+<!-- Arabic twin of S-02 (P-01 provisional, P-06). Navigation and "Open parcel" lead to English screens (Q-21). Search input dir=auto (A11Y-15); the key name Enter is a lang=en island (A11Y-16). Ids, phones and amounts are left-to-right islands. Arabic copy not native-reviewed. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-03 Arabic twin of S-02 (sample data, illustrative), snapshot T2 13:00. Links to S-04 to S-08 and S-05 lead to English screens (Q-21)</span>
+<a href="#state-default">default</a><a href="#state-empty">empty</a><a href="#state-loading">loading</a><a href="#state-error">error: connection</a><a href="#state-error-nomatch">error: no match</a><a href="#state-permission-denied">other office</a><a href="S-02.html">English (S-02)</a><a href="index.html">index</a></div></div>
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-03.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="s03.header_label">البحث عن طرد</label><input class="input" id="hq" type="search" dir="auto" placeholder="رقم الطرد أو الهاتف أو الاسم"><a class="btn btn-quiet" href="S-03.html" data-copy="s03.button">بحث</a></div>
+<div class="hdr-user"><span>منى حسن</span><a href="S-01.html" data-copy="s03.nav.signout">تسجيل الخروج</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-03.html" aria-current="page" data-copy="s03.nav.lookup">البحث عن طرد</a></li>
+<li><a href="S-04.html" data-copy="s03.nav.register">تسجيل طرد</a></li>
+<li><a href="S-06.html" data-copy="s03.nav.hub">فحص دفعة المركز</a></li>
+<li><a href="S-07.html" data-copy="s03.nav.handover">تسليم للمندوب</a></li></ul></nav>
+<div class="main-col"><main class="page stack">
+<h1 data-copy="s03.title">البحث عن طرد</h1>
+
+<section data-state="empty" id="state-empty">
+<div class="stack">
+<div class="search" role="search"><label class="sr-only" for="q-e" data-copy="s03.title">البحث عن طرد</label><input class="input" id="q-e" dir="auto" placeholder="رقم الطرد أو الهاتف أو الاسم"><a class="btn btn-primary" href="S-03.html" data-copy="s03.button">بحث</a></div>
+<p class="muted" data-copy="s03.hint">اكتب رقم الطرد أو رقم الهاتف أو الاسم، ثم اضغط <span lang="en" dir="ltr">Enter</span>.</p>
+<p class="small muted" data-copy-tpl="s03.scope">ببحث الهاتف أو الاسم تظهر طرود المكتب التجريبي كاملة. أما طرود المكاتب الأخرى فتظهر حالتها ومن بحوزتها فقط.</p>
+<a class="btn btn-quiet" href="S-04.html" data-copy="s03.nav.register">تسجيل طرد</a>
+</div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<div class="stack">
+<div class="search" role="search"><label class="sr-only" for="q-l" data-copy="s03.title">البحث عن طرد</label><input class="input" id="q-l" dir="auto" value="NE-204892"><span class="btn btn-primary is-off" role="button" aria-disabled="true" tabindex="0" data-copy="s03.button">بحث</span></div>
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="s03.loading">جارٍ البحث...</span></p>
+</div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="stack">
+<div class="search" role="search"><label class="sr-only" for="q-r" data-copy="s03.title">البحث عن طرد</label><input class="input" id="q-r" dir="auto" value="NE-204892"><a class="btn btn-primary" href="S-03.html" data-copy="s03.button">بحث</a></div>
+<div class="alert alert-error" role="alert"><p class="head" data-copy="s03.error.network">لم يتم البحث بسبب انقطاع الاتصال. تحقق من الاتصال ثم أعد المحاولة.</p><a class="btn btn-quiet" href="S-03.html" data-copy="s03.retry">إعادة المحاولة</a></div>
+</div>
+</section>
+
+<section data-state="error-nomatch" id="state-error-nomatch">
+<div class="stack">
+<div class="search" role="search"><label class="sr-only" for="q-n" data-copy="s03.title">البحث عن طرد</label><input class="input" id="q-n" dir="auto" value="NE-204999" aria-describedby="nm"><a class="btn btn-primary" href="S-03.html" data-copy="s03.button">بحث</a></div>
+<p class="alert alert-error" role="alert" id="nm" data-copy-tpl="s03.nomatch">لا يوجد طرد مطابق لـ «<span class="ltr">NE-204999</span>». راجع الكتابة أو جرّب رقم الهاتف.</p>
+</div>
+</section>
+
+<section data-state="permission-denied" id="state-permission-denied">
+<div class="stack">
+<div class="search" role="search"><label class="sr-only" for="q-p" data-copy="s03.title">البحث عن طرد</label><input class="input" id="q-p" dir="auto" value="NE-209001"><a class="btn btn-primary" href="S-03.html" data-copy="s03.button">بحث</a></div>
+<div class="card stack"><h2 data-copy-tpl="s03.identifier">الطرد <span class="ltr">NE-209001</span></h2>
+<p class="mb-0"><span class="chip" data-copy="s03.status.received">وصل إلى المكتب</span></p>
+<p class="mb-0" data-copy-tpl="s03.holder">بحوزة مكتب ب</p>
+<p class="mb-0" data-copy-tpl="s03.other_office">مسجّل في مكتب ب</p>
+<p class="mb-0" data-copy="s03.phone_hidden">رقم الهاتف مخفي</p>
+<p class="alert alert-info mb-0" data-copy="s03.denied">هذا الطرد يتبع مكتبًا آخر. يمكنك رؤية حالته ومن بحوزته فقط.</p></div>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="stack">
+<div class="search" role="search"><label class="sr-only" for="q-d" data-copy="s03.title">البحث عن طرد</label><input class="input" id="q-d" dir="auto" value="NE-204892"><a class="btn btn-primary" href="S-03.html" data-copy="s03.button">بحث</a></div>
+<p class="small muted" data-copy-tpl="s03.scope">ببحث الهاتف أو الاسم تظهر طرود المكتب التجريبي كاملة. أما طرود المكاتب الأخرى فتظهر حالتها ومن بحوزتها فقط.</p>
+<div class="card stack"><h2 data-copy-tpl="s03.identifier">الطرد <a class="pid" href="S-05.html">NE-204892</a></h2>
+<p class="mb-0 strong">سمير فؤاد، المنطقة 2</p>
+<p class="mb-0"><span class="chip prog" data-copy="s03.status.out_for_delivery">خرج للتسليم</span></p>
+<p class="mb-0" data-copy-tpl="s03.holder">بحوزة عمر صالح</p>
+<p class="mb-0" data-copy-tpl="s03.updated">آخر تحديث 08:50</p>
+<p class="mb-0"><span class="ltr">0000 000 0000</span></p>
+<div class="actions"><a class="btn btn-quiet" href="S-05.html" data-copy="s03.open">فتح الطرد</a></div></div>
+<div><a class="link-btn" href="S-03.html#state-empty" data-copy="s03.back">رجوع</a></div>
+</div>
+</section>
+
+</main></div></div>
+</body>
+</html>

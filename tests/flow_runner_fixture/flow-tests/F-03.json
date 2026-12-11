@@ -1,0 +1,2 @@
+{"flow":"F-03","title":"SEEDED: link to the wrong screen","start":"mockups/S-01.html","steps":[
+ {"do":"click","copy":"nav.calendar","expect":{"screen":"S-03"}}]}

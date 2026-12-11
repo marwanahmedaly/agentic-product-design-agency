@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash and sync</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-19" data-req="R-025 R-026 R-027 R-023 R-030 R-031 R-032 R-034 R-063 R-064 R-065 R-067 R-068 R-069 R-075 R-084">
+<!-- uses P-04, P-05. Cash shown here is what was collected; the manager records the hand-in (S-12). Collected so far 650 at T2 = what S-13 expects for the same records at E2 once pending is 0. No Arabic twin yet (Q-21). No inactivity sign-out (R-084). -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-19 (sample data, illustrative). Courier Omar Saleh. Default T2, offline T2b; conflict state shows Ahmed Nabil's phone</span>
+<a href="#state-default">default T2</a><a href="#state-empty">empty</a><a href="#state-loading">loading</a><a href="#state-error">error</a><a href="#state-error-conflict">error: conflict (Ahmed Nabil's phone)</a><a href="#state-offline">offline T2b</a><a href="#state-signout-warning">sign out with pending</a><a href="#state-success">success</a><a href="index.html">index</a></div></div>
+<header class="appbar"><div class="appbar-in"><a href="S-15.html"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-copy="sync.back">Back</span></a><h1 data-copy="s19.title">Cash and sync</h1></div></header>
+<main class="phone-body">
+
+<section data-state="empty" id="state-empty">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="sync.online">Online</span></div></div>
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="sync.pending">0 waiting to send</p>
+<p data-copy="sync.empty">Nothing recorded yet today. Outcomes you save appear here.</p>
+<p class="muted" data-copy="sync.last_never">Nothing sent yet today.</p>
+<span class="btn btn-primary btn-block is-off" role="button" aria-disabled="true" tabindex="0" data-copy="sync.send">Send now</span>
+<a class="link-btn" href="S-01.html" data-copy="sync.signout">Sign out</a>
+</div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="sync.online">Online</span></div></div>
+<div class="page phone stack">
+<p class="big-count" data-copy-tpl="sync.pending">2 waiting to send</p>
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="sync.loading">Sending...</span></p>
+<span class="btn btn-primary btn-block is-off" role="button" aria-disabled="true" aria-busy="true" tabindex="0" data-copy="sync.send">Send now</span>
+</div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="sync.online">Online</span></div></div>
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="sync.pending">2 waiting to send</p>
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy-tpl="sync.error">Send failed. Your records are kept. Waiting to send stays 2. Try again.</p></div>
+<p class="amount" data-copy-tpl="sync.cash_so_far">Cash collected so far: 700 EGP</p>
+<p data-copy-tpl="sync.outcomes_count">Outcomes saved: 7</p>
+<a class="btn btn-primary btn-block" href="#state-success" data-copy="sync.send">Send now</a>
+</div>
+</section>
+
+<section data-state="error-conflict" id="state-error-conflict">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="sync.online">Online</span></div></div>
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="sync.pending">0 waiting to send</p>
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy-tpl="sync.conflict">Kept for your manager. Parcel NE-204894 clashed with another record. Nothing was lost.</p></div>
+<a class="btn btn-primary btn-block" href="#state-success" data-copy="sync.send">Send now</a>
+</div>
+</section>
+
+<section data-state="offline" id="state-offline">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.offline">Offline. Your list is saved on this phone.</span></div></div>
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="sync.pending">2 waiting to send</p>
+<p class="muted" data-copy="courier.session.kept">You stay signed in until your records are sent.</p>
+<p class="amount" data-copy-tpl="sync.cash_so_far">Cash collected so far: 700 EGP</p>
+<p data-copy-tpl="sync.outcomes_count">Outcomes saved: 7</p>
+<p class="muted" data-copy="sync.handin_note">Your manager records your hand-in. This page shows what to hand in.</p>
+<span class="btn btn-primary btn-block is-off" role="button" aria-disabled="true" tabindex="0" aria-describedby="why-off" data-copy="sync.send">Send now</span>
+<p class="muted" id="why-off" data-copy="sync.offline">Offline. Send now is off until you are online.</p>
+<a class="link-btn" href="#state-signout-warning" data-copy="sync.signout">Sign out</a>
+</div>
+</section>
+
+<section data-state="signout-warning" id="state-signout-warning">
+<div class="statusbar is-offline" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="courier.offline">Offline. Your list is saved on this phone.</span></div></div>
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="sync.pending">2 waiting to send</p>
+<div class="alert alert-error" role="alert"><p class="head" data-copy-tpl="sync.signout.pending_warning">2 records are still on this phone. They stay here and are sent the next time you sign in.</p>
+<div class="actions"><a class="btn btn-primary" href="#state-offline" data-copy="sync.signout.cancel">Stay here</a><a class="btn btn-quiet" href="S-01.html" data-copy="sync.signout.confirm">Sign out anyway</a></div></div>
+</div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="sync.online">Online</span></div></div>
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="sync.pending">0 waiting to send</p>
+<p class="alert alert-ok" role="status" data-copy="sync.success">All sent. Nothing is waiting.</p>
+<p class="amount" data-copy-tpl="sync.cash_so_far">Cash collected so far: 700 EGP</p>
+<p data-copy-tpl="sync.outcomes_count">Outcomes saved: 7</p>
+<p class="muted" data-copy-tpl="sync.last">Last sent 13:31</p>
+<a class="link-btn" href="S-01.html" data-copy="sync.signout">Sign out</a>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="statusbar" role="status"><div class="statusbar-in"><span class="dot" aria-hidden="true"></span><span data-copy="sync.online">Online</span></div></div>
+<div class="page phone stack">
+<p class="big-count" role="status" data-copy-tpl="sync.pending">0 waiting to send</p>
+<p class="amount" data-copy-tpl="sync.cash_so_far">Cash collected so far: 650 EGP</p>
+<p data-copy-tpl="sync.outcomes_count">Outcomes saved: 5</p>
+<p class="muted" data-copy-tpl="sync.last">Last sent 13:00</p>
+<p class="muted" data-copy="sync.handin_note">Your manager records your hand-in. This page shows what to hand in.</p>
+<a class="btn btn-primary btn-block" href="#state-success" data-copy="sync.send">Send now</a>
+<a class="link-btn" href="S-01.html" data-copy="sync.signout">Sign out</a>
+</div>
+</section>
+
+</main>
+</body>
+</html>

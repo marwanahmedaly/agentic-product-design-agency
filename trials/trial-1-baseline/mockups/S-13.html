@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash from Omar Saleh</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-13" data-req="R-021 R-029 R-035 R-036 R-039 R-040 R-041 R-067 R-068 R-069 R-071 R-075 R-080 R-083">
+<!-- uses P-05, P-03. Snapshot E2 18:00. Omar: expected 700 = 350 + 300 + 50, recorded hand-in 650 (short 50), same as S-12. The field is empty (never pre-filled). Ahmed (state "next"): not yet handed in, no difference shown. Full-width layout. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-13 (sample data, illustrative), snapshot E2 18:00, courier Omar Saleh (state "next" = Ahmed Nabil)</span>
+<a href="#state-default">default (Omar)</a><a href="#state-next">next courier (Ahmed)</a><a href="#state-correct">correct an amount</a><a href="#state-error">error: invalid</a><a href="#state-error-closed">error: day closed</a><a href="#state-error-save">error: not saved</a><a href="#state-empty">empty</a><a href="#state-loading">loading</a><a href="#state-success">success</a><a href="index.html">index</a></div></div>
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" aria-current="page" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main class="page">
+<h1 data-copy-tpl="s13.title">Cash from Omar Saleh</h1>
+
+<section data-state="empty" id="state-empty">
+<div class="stack"><p data-copy="cash.empty">No cash on delivery parcels were delivered. Expected is 0.</p><a class="btn btn-quiet" href="S-12.html" data-copy="cash.back">Back to reconciliation</a></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="cash.loading">Loading parcels...</span></p>
+<div aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span></div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="stack">
+<div class="field"><label for="h-inv"><span data-copy-tpl="cash.handin_field">Cash handed in (EGP)</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="h-inv" inputmode="numeric" value="6S0" aria-invalid="true" aria-describedby="inv-err"><p class="err" id="inv-err" data-copy="cash.error.invalid">Enter an amount of 0 or more, using digits only.</p></div>
+<a class="btn btn-primary" href="S-12.html#state-success-row" data-copy="cash.save">Save hand-in</a>
+</div>
+</section>
+
+<section data-state="error-closed" id="state-error-closed">
+<div class="stack"><div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="cash.error.closed">This day is closed, so the amount cannot change. Reopen the day on the cash reconciliation page.</p></div>
+<a class="btn btn-quiet" href="S-12.html#state-reopen" data-copy="cash.back">Back to reconciliation</a></div>
+</section>
+
+<section data-state="error-save" id="state-error-save">
+<div class="stack"><div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="cash.error.save">Not saved. The connection was lost. Try again.</p></div>
+<a class="btn btn-primary" href="S-12.html#state-success-row" data-copy="cash.save">Save hand-in</a></div>
+</section>
+
+<section data-state="correct" id="state-correct">
+<div class="card stack"><p class="strong mb-0"><span class="pid">NE-204880</span> <span class="muted" data-copy="cash.correct">Correct amount</span></p>
+<div class="field"><label for="c-reason"><span data-copy="cash.correct.reason">Reason for the correction</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><textarea class="input" id="c-reason"></textarea><p class="help" data-copy="cash.error.reason_required">Enter a reason for the correction.</p></div>
+<div class="actions"><a class="btn btn-primary" href="S-13.html#state-default" data-copy="cash.correct.confirm">Save correction</a><a class="btn btn-quiet" href="S-13.html#state-default" data-copy="cash.back">Back to reconciliation</a></div></div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="stack"><p class="alert alert-ok" role="status" data-copy="cash.saved">Hand-in saved.</p>
+<a class="btn btn-primary" href="S-12.html#state-success-row" data-copy="cash.back">Back to reconciliation</a></div>
+</section>
+
+<section data-state="next" id="state-next">
+<div class="stack">
+<div class="strip">
+<div><span class="muted" data-copy="cash.expected">Expected</span><span class="figure">400 EGP</span></div>
+<div><span class="muted" data-copy="cash.handed_in">Handed in</span><span class="figure" data-copy="cash.not_handed_in">Not yet handed in</span></div>
+<div><span class="muted" data-copy="cash.status">Status</span><span class="chip act" data-copy="recon.status.not_handed_in">Not yet handed in</span></div></div>
+<div class="field"><label for="h-ahmed"><span data-copy-tpl="cash.handin_field">Cash handed in (EGP)</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="h-ahmed" inputmode="numeric"></div>
+<a class="btn btn-primary" href="S-12.html#state-success-row" data-copy="cash.save">Save hand-in</a>
+<h2 data-copy="cash.parcels">Delivered cash on delivery parcels</h2>
+<table class="table"><thead><tr><th scope="col" data-copy="assign.col.id">Parcel ID</th><th scope="col" data-copy="assign.col.recipient">Recipient</th><th scope="col" class="num" data-copy="cash.expected">Expected</th><th scope="col" class="num" data-copy-tpl="outcome.amount">Cash collected (EGP)</th></tr></thead><tbody>
+<tr><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204860</a></th><td>Amira Saad</td><td class="num">250 EGP</td><td class="num">250 EGP</td></tr>
+<tr><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204861</a></th><td>Bassem Taha</td><td class="num">150 EGP</td><td class="num">150 EGP</td></tr></tbody></table>
+<h2 data-copy="cash.no_outcome">No outcome yet</h2>
+<ul class="list"><li class="item"><a class="pid" href="S-05.html#state-manager">NE-204893</a><span class="grow">Laila Hosny</span><a class="btn btn-quiet" href="S-08.html#state-manager" data-copy="cash.no_outcome.link">Go to return check</a></li></ul>
+<div class="actions"><a class="btn btn-quiet" href="S-12.html" data-copy="cash.back">Back to reconciliation</a><a class="btn btn-quiet" href="S-13.html#state-default" data-copy="cash.next">Next courier to check</a></div>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="stack">
+<div class="strip">
+<div><span class="muted" data-copy="cash.expected">Expected</span><span class="figure">700 EGP</span></div>
+<div><span class="muted" data-copy="cash.handed_in">Handed in</span><span class="figure">650 EGP</span></div>
+<div><span class="muted" data-copy="cash.difference">Difference</span><span class="figure">-50 EGP</span></div>
+<div><span class="muted" data-copy="cash.status">Status</span><span class="chip act" data-copy-tpl="recon.status.short">Short by 50 EGP</span></div></div>
+<div class="field"><label for="h-omar"><span data-copy-tpl="cash.handin_field">Cash handed in (EGP)</span> <span class="req" data-copy="form.required_marker">*</span><span class="sr-only" data-copy="form.required_sr">required</span></label><input class="input short" id="h-omar" inputmode="numeric"></div>
+<div class="actions"><a class="btn btn-primary" href="S-12.html#state-success-row" data-copy="cash.save">Save hand-in</a></div>
+<h2 data-copy="cash.parcels">Delivered cash on delivery parcels</h2>
+<table class="table"><thead><tr><th scope="col" data-copy="assign.col.id">Parcel ID</th><th scope="col" data-copy="assign.col.recipient">Recipient</th><th scope="col" class="num" data-copy="cash.expected">Expected</th><th scope="col" class="num" data-copy-tpl="outcome.amount">Cash collected (EGP)</th><th scope="col"><span class="sr-only" data-copy="cash.difference">Difference</span></th></tr></thead><tbody>
+<tr><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204871</a></th><td>Hanan Ali</td><td class="num">350 EGP</td><td class="num">350 EGP</td><td></td></tr>
+<tr><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204880</a></th><td>Sherif Adel</td><td class="num">350 EGP</td><td class="num">300 EGP</td><td><span class="chip act" data-copy-tpl="cash.difference_amount">50 EGP less than cash on delivery</span> <a class="btn btn-quiet" href="#state-correct"><span data-copy="cash.correct">Correct amount</span><span class="sr-only"> NE-204880</span></a></td></tr>
+<tr><th scope="row"><a class="pid" href="S-05.html#state-manager">NE-204890</a></th><td>Tarek Zaki</td><td class="num">50 EGP</td><td class="num">50 EGP</td><td></td></tr></tbody></table>
+<div class="actions"><a class="btn btn-quiet" href="S-12.html" data-copy="cash.back">Back to reconciliation</a><a class="btn btn-quiet" href="#state-next" data-copy="cash.next">Next courier to check</a></div>
+</div>
+</section>
+
+</main></div></div>
+</body>
+</html>

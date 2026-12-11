@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move parcel NE-204894</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="assets/mockup.css">
+</head>
+<body data-screen="S-10" data-req="R-015 R-013 R-029 R-067 R-068 R-069 R-071 R-077 R-081">
+<!-- uses P-02. Dialog over S-11 (dimmed, inert underneath). Focus returns to the "Move" control on close (A11Y-19, build note). Snapshot T2: NE-204894 moves from Ahmed Nabil (6) to Karim Wael (6): afterwards Ahmed 5, Karim 7. -->
+<div class="mock-bar" lang="en" dir="ltr"><div class="mock-bar-in"><span class="tag">Review</span><span class="where">S-10 over S-11 (sample data, illustrative), snapshot T2 13:00</span>
+<a href="#state-default">default</a><a href="#state-ready">Karim Wael chosen</a><a href="#state-empty">empty</a><a href="#state-loading">loading</a><a href="#state-error">error: delivered</a><a href="#state-error-save">error: save failed</a><a href="#state-success">success</a><a href="index.html">index</a></div></div>
+<header class="app-header"><div class="app-header-in"><a class="brand" href="S-09.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy-tpl="app.name">Sample brand</span></a>
+<div class="hdr-search" role="search"><label class="sr-only" for="hq" data-copy="lookup.header_label">Find a parcel</label><input class="input" id="hq" type="search" placeholder="Parcel ID, phone or name"><a class="btn btn-quiet" href="S-02.html#state-manager" data-copy="lookup.button">Search</a></div>
+<div class="hdr-user"><span data-copy-tpl="header.signed_in">Signed in as Samia Rashid</span><a href="S-01.html" data-copy="nav.signout">Sign out</a></div></div></header>
+<div class="shell"><nav class="nav-side"><ul>
+<li><a href="S-09.html" data-copy="nav.assign">Assign parcels</a></li>
+<li><a href="S-11.html" aria-current="page" data-copy="nav.dayview">Day view</a></li>
+<li><a href="S-08.html#state-manager" data-copy="nav.return">Return check</a></li>
+<li><a href="S-12.html" data-copy="nav.recon">Cash reconciliation</a></li>
+<li><a href="S-14.html" data-copy="nav.exceptions">Exceptions</a></li></ul></nav>
+<div class="main-col"><main>
+
+<section data-state="ready" id="state-ready">
+<div class="stage"><div class="dim page" inert><p class="h-like" data-copy="dayview.title">Courier day view</p><div class="card"><p class="strong">Ahmed Nabil</p><p class="mb-0" data-copy-tpl="dayview.count">6 parcels</p></div></div>
+<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-ready">
+<div class="h2" role="heading" aria-level="1" id="t-ready" data-copy-tpl="reassign.title">Move parcel NE-204894</div>
+<p data-copy-tpl="reassign.from">Now with Ahmed Nabil</p>
+<fieldset><legend data-copy="reassign.to">Move to</legend><div class="stack">
+<a class="opt" href="#state-ready">Omar Saleh</a>
+<a class="opt is-selected" aria-current="true" href="#state-ready">Karim Wael</a></div></fieldset>
+<p class="alert alert-info" data-copy-tpl="reassign.warning">Ahmed Nabil will lose this parcel after their next send.</p>
+<div class="actions mt-4"><a class="btn btn-primary" href="#state-success" data-copy="reassign.confirm">Confirm move</a><a class="btn btn-quiet" href="S-11.html" data-copy="reassign.cancel">Cancel</a></div>
+</div></div></div>
+</section>
+
+<section data-state="empty" id="state-empty">
+<div class="stage"><div class="dim page" inert><p class="h-like" data-copy="dayview.title">Courier day view</p></div>
+<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-empty">
+<div class="h2" role="heading" aria-level="1" id="t-empty" data-copy-tpl="reassign.title">Move parcel NE-204894</div>
+<p data-copy-tpl="reassign.from">Now with Ahmed Nabil</p>
+<p data-copy="reassign.empty">No other courier is available for this parcel.</p>
+<div class="actions"><a class="btn btn-quiet" href="S-11.html" data-copy="reassign.cancel">Cancel</a></div>
+</div></div></div>
+</section>
+
+<section data-state="loading" id="state-loading">
+<div class="stage"><div class="dim page" inert><p class="h-like" data-copy="dayview.title">Courier day view</p></div>
+<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-loading">
+<div class="h2" role="heading" aria-level="1" id="t-loading" data-copy-tpl="reassign.title">Move parcel NE-204894</div>
+<p role="status"><span class="spinner" aria-hidden="true"></span> <span data-copy="reassign.loading">Moving...</span></p>
+</div></div></div>
+</section>
+
+<section data-state="error" id="state-error">
+<div class="stage"><div class="dim page" inert><p class="h-like" data-copy="dayview.title">Courier day view</p></div>
+<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-error">
+<div class="h2" role="heading" aria-level="1" id="t-error" data-copy-tpl="reassign.title">Move parcel NE-204871</div>
+<p data-copy-tpl="reassign.from">Now with Omar Saleh</p>
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="reassign.error.delivered">This parcel is already delivered. It cannot be moved.</p></div>
+<div class="actions mt-4"><a class="btn btn-quiet" href="S-11.html" data-copy="reassign.cancel">Cancel</a></div>
+</div></div></div>
+</section>
+
+<section data-state="error-save" id="state-error-save">
+<div class="stage"><div class="dim page" inert><p class="h-like" data-copy="dayview.title">Courier day view</p></div>
+<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-save">
+<div class="h2" role="heading" aria-level="1" id="t-save" data-copy-tpl="reassign.title">Move parcel NE-204894</div>
+<p data-copy-tpl="reassign.from">Now with Ahmed Nabil</p>
+<div class="alert alert-error" role="alert"><p class="head mb-0" data-copy="reassign.error.save">Not moved. The connection was lost. Try again.</p></div>
+<div class="actions mt-4"><a class="btn btn-primary" href="#state-success" data-copy="reassign.confirm">Confirm move</a><a class="btn btn-quiet" href="S-11.html" data-copy="reassign.cancel">Cancel</a></div>
+</div></div></div>
+</section>
+
+<section data-state="success" id="state-success">
+<div class="page stack">
+<div class="h1" role="heading" aria-level="1" data-copy="dayview.title">Courier day view</div>
+<div class="alert alert-ok" role="status"><p class="mb-0" data-copy-tpl="dayview.move.success">NE-204894 moved to Karim Wael.</p></div>
+<p data-copy-tpl="reassign.counts">Ahmed Nabil now 5. Karim Wael now 7.</p>
+<a class="btn btn-primary" href="S-11.html#state-success" data-copy="dayview.title">Courier day view</a>
+</div>
+</section>
+
+<section data-state="default" id="state-default">
+<div class="stage"><div class="dim page" inert><p class="h-like" data-copy="dayview.title">Courier day view</p><div class="card"><p class="strong">Ahmed Nabil</p><p class="mb-0" data-copy-tpl="dayview.count">6 parcels</p></div></div>
+<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-default">
+<h1 class="h2" id="t-default" data-copy-tpl="s10.title">Move parcel NE-204894</h1>
+<p data-copy-tpl="reassign.from">Now with Ahmed Nabil</p>
+<fieldset><legend data-copy="reassign.to">Move to</legend><p class="help" data-copy="reassign.choose">Choose a courier</p><div class="stack">
+<a class="opt" href="#state-ready">Omar Saleh</a>
+<a class="opt" href="#state-ready">Karim Wael</a></div></fieldset>
+<p class="alert alert-info" data-copy-tpl="reassign.warning">Ahmed Nabil will lose this parcel after their next send.</p>
+<div class="actions mt-4"><span class="btn btn-primary is-off" role="button" aria-disabled="true" tabindex="0" data-copy="reassign.confirm">Confirm move</span><a class="btn btn-quiet" href="S-11.html" data-copy="reassign.cancel">Cancel</a></div>
+</div></div></div>
+</section>
+
+</main></div></div>
+</body>
+</html>

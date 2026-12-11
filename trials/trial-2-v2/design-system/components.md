@@ -1,0 +1,47 @@
+# components.md - Nile Express ERP (TRIAL 2, SIMULATED client). Built in mockups/assets/mockup.css. One line per component.
+
+Rule for all: one orange primary per screen state; status always has an icon and a word; targets at least 44px (courier phone screens, `body.courier`: at least 48px); every colour is a token; every string is a copy key.
+
+- `oh` Office header: green band with wordmark and office, lookup field with Search (outlined), user name, language switch, Sign out. Use on every office screen. At 760px and below: wordmark on one line, search as an icon button, language and Sign out on a second slim row.
+- `mnav` Manager navigation: plain links under the header, current page marked with `aria-current`. Use on manager screens only.
+- `tb` Courier top bar: Back, language switch, Sign out. Use on every phone screen.
+- `brand` / wordmark: the tile with the river line and orange dot plus "Nile Express". Never recolour.
+- `card`: white panel, 1px border, 16px radius. Use for a form or a block of facts.
+- `field` + `in`: label above, 48px input, strong border; `aria-invalid` gives the red 2px border; use `dir="auto"` for names and addresses, `dir="ltr"` for phone, weight and amounts.
+- `in-unit`: input with the currency inside the field, for money typed by the manager.
+- `seg`: segmented choice made of real radio inputs (origin, zone, yes/no); chosen = green fill and a tick.
+- `msg`: inline field message with icon, hidden "Error" prefix, plain text.
+- `price`: green read-only line for a computed value, with a pending text before it exists.
+- `btn-primary`: the one orange action (56px; `btn-xl` 72px on the phone). `btn-secondary`: outlined. `btn-quiet`: text link style for Clear form. `btn-dark`: outlined button on the green band.
+- `alert` (`alert-error`, `alert-warn`, `alert-info`, `alert-ok`): tinted block with icon and hidden prefix; `role="alert"` for errors, `role="status"` for notes.
+- `strip`: full-width offline notice under the header (`role="status"`). Not used together with an alert that says the same thing (V-06).
+- `chip` (`chip-short`, `chip-over`, `chip-ok`, `chip-prov`, `chip-quiet`): status pill with icon and word; used for differences and provisional marks.
+- `ledger`: the dense table; fixed column layout, 82px rows, names on one line; first column person, typed field second, figures right-aligned with tabular numerals, total row ruled off. At 1080px and below it becomes cards (2-column grid, 1 column at 560px) using the `cl` labels; hand-in and Reason fields are full width in cards. A row with `data-provisional` shows a dash, not the green chip, when its difference is zero.
+- `mode-note`: tinted pill under a title naming a special mode (S-30 correction).
+- Form pages: `form.card[data-mode]` is two zones from 1000px (CSS columns, forced break after the 6th child, so keep the child order with no wrapper around the fields: origin, sender, recipient, phone, address, zone for zone A, then weight, cash on delivery, amount, price, actions); heading and legend share one line; `.actions` is sticky at the bottom from 561 to 999px. A loading form keeps `data-mode`, adds `aria-busy="true"` (the script skips it) and puts `disabled` on each control. First control has `autofocus` in the default state (A-55).
+- Ledger totals: when any row is `data-provisional`, the total Expected and a shown total Difference carry the `t-prov` chip (key `cash.provisional`). Copy S-20's `fill()` (it keeps a count beside its word, `.nw`).
+- Lookup on narrow screens: icon-only Search button; first press opens the field (class `open` on `.lookup`).
+- Language switch script (copy into every screen): keeps `__enHTML` and `data-en`, restores them on English; also moves `.prov` under the header.
+- `flag`: small tinted line under a courier name for a flagged conflicting entry.
+- `skel`: loading placeholder bar (pulse, off under reduced motion).
+- `sum` / `big`: the courier confirmation block; `big .money` is the largest figure (44px).
+- `route`: three-stop line on courier screens (decorative); the orange stop is "you are here".
+- `rv` Review disclosure: collapsed, end of page, in flow, hidden by `#client`; `prov` notice shows when Arabic is on.
+- D-97 prototype device (extends D-96): a short cash amount recorded on NE-070418 travels as `door=amount~reason` through in-product links, including sign out and sign in, so S-20, S-21, S-22 and the S-09 lookup show variant D. The base day is unchanged without it. Nothing is stored or sent. Not for the build.
+- D-98 prototype device: the hub batch travels as `hub=received~sent~finished~late~hubClaim~officeClaim` between S-05, S-06, S-07 and S-12. A count correction itself is held on S-12 only. Not for the build.
+- D-99 layout: manager navigation is two even rows from 761 to 1000px and one scrolling row below; S-09 details use a 2 column grid, 3 columns from 1000px (dense packing) with the address spanning 2.
+- `state` sections: `<section data-state>` with its own `<main>` and `<h1>`; the script sets `hidden`, plain `#state-...` links work without script.
+- `rows` / `row` (`grow`, `sub`, `row-link`): list of records; the whole row is the link when it opens one thing.
+- `tbl`: simple read-only or picking table; cards at 1080px and below with `cl` labels.
+- `panel` (`status-word`, `idbig`), `facts`, `split`: parcel detail and summary blocks.
+- `formgrid`: two columns from 1000px so the primary action stays on the first screen; `narrowform` limits a single control.
+- `sheetwrap` / `sheet`: side panel task (report missing, reassign, correction, end session) with "Close this panel" and the language switch above it. `dialogwrap` / `dialog`: centred warning.
+- `auth` / `auth-top`: sign-in and pre-sign-in notice pages.
+- `bignum`, `marks`, `outcomes`: courier figures, row marks and outcome buttons.
+- `label-sheet`, `noprint`: printed parcel label and its screen-only toolbar.
+- `mgr-only`, `clk-only`, `reg-only`: role-dependent controls on shared screens (set by the `mgr` / `reg` hash tokens, which links carry along with `client` and `ar`).
+- Variant states built from the default section (`data-base="default"`, `data-mod="skel|busy|off"`) keep the live layout for loading, saving, offline and save-failed.
+- `ledger cash7`: seven-column manager cash table (courier, handed in, due, collected, doorstep difference, hand-in difference, manager's reason); cards at 1080px and below. S-20 and S-21 build the rows from templates and a data set in the page script.
+- `vtools`, `actions vbar`, `vlist`, `vside`: volume variants (S-13, S-15): filter and bulk-select row, sticky count and primary action, scrolling lists. Ticks survive a filter change.
+- `suggest`: remembered-sender suggestions under the sender field (S-06).
+- Courier size override: `body.courier` raises small and label text to 16px and targets to 48px.

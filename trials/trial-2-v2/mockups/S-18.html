@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-18 Reassign parcels - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="mgr" data-screen="S-18" data-req="R-018 R-016 R-029 R-051 R-087 R-063 R-069 R-070 R-072 R-079">
+<!-- uses P-06 P-09. Sheet over S-17. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<div class="oh"><div class="oh-right" style="padding:8px 16px;justify-content:space-between"><a class="link-dark" href="S-17.html#state-morning"><span data-copy="common.dialog.closeSheet" data-ar="أغلق هذه اللوحة">Close this panel</span></a><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button></div></div>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="sheetwrap"><div class="sheet" role="dialog" aria-labelledby="sh">
+<h1 id="sh" data-copy="reassign.title" data-ar="إعادة إسناد الطرود">Reassign parcels</h1>
+<p><b class="from" data-copy="reassign.from" data-ar="من {courier}: المحدد {n}" data-v-courier="Omar Saleh" data-v-n="1">From {courier}: {n} selected</b></p>
+<p class="ids" dir="ltr">NE-070426</p>
+<form novalidate>
+<fieldset><legend data-copy="reassign.pick" data-ar="اختر المندوب الجديد">Choose the new courier</legend>
+<ul class="rows">
+<li data-k="omar"><label class="row"><input type="radio" name="to" value="Omar Saleh" data-held="12" data-af><span class="grow" data-copy="reassign.row" data-ar="{courier}: بحوزته {n}" data-v-courier="Omar Saleh" data-v-n="12">{courier}: holds {n}</span></label></li>
+<li data-k="hany"><label class="row"><input type="radio" name="to" value="Hany Reda" data-held="8"><span class="grow" data-copy="reassign.row" data-ar="{courier}: بحوزته {n}" data-v-courier="Hany Reda" data-v-n="8">{courier}: holds {n}</span></label></li>
+<li data-k="tarek"><label class="row"><input type="radio" name="to" value="Tarek Yousef" data-held="3"><span class="grow" data-copy="reassign.row" data-ar="{courier}: بحوزته {n}" data-v-courier="Tarek Yousef" data-v-n="3">{courier}: holds {n}</span></label></li>
+</ul></fieldset>
+<p class="lede" data-copy="reassign.note" data-ar="إذا كان هاتف {courier} دون اتصال، فسيُعلَّم أي إدخال متأخر كتعارض لتقرر فيه." data-v-courier="Omar Saleh">If the phone of {courier} is offline, a late outcome will be flagged as a conflict for you to decide.</p>
+<div class="actions"><button type="submit" class="btn btn-primary" disabled><span data-copy="reassign.confirm" data-ar="انقل الطرود">Move parcels</span></button><a class="btn btn-secondary" href="S-17.html#state-morning"><span data-copy="common.cancel" data-ar="إلغاء">Cancel</span></a></div>
+</form>
+</div></main></section>
+
+<section class="state" data-state="empty" id="state-empty" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="reassign.title" data-ar="إعادة إسناد الطرود">Reassign parcels</h1>
+<p data-copy="reassign.empty" data-ar="لا يوجد مندوب آخر نشط، لذا لا يمكن نقل الطرود.">No other courier is active, so parcels cannot be moved.</p>
+<a class="btn btn-secondary" href="S-17.html#state-morning"><span data-copy="common.back" data-ar="رجوع">Back</span></a>
+</div></main></section>
+
+<section class="state" data-state="loading" data-base="default" data-mod="busy" id="state-loading" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="reassign.title" data-ar="إعادة إسناد الطرود">Reassign parcels</h1>
+</div></main></section>
+
+<section class="state" data-state="error" data-base="default" id="state-error" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="reassign.title" data-ar="إعادة إسناد الطرود">Reassign parcels</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="reassign.error" data-ar="لم يتم النقل. لم يتغير شيء. أعد المحاولة.">Not moved. Nothing changed. Try again.</span></p></div>
+</div></main></section>
+
+<section class="state" data-state="offline" data-base="default" data-mod="off" id="state-offline" hidden><main class="sheetwrap"><div class="sheet">
+<h1 data-copy="reassign.title" data-ar="إعادة إسناد الطرود">Reassign parcels</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="common.error.noConnection" data-ar="لا يوجد اتصال. لم يتغير شيء. أعد المحاولة عند عودته.">No connection. Nothing was changed. Try again when it is back.</span></p></div>
+</div></main></section>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-18 states</strong></p><ul><li><a href="#state-default">default</a></li><li><a href="#state-empty">empty</a></li><li><a href="#state-loading">saving</a></li><li><a href="#state-error">save failed</a></li><li><a href="#state-offline">offline</a></li></ul><p class="mut">SIMULATED client, sample data. Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false,from='omar',n=1;
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);return v==null?m:'<bdi>'+v+'</bdi>'})}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+function reg(el){el.__en=el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)}
+var SAVE='<span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span>';
+$$('.state[data-base]').forEach(function(s){var dst=$('.sheet',s),x=s.getAttribute('data-state'),mod=s.getAttribute('data-mod');[].slice.call($('.state[data-state="default"] .sheet').children).forEach(function(c){if(c.tagName==='H1')return;var k=c.cloneNode(true);$$('input',k).forEach(function(e){e.name+=x;e.removeAttribute('data-af');if(e.value==='Hany Reda')e.checked=true});dst.appendChild(k)});
+var b=$('.btn-primary',dst);b.disabled=!!mod;if(mod==='busy'){b.innerHTML=SAVE;$$('input',dst).forEach(function(e){e.disabled=true})}});
+$$('[data-copy]').forEach(reg);
+function prov(){var p=$('.prov'),t=$('.oh');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar|mgr)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');t.push('mgr');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+function show(s){var S=$$('.state');if(!S.some(function(x){return x.getAttribute('data-state')===s}))s='default';S.forEach(function(x){x.hidden=x.getAttribute('data-state')!==s});prov();var f=$('.state:not([hidden]) li:not([hidden]) input:not(:disabled)');if(f)f.focus({preventScroll:true})}
+function go(h){var a=d.createElement('a');a.href=url(h);d.body.appendChild(a);a.click()}
+function hash(first){var st=null,ar=false,P={};location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true;else if(x.indexOf('=')>0)P[x.split('=')[0]]=decodeURIComponent(x.split('=')[1])});
+from=P.c||from;if(P.ids){n=P.ids.split(',').length;$$('.ids').forEach(function(e){e.textContent=P.ids.split(',').join(', ')})}
+var name={omar:'Omar Saleh',hany:'Hany Reda',tarek:'Tarek Yousef'}[from];$$('.from').forEach(function(e){e.setAttribute('data-v-courier',name);e.setAttribute('data-v-n',n);render(e)});$$('[data-copy="reassign.note"]').forEach(function(e){e.setAttribute('data-v-courier',name);render(e)});$$('li[data-k]').forEach(function(li){li.hidden=li.getAttribute('data-k')===from});
+if(ar&&lang!=='ar')setLang('ar');else relink();$$('a[href*="S-17"]').forEach(function(a){a.__u='S-17.html#state-morning&c='+from;a.setAttribute('href',url(a.__u))});if(st||first)show(st||'default')}
+d.addEventListener('change',function(e){var f=e.target.form;if(f)$('.btn-primary',f).disabled=false});
+d.addEventListener('submit',function(e){e.preventDefault();var f=e.target,c=$('input:checked',f);if(!c)return;var b=$('.btn-primary',f);b.disabled=true;b.innerHTML=SAVE;reg(b.lastChild);setTimeout(function(){go('S-17.html#state-moved&c='+from+'&n='+n+'&to='+encodeURIComponent(c.value)+'&held='+c.getAttribute('data-held'))},700)});
+d.addEventListener('click',function(e){if(e.target.closest('[data-lang]'))setLang(lang==='ar'?'en':'ar')});
+addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

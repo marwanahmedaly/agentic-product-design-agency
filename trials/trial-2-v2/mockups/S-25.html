@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-25 End a courier's session - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="mgr" data-screen="S-25" data-req="R-068 R-061 R-060 R-087 R-063 R-069 R-070 R-072 R-079">
+<!-- uses P-04. Sheet over S-17. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M12 18v.1" /></symbol></svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+<div class="oh"><div class="oh-right" style="padding:8px 16px;justify-content:space-between"><a class="link-dark" href="S-17.html#state-morning"><span data-copy="common.dialog.closeSheet" data-ar="أغلق هذه اللوحة">Close this panel</span></a><button type="button" class="btn-dark" data-lang><span data-copy="lang.toggle" data-ar="English">العربية</span></button></div></div>
+<div class="states" id="content" tabindex="-1">
+
+<section class="state" data-state="default" id="state-default"><main class="sheetwrap"><div class="sheet" role="dialog" aria-labelledby="sh">
+<h1 id="sh" data-copy="endSession.title" data-ar="إنهاء جلسة {courier}" data-v-courier="Omar Saleh">End the session of {courier}</h1>
+<p data-copy="endSession.body" data-ar="يسجّل الهاتف الخروج ويمسح بيانات الطرود عند اتصاله في المرة القادمة.">The phone signs out and clears parcel data the next time it connects.</p>
+<div class="alert alert-warn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.warning" data-ar="تنبيه">Warning</span> <span data-copy="endSession.warnUnsent" data-ar="النتائج التي لم تُرسل من ذلك الهاتف تضيع. سترى أي الطرود بلا نتيجة.">Outcomes not yet sent from that phone are lost. You will see which parcels have no outcome.</span></p></div>
+<p><b data-copy="endSession.confirmNote" data-ar="لا يمكن التراجع عن هذا.">This cannot be undone.</b></p>
+<div class="actions"><button type="button" class="btn btn-primary" data-go="S-16.html#state-session-ended"><span data-copy="endSession.confirm" data-ar="أنهِ الجلسة">End session</span></button><a class="btn btn-secondary" data-af autofocus href="S-17.html#state-morning"><span data-copy="endSession.cancel" data-ar="إلغاء">Cancel</span></a></div>
+</div></main></section>
+
+<section class="state" data-state="loading" data-base="default" data-mod="busy" id="state-loading" hidden><main class="sheetwrap"><div class="sheet" role="dialog" aria-labelledby="sh-l">
+<h1 id="sh-l" data-copy="endSession.title" data-ar="إنهاء جلسة {courier}" data-v-courier="Omar Saleh">End the session of {courier}</h1>
+</div></main></section>
+
+<section class="state" data-state="error" data-base="default" id="state-error" hidden><main class="sheetwrap"><div class="sheet" role="dialog" aria-labelledby="sh-e">
+<h1 id="sh-e" data-copy="endSession.title" data-ar="إنهاء جلسة {courier}" data-v-courier="Omar Saleh">End the session of {courier}</h1>
+<div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="endSession.error" data-ar="لم تُنهَ الجلسة. لم يتغير شيء. أعد المحاولة.">Session not ended. Nothing changed. Try again.</span></p></div>
+</div></main></section>
+
+<section class="state" data-state="offline" data-base="default" data-mod="off" id="state-offline" hidden><main class="sheetwrap"><div class="sheet" role="dialog" aria-labelledby="sh-o">
+<h1 id="sh-o" data-copy="endSession.title" data-ar="إنهاء جلسة {courier}" data-v-courier="Omar Saleh">End the session of {courier}</h1>
+<div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="common.error.noConnection" data-ar="لا يوجد اتصال. لم يتغير شيء. أعد المحاولة عند عودته.">No connection. Nothing was changed. Try again when it is back.</span></p></div>
+</div></main></section>
+
+<section class="state" data-state="permission-denied" id="state-permission-denied" hidden><main class="page page-narrow stack">
+<h1 data-copy="denied.title" data-ar="هذه الصفحة غير متاحة لدورك">This is not available for your role</h1>
+<a class="btn btn-primary" href="S-05.html"><span data-copy="denied.home" data-ar="اذهب إلى صفحتي الرئيسية">Go to my home</span></a>
+</main></section>
+</div>
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+<p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+<details class="rv"><summary>Review</summary><div class="rv-panel"><p><strong>S-25 states</strong></p><ul><li><a href="#state-default">default</a></li><li><a href="#state-loading">saving</a></li><li><a href="#state-error">save failed</a></li><li><a href="#state-offline">offline</a></li><li><a href="#state-permission-denied">permission denied</a></li></ul><p class="mut">SIMULATED client, sample data. The sample sheet always names Omar Saleh. Arabic is provisional.</p></div></details>
+</footer>
+<script>
+(function(){
+var d=document,R=d.documentElement,lang='en',client=false;
+function $(s,c){return(c||d).querySelector(s)}function $$(s,c){return[].slice.call((c||d).querySelectorAll(s))}
+function fill(t,el){return t.replace(/\{(\w+)\}/g,function(m,k){var v=el.getAttribute('data-v-'+k);return v==null?m:'<bdi>'+v+'</bdi>'})}
+function render(el){var t=lang==='ar'?el.getAttribute('data-ar'):el.__en;if(t==null)return;if(t.indexOf('{')<0){if(lang==='en'){if(el.innerHTML!==el.__h)el.innerHTML=el.__h;return}if(el.__same)return}el.innerHTML=fill(t,el)}
+function reg(el){el.__en=el.textContent.replace(/\s+/g,' ').trim();el.__h=el.innerHTML;el.__same=el.__en===el.getAttribute('data-ar');render(el)}
+var SAVE='<span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span>';
+$$('.state[data-base]').forEach(function(s){var dst=$('.sheet',s),mod=s.getAttribute('data-mod');[].slice.call($('.state[data-state="default"] .sheet').children).forEach(function(c){if(c.tagName!=='H1')dst.appendChild(c.cloneNode(true))});if(mod){var b=$('.btn-primary',dst);b.disabled=true;if(mod==='busy')b.innerHTML=SAVE}});
+$$('[data-copy]').forEach(reg);
+function prov(){var p=$('.prov'),t=$('.oh');if(p&&t)t.insertAdjacentElement('afterend',p)}
+function url(h){var a=h.split('#'),t=a[1]?a[1].split('&'):[];t=t.filter(function(x){return!/^(client|ar|mgr)$/.test(x)});if(client)t.push('client');if(lang==='ar')t.push('ar');t.push('mgr');return a[0]+(t.length?'#'+t.join('&'):'')}
+function relink(){$$('a[href]').forEach(function(a){if(a.__u==null)a.__u=a.getAttribute('href');if(/\.html/.test(a.__u))a.setAttribute('href',url(a.__u))})}
+function setLang(l){lang=l;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$$('[data-copy]').forEach(render);var p=$('.prov');if(p)p.hidden=l!=='ar';prov();relink()}
+function show(n){var S=$$('.state');if(!S.some(function(s){return s.getAttribute('data-state')===n}))n='default';S.forEach(function(s){s.hidden=s.getAttribute('data-state')!==n});prov()}
+function go(h){var a=d.createElement('a');a.href=url(h);d.body.appendChild(a);a.click()}
+/* D-96, W-10: the courier named on the sheet is the one the manager came from */
+function who(c){var name={omar:'Omar Saleh',hany:'Hany Reda',tarek:'Tarek Yousef'}[c];if(!name)return;$$('[data-copy="endSession.title"]').forEach(function(e){e.setAttribute('data-v-courier',name);render(e)});
+$$('a[href*="S-17"]').forEach(function(a){a.__u='S-17.html#state-morning&c='+c;a.setAttribute('href',url(a.__u))});$$('[data-go]').forEach(function(b){b.setAttribute('data-go','S-16.html#state-session-ended&c='+c)})}
+function hash(first){var st=null,ar=false,c=null;location.hash.slice(1).split('&').forEach(function(x){if(x.indexOf('state-')===0)st=x.slice(6);else if(x==='client'){client=true;d.body.classList.add('client')}else if(x==='ar')ar=true;else if(x.indexOf('c=')===0)c=x.slice(2)});if(ar&&lang!=='ar')setLang('ar');else relink();who(c);if(st||first)show(st||'default')}
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-lang'))setLang(lang==='ar'?'en':'ar');else if(b.hasAttribute('data-go')){b.disabled=true;b.innerHTML=SAVE;reg(b.lastChild);setTimeout(function(){go(b.getAttribute('data-go'))},700)}});
+addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+addEventListener('hashchange',function(){hash(false)});hash(true);
+})();
+</script>
+</body>
+</html>

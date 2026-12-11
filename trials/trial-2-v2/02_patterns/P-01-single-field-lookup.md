@@ -1,0 +1,17 @@
+# P-01 One search box, one button; what it searches depends on Q-44
+Problem it solves: Answer "where is parcel X?" fast (D-03 job 5, T1). U-1 answers phone calls; the caller may not hold a parcel ID.
+Examples (opened = loaded in the browser and looked at / read this round or in the first round, 2026-12-04):
+- https://www.aramex.com/ae/en/track/shipments  (Aramex; opened directly. Observed: one input and one Track button; several numbers can be entered; "Advanced Tracking" is a text link. The input is ID-only ("Type your tracking number"). Evidence: observed.)
+- https://www.dhl.com/gb-en/home/tracking.html  (DHL; opened directly. Observed: one input "Enter your tracking number(s)", one Track button, FAQ accordion below with "Why is my tracking number/ID not working?". Evidence: observed. A consent overlay was left unanswered.)
+- https://docs.onfleet.com/reference/find-recipient  (Onfleet API docs; opened directly. Observed: the system can look up a recipient by name or by phone, exact match only, name not case sensitive, phone normalised to the country format. Evidence: observed in API docs, not a staff screen.)
+- https://docs.onfleet.com/reference/get-single-task-by-shortid  (Onfleet; opened directly. Observed: a task has a short ID (8 characters in the example) and a tracking URL. Evidence: observed, API docs.)
+Why it seems to work: The public pages have one job, so an interrupted person has nothing to choose. (inferred; not validated)
+Depends on Q-44: the two public pages accept an ID only, because their user holds the ID. Our clerk answers callers who may know only a name or phone number (inferred from the brief, U-1). Onfleet shows that a name/phone search exists in at least one dispatch product, but only as an exact-match API call. So:
+- If Q-44 = ID only: the one-field box transfers as seen. A caller without an ID cannot be served and job 5 fails for that case.
+- If Q-44 = ID, phone or name: one box that accepts any of the three (a phone number looks different from an ID, so one field can handle both), plus a result that can hold several parcels (one phone can have many parcels). I found no public example of this on a staff screen; it is a design to test, not precedent.
+Where it fails or costs: Public tracking pages serve the parcel owner, not staff. They do not show what happens with a wrong number in the part I saw. Phone search puts personal data (recipient phones) in a shared screen, which touches D-10 (not researched, see 02_sources.md). Both public pages have a cookie overlay that the ERP will not have.
+Visual note: see 02_sources.md, Visual references 1 and 2, for seen and measured values. (evidence: observed, values measured by DOM inspection)
+Screenshot: Aramex EN and AR tracking page, cookie banner rejected; DHL UK tracking page with consent overlay open. Not saved (cannot save images).
+Fit with our brief (cite U-1, D-03, D-12, T1, Q-44, A-50): direct match to the liked "Aramex tracking" in D-12 for the look; the data model depends on Q-44.
+Verdict: adapt (conditional on Q-44)   Reason: take the single box and the single button as a permanent search in the clerk header. Whether it also searches phone and name is the client's answer to Q-44; until then the design should plan for all three.
+Confidence: high that public tracking pages are ID-only; low for transfer to a staff tool (no staff screen seen, and no staff example of phone or name search); the earlier "high" is withdrawn.

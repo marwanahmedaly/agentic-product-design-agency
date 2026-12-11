@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>S-30 Confirm outcome and cash - Nile Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/mockup.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="courier" data-screen="S-30" data-req="R-022 R-023 R-024 R-025 R-028 R-030 R-031 R-032 R-087 R-044 R-076 R-069 R-070 R-071 R-072">
+<!-- Hero screen 3 of 3. Courier phone, 360px first. Uses P-03 (one big action, stage named) and P-05 (amount shown before the last tap). Sample: Omar Saleh, snapshot S2 13:10, parcel NE-070418, 250.00 CUR. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path d="M12 10v4.5" /><path d="M12 17.4v.1" /></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5" /><path d="M12 7.6v.1" /></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M5 10.5a11 11 0 0 1 4.5-2.4" /><path d="M14.5 8.3a11 11 0 0 1 4.5 2.2" /><path d="M8.5 14.2a6 6 0 0 1 3-1.3" /><path d="M15.5 14.2c-.5-.4-1-.7-1.6-.9" /><path d="M12 18v.1" /></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></symbol>
+</svg>
+<a class="skip" href="#content" data-copy="common.skip" data-ar="انتقل إلى المحتوى الرئيسي">Skip to main content</a>
+
+<div class="phone">
+<header class="tb">
+  <div class="tb-in">
+    <a class="btn-dark" href="S-29.html"><svg class="ic flip" aria-hidden="true" focusable="false"><use href="#i-arrow-left" /></svg><span data-copy="common.back" data-ar="رجوع">Back</span></a>
+    <div class="tb-right">
+      <button type="button" class="btn-dark" id="lang"><span data-copy="lang.toggle" data-ar="English">العربية</span></button>
+      <a class="btn-dark" href="S-01.html#state-success"><span data-copy="common.signout" data-ar="تسجيل الخروج">Sign out</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="states" id="content" tabindex="-1">
+
+<!-- default: delivered, cash on delivery -->
+<section class="state" data-state="default" id="state-default">
+  <main class="cpage cstack">
+    <div class="route" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i></div>
+    <h1 data-copy="confirm.title" data-ar="تأكيد النتيجة">Confirm outcome</h1>
+    <div class="sum">
+      <p class="sum-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.summary" data-ar="الطرد {id}: {outcome}" data-v-id="NE-070418" data-v-outcome="key:cp.outcome.delivered">Parcel {id}: {outcome}</span></p>
+      <p class="big" data-copy="confirm.amountRecorded" data-ar="المبلغ الذي سيُسجَّل: {amount} {currency}" data-v-amount="250.00">Amount to record: {amount} {currency}</p>
+    </div>
+    <div class="actions-c">
+      <button type="button" class="btn btn-primary btn-xl js-save"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.delivered.exact" data-ar="حُصّل المبلغ بالضبط {amount} {currency}، احفظ" data-v-amount="250.00">Collected exactly {amount} {currency}, save</span></button>
+      <a class="btn btn-secondary btn-lg" href="S-31.html"><span data-copy="confirm.different" data-ar="المبلغ مختلف">Amount is different</span></a>
+    </div>
+  </main>
+</section>
+
+<!-- loading: saving to the phone, button cannot be pressed twice -->
+<section class="state" data-state="loading" id="state-loading" hidden>
+  <main class="cpage cstack">
+    <div class="route" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i></div>
+    <h1 data-copy="confirm.title" data-ar="تأكيد النتيجة">Confirm outcome</h1>
+    <div class="sum">
+      <p class="sum-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.summary" data-ar="الطرد {id}: {outcome}" data-v-id="NE-070418" data-v-outcome="key:cp.outcome.delivered">Parcel {id}: {outcome}</span></p>
+      <p class="big" data-copy="confirm.amountRecorded" data-ar="المبلغ الذي سيُسجَّل: {amount} {currency}" data-v-amount="250.00">Amount to record: {amount} {currency}</p>
+    </div>
+    <div class="actions-c" aria-busy="true">
+      <button type="button" class="btn btn-primary btn-xl" disabled><span class="spin" aria-hidden="true"></span><span data-copy="common.saving" data-ar="جارٍ الحفظ...">Saving...</span></button>
+      <button type="button" class="btn btn-secondary btn-lg" disabled><span data-copy="confirm.different" data-ar="المبلغ مختلف">Amount is different</span></button>
+    </div>
+  </main>
+</section>
+
+<!-- error: could not save on the phone -->
+<section class="state" data-state="error" id="state-error" hidden>
+  <main class="cpage cstack">
+    <div class="route" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i></div>
+    <h1 data-copy="confirm.title" data-ar="تأكيد النتيجة">Confirm outcome</h1>
+    <div class="alert alert-error" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><p><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span data-copy="confirm.error.save" data-ar="تعذّر الحفظ على هذا الهاتف. لم يُحفظ شيء. أعد المحاولة.">Could not save on this phone. Not saved. Try again.</span></p></div>
+    <div class="sum">
+      <p class="sum-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.summary" data-ar="الطرد {id}: {outcome}" data-v-id="NE-070418" data-v-outcome="key:cp.outcome.delivered">Parcel {id}: {outcome}</span></p>
+      <p class="big" data-copy="confirm.amountRecorded" data-ar="المبلغ الذي سيُسجَّل: {amount} {currency}" data-v-amount="250.00">Amount to record: {amount} {currency}</p>
+    </div>
+    <div class="actions-c">
+      <button type="button" class="btn btn-primary btn-xl js-save"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.delivered.exact" data-ar="حُصّل المبلغ بالضبط {amount} {currency}، احفظ" data-v-amount="250.00">Collected exactly {amount} {currency}, save</span></button>
+      <a class="btn btn-secondary btn-lg" href="S-31.html"><span data-copy="confirm.different" data-ar="المبلغ مختلف">Amount is different</span></a>
+    </div>
+  </main>
+</section>
+
+<!-- offline: saves on the phone at once, row will read "not sent" -->
+<section class="state" data-state="offline" id="state-offline" hidden>
+  <main class="cpage cstack">
+    <div class="route" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i></div>
+    <h1 data-copy="confirm.title" data-ar="تأكيد النتيجة">Confirm outcome</h1>
+    <div class="alert alert-info" role="status"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off" /></svg><p><span class="sr" data-copy="common.alert.info" data-ar="ملاحظة">Note</span> <span data-copy="cour.banner.offline" data-ar="لا يوجد اتصال. قائمتك محفوظة ويمكنك متابعة حفظ النتائج.">No connection. Your list is kept and you can keep saving outcomes.</span></p></div>
+    <div class="sum">
+      <p class="sum-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.summary" data-ar="الطرد {id}: {outcome}" data-v-id="NE-070418" data-v-outcome="key:cp.outcome.delivered">Parcel {id}: {outcome}</span></p>
+      <p class="big" data-copy="confirm.amountRecorded" data-ar="المبلغ الذي سيُسجَّل: {amount} {currency}" data-v-amount="250.00">Amount to record: {amount} {currency}</p>
+    </div>
+    <div class="actions-c">
+      <button type="button" class="btn btn-primary btn-xl js-save"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.delivered.exact" data-ar="حُصّل المبلغ بالضبط {amount} {currency}، احفظ" data-v-amount="250.00">Collected exactly {amount} {currency}, save</span></button>
+      <a class="btn btn-secondary btn-lg" href="S-31.html"><span data-copy="confirm.different" data-ar="المبلغ مختلف">Amount is different</span></a>
+    </div>
+  </main>
+</section>
+
+<!-- variant: recipient absent, cash on delivery parcel -> nothing collected -->
+<section class="state" data-state="absent" id="state-absent" hidden>
+  <main class="cpage cstack">
+    <div class="route" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i></div>
+    <h1 data-copy="confirm.title" data-ar="تأكيد النتيجة">Confirm outcome</h1>
+    <div class="sum">
+      <p class="sum-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><span data-copy="confirm.summary" data-ar="الطرد {id}: {outcome}" data-v-id="NE-070415" data-v-outcome="key:cp.outcome.absent">Parcel {id}: {outcome}</span></p>
+      <p class="big-text" data-copy="confirm.zeroCollected" data-ar="لم يُحصَّل أي مبلغ">Nothing collected</p>
+    </div>
+    <div class="actions-c">
+      <button type="button" class="btn btn-primary btn-xl js-save"><span data-copy="confirm.save" data-ar="احفظ">Save</span></button>
+    </div>
+  </main>
+</section>
+
+<!-- variant: delivered, no cash to collect on this parcel -->
+<section class="state" data-state="non-cod" id="state-non-cod" hidden>
+  <main class="cpage cstack">
+    <div class="route" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i></div>
+    <h1 data-copy="confirm.title" data-ar="تأكيد النتيجة">Confirm outcome</h1>
+    <div class="sum">
+      <p class="sum-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.summary" data-ar="الطرد {id}: {outcome}" data-v-id="NE-070413" data-v-outcome="key:cp.outcome.delivered">Parcel {id}: {outcome}</span></p>
+      <p class="big" data-copy="confirm.noAmount" data-ar="لا يوجد مبلغ للتحصيل في هذا الطرد.">No cash to collect on this parcel.</p>
+    </div>
+    <div class="actions-c">
+      <button type="button" class="btn btn-primary btn-xl js-save"><span data-copy="confirm.save" data-ar="احفظ">Save</span></button>
+    </div>
+  </main>
+</section>
+
+<!-- variant: Other, note required (field empty; Save with an empty note shows the error) -->
+<section class="state" data-state="other" id="state-other" hidden>
+  <main class="cpage cstack">
+    <div class="route" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i></div>
+    <h1 data-copy="confirm.title" data-ar="تأكيد النتيجة">Confirm outcome</h1>
+    <div class="sum">
+      <p class="sum-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><span data-copy="confirm.summary" data-ar="الطرد {id}: {outcome}" data-v-id="NE-070414" data-v-outcome="key:cp.outcome.other">Parcel {id}: {outcome}</span></p>
+      <p class="big-text zc" data-copy="confirm.zeroCollected" data-ar="لم يُحصَّل أي مبلغ" hidden>Nothing collected</p>
+    </div>
+    <div class="field">
+      <label for="note-other" data-copy="confirm.otherNote" data-ar="ملاحظة (مطلوبة عند اختيار &quot;أخرى&quot;)">Note (required for Other)</label>
+      <textarea class="in" id="note-other" rows="3" dir="auto"></textarea>
+    </div>
+    <div class="actions-c">
+      <button type="button" class="btn btn-primary btn-xl js-save"><span data-copy="confirm.save" data-ar="احفظ">Save</span></button>
+    </div>
+  </main>
+</section>
+
+<!-- variant: Other with the note missing (error) -->
+<section class="state" data-state="other-error" id="state-other-error" hidden>
+  <main class="cpage cstack">
+    <div class="route" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i></div>
+    <h1 data-copy="confirm.title" data-ar="تأكيد النتيجة">Confirm outcome</h1>
+    <div class="sum">
+      <p class="sum-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><span data-copy="confirm.summary" data-ar="الطرد {id}: {outcome}" data-v-id="NE-070414" data-v-outcome="key:cp.outcome.other">Parcel {id}: {outcome}</span></p>
+      <p class="big-text zc" data-copy="confirm.zeroCollected" data-ar="لم يُحصَّل أي مبلغ" hidden>Nothing collected</p>
+    </div>
+    <div class="field">
+      <label for="note-other-err" data-copy="confirm.otherNote" data-ar="ملاحظة (مطلوبة عند اختيار &quot;أخرى&quot;)">Note (required for Other)</label>
+      <textarea class="in" id="note-other-err" rows="3" dir="auto" aria-invalid="true" aria-describedby="note-err"></textarea>
+      <p class="msg" id="note-err" role="alert"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg><span><span class="sr" data-copy="common.alert.error" data-ar="خطأ">Error</span> <span class="msg-text" data-copy="confirm.error.note" data-ar="أضف ملاحظة قصيرة لخيار &quot;أخرى&quot;.">Add a short note for Other.</span></span></p>
+    </div>
+    <div class="actions-c">
+      <button type="button" class="btn btn-primary btn-xl js-save"><span data-copy="confirm.save" data-ar="احفظ">Save</span></button>
+    </div>
+  </main>
+</section>
+
+<!-- variant: correction mode -->
+<section class="state" data-state="correction" id="state-correction" hidden>
+  <main class="cpage cstack">
+    <div class="route" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i></div>
+    <h1 data-copy="confirm.title" data-ar="تأكيد النتيجة">Confirm outcome</h1>
+    <p class="mode-note"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info" /></svg><span data-fixline data-copy="confirm.correction.mode" data-ar="أنت تصحّح النتيجة &quot;{outcome}&quot; المحفوظة في {time}. يبقى الإدخالان في السجل." data-v-outcome="key:cp.outcome.delivered" data-v-time="12:20">You are correcting "{outcome}", saved at {time}. Both entries stay in the history.</span></p>
+    <div class="sum">
+      <p class="sum-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.summary" data-ar="الطرد {id}: {outcome}" data-v-id="NE-070418" data-v-outcome="key:cp.outcome.delivered">Parcel {id}: {outcome}</span></p>
+      <p class="big" data-copy="confirm.amountRecorded" data-ar="المبلغ الذي سيُسجَّل: {amount} {currency}" data-v-amount="250.00">Amount to record: {amount} {currency}</p>
+    </div>
+    <div class="actions-c">
+      <button type="button" class="btn btn-primary btn-xl js-save"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-copy="confirm.saveCorrection" data-ar="احفظ التصحيح">Save correction</span></button>
+      <a class="btn btn-secondary btn-lg" href="S-31.html"><span data-copy="confirm.different" data-ar="المبلغ مختلف">Amount is different</span></a>
+    </div>
+  </main>
+</section>
+
+</div>
+</div>
+
+<script>/* shared: A11Y-01, A11Y-07, A11Y-12, A11Y-14 */(function(){var d=document,h=d.documentElement,used=false;function all(q){return[].slice.call(d.querySelectorAll(q))}all('[data-copy="lang.toggle"]').forEach(function(e){var x=d.createElement('span');x.className='sr';x.setAttribute('data-copy','lang.toggle.aria');x.setAttribute('data-ar','التبديل إلى الإنجليزية');x.textContent='Switch to Arabic';e.parentNode.insertBefore(x,e.nextSibling)});['click','change','submit'].forEach(function(t){d.addEventListener(t,function(){used=true},true)});function cur(){return d.querySelector('.state:not([hidden])')}function sync(){var o=h.lang==='ar'?'en':'ar';all('[data-copy="lang.toggle"]').forEach(function(e){e.lang=o});var t=(cur()||d).querySelector('h1');if(t)d.title=t.textContent.replace(/\s+/g,' ').trim()+' - Nile Express'}function moved(){sync();var s=cur(),a=d.activeElement;if(!used||!s||s.contains(a)||!(a===d.body||(a.closest&&a.closest('.state[hidden]'))))return;var f=s.querySelector('[data-af]')||s.querySelector('h1');if(!f)return;if(!f.hasAttribute('data-af'))f.tabIndex=-1;f.focus({preventScroll:true})}d.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['lang']});new MutationObserver(function(m){if(m.some(function(x){return x.target.classList.contains('state')}))moved()}).observe(d.body,{attributes:true,subtree:true,attributeFilter:['hidden']})})})();</script>
+<p class="sr" role="status" data-copy="lang.announce" data-ar="اللغة: العربية">Language: English</p>
+<script>/* D-97 keep: sample values door= and hub= follow every in-product link; nothing is stored or sent */(function(){var d=document,K=window.KEEP={};function read(){location.hash.slice(1).split('&').forEach(function(x){var m=x.match(/^(door|hub)=/);if(m)K[m[1]]=x})}read();addEventListener('hashchange',read);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var p=a.getAttribute('href').split('#');if(!/\.html$/.test(p[0]))return;var t=p[1]?p[1].split('&'):[];Object.keys(K).forEach(function(k){if(!t.some(function(x){return x.indexOf(k+'=')===0}))t.push(K[k])});if(t.length)a.setAttribute('href',p[0]+'#'+t.join('&'))},true)})();</script>
+<footer>
+  <p class="prov" data-copy="common.reviewBar" data-ar="النص العربي مؤقت: لم يراجعه متحدث أصلي بعد." hidden>Arabic text is provisional: no native speaker has reviewed it yet.</p>
+  <details class="rv">
+    <summary>Review</summary>
+    <div class="rv-panel">
+      <p><strong>S-30 states</strong> (also reachable by plain links)</p>
+      <ul>
+        <li><a href="#state-default">default</a></li>
+        <li><a href="#state-loading">loading</a></li>
+        <li><a href="#state-error">error</a></li>
+        <li><a href="#state-offline">offline</a></li>
+        <li><a href="#state-absent">absent (COD)</a></li>
+        <li><a href="#state-non-cod">no cash</a></li>
+        <li><a href="#state-other">other</a></li>
+        <li><a href="#state-other-error">other, note missing</a></li>
+        <li><a href="#state-correction">correction</a></li>
+      </ul>
+      <p class="mut">SIMULATED client, sample data. Snapshot S2 13:10, Omar Saleh, parcel NE-070418, 250.00 CUR (CUR is a placeholder, Q-65). Parcel IDs NE-070413, NE-070414 and NE-070415 are extra sample IDs for the variants. Arabic is provisional. Save in the default state shows the saving state, then moves to S-27.</p>
+      <p class="mut">Open with #client to hide this review bar.</p>
+    </div>
+  </details>
+</footer>
+
+<script>
+(function () {
+  var d = document, root = d.documentElement, lang = 'en', client = false;
+  var DICT = {
+    'cp.outcome.delivered': ['Delivered', 'تم التسليم'],
+    'cp.outcome.absent': ['Recipient absent', 'المستلم غائب'],
+    'cp.outcome.refused': ['Refused', 'رُفض الاستلام'],
+    'cp.outcome.wrongAddress': ['Wrong address', 'العنوان خاطئ'],
+    'cp.outcome.other': ['Other', 'أخرى']
+  };
+  var DEF = { currency: 'CUR', office: '07' };
+  var LTR = { id: 1, time: 1, n: 1, m: 1, office: 1, phoneExample: 1, date: 1, seconds: 1 };
+  var SAV = ['Saving...', 'جارٍ الحفظ...'];
+  function pick(e) { return e ? e[lang === 'ar' ? 1 : 0] : ''; }
+  function fill(tpl, el) {
+    tpl = tpl.replace(/\{amount\}[  ]\{currency\}/g, '<bdi class="money" dir="ltr">{amount} {currency}</bdi>');
+    return tpl.replace(/\{(\w+)\}/g, function (m, k) {
+      var v = el.getAttribute('data-v-' + k);
+      if (v === null) v = DEF[k];
+      if (v === null || v === undefined) return m;
+      if (v.indexOf('key:') === 0) return pick(DICT[v.slice(4)]) || v;
+      if (k === 'amount' || k === 'currency') return v;
+      if (LTR[k]) return '<bdi dir="ltr" class="v-' + k + '">' + v + '</bdi>';
+      return v;
+    });
+  }
+  function render(el) {
+    var tpl = lang === 'ar' ? el.getAttribute('data-ar') : el.__en;
+    if (tpl === null || tpl === undefined) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { el.setAttribute('placeholder', tpl); return; }
+    if (tpl.indexOf('{') < 0) {
+      /* V-03: going back to English restores the saved original markup; nothing is stored beyond the page */
+      if (lang === 'en') { if (el.__enHTML !== undefined && el.innerHTML !== el.__enHTML) el.innerHTML = el.__enHTML; return; }
+      if (el.__same) return;
+    }
+    el.innerHTML = fill(tpl, el);
+  }
+  var copies = [].slice.call(d.querySelectorAll('[data-copy]'));
+  copies.forEach(function (el) {
+    el.__en = (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') ? el.getAttribute('placeholder') : el.textContent.replace(/\s+/g, ' ').trim();
+    el.__enHTML = el.innerHTML;
+    if (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') el.setAttribute('data-en', el.__en);
+    el.__same = el.__en === el.getAttribute('data-ar');
+    render(el);
+  });
+  function setLang(l) {
+    lang = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    d.querySelectorAll('[data-copy]').forEach(render);
+    var p = d.querySelector('.prov'); if (p) p.hidden = l !== 'ar';
+    /* V-09: the provisional notice sits directly under the header, inside the first screen */
+    var h = d.querySelector('.tb'); if (p && h) h.insertAdjacentElement('afterend', p);
+    if (typeof relink === 'function') relink();
+  }
+  var lb = d.getElementById('lang');
+  if (lb) lb.addEventListener('click', function () { setLang(lang === 'ar' ? 'en' : 'ar'); });
+
+  var secs = [].slice.call(d.querySelectorAll('.state'));
+  function show(n) {
+    var found = false;
+    secs.forEach(function (s) { var on = s.getAttribute('data-state') === n; s.hidden = !on; if (on) found = true; });
+    if (!found) show('default');
+  }
+  /* hash form: #state-x&client&ar&id=...&amount=...&outcome=key:...&fix=1 (shared with the other screens) */
+  function url(h) {
+    var a = h.split('#'), t = (a[1] ? a[1].split('&') : []).filter(function (x) { return !/^(client|ar)$/.test(x); });
+    if (client) t.push('client'); if (lang === 'ar') t.push('ar');
+    return a[0] + (t.length ? '#' + t.join('&') : '');
+  }
+  function relink() {
+    d.querySelectorAll('a[href]').forEach(function (a) {
+      if (a.__u === undefined) a.__u = a.getAttribute('href');
+      if (/\.html/.test(a.__u)) a.setAttribute('href', url(a.__u));
+    });
+  }
+  function fromHash() {
+    var st = null, ar = false, P = {};
+    location.hash.slice(1).split('&').forEach(function (x) {
+      if (x.indexOf('state-') === 0) st = x.slice(6);
+      else if (x === 'client') { client = true; d.body.classList.add('client'); }
+      else if (x === 'ar') ar = true;
+      else if (x.indexOf('=') > 0) P[x.slice(0, x.indexOf('='))] = decodeURIComponent(x.slice(x.indexOf('=') + 1));
+    });
+    ['id', 'amount', 'outcome'].forEach(function (k) {
+      if (P[k] === undefined) return;
+      d.querySelectorAll('[data-v-' + k + ']').forEach(function (e) { if (e.hasAttribute('data-fixline')) return; e.setAttribute('data-v-' + k, P[k]); render(e); });
+    });
+    if (P.fix) d.querySelectorAll('.js-save [data-copy="confirm.save"]').forEach(function (e) {
+      e.setAttribute('data-copy', 'confirm.saveCorrection'); e.setAttribute('data-ar', 'احفظ التصحيح'); e.__en = 'Save correction'; e.__enHTML = e.__en; e.__same = false; e.textContent = e.__en; render(e);
+    });
+    /* a correction reached through the absent or Other states carries the same mode line */
+    if (P.fix) ['absent', 'other'].forEach(function (n) {
+      var s = d.getElementById('state-' + n); if (s.querySelector('.mode-note')) return;
+      var c = d.querySelector('#state-correction .mode-note').cloneNode(true), a = d.querySelector('#state-correction [data-fixline]'), e = c.querySelector('[data-fixline]');
+      e.__en = a.__en; e.__enHTML = a.__enHTML; e.__same = false;
+      s.querySelector('.sum').insertAdjacentElement('beforebegin', c); render(e);
+    });
+    /* D-96, W-41, W-42: the parcel, its amount and the list it came from travel with every link */
+    Q = P;
+    d.querySelectorAll('.zc').forEach(function (e) { e.hidden = !P.amount; });
+    var c = d.getElementById('state-correction');
+    c.querySelector('.big').hidden = !!P.nocod; c.querySelector('a[href*="S-31"]').hidden = !!P.nocod;
+    if (ar && lang !== 'ar') setLang('ar'); else relink();
+    if (st) { show(st); window.scrollTo(0, 0); }
+    links(st || 'default');
+  }
+  var Q = {};
+  function keep() { return ['done', 'hc', 'ls', 'nr'].filter(function (k) { return Q[k]; }).map(function (k) { return '&' + k + '=' + Q[k]; }).join(''); }
+  function curId(n) { var s = d.getElementById('state-' + n) || d.getElementById('state-default'); return Q.id || s.querySelector('.sum [data-v-id], [data-v-id]').getAttribute('data-v-id'); }
+  function setHref(a, h) { a.__u = h; a.setAttribute('href', url(h)); }
+  function links(n) {
+    var id = curId(n === 'loading' || n === 'error' || n === 'offline' ? 'default' : n);
+    setHref(d.querySelector('.tb a.btn-dark'), 'S-29.html#state-' + (Q.fix ? 'correcting' : Q.nocod ? 'non-cod' : 'default') + '&id=' + id + keep());
+    d.querySelectorAll('.state a[href*="S-31"]').forEach(function (a) { setHref(a, 'S-31.html#state-default&id=' + id + '&amount=' + (Q.amount || '250.00') + keep() + (Q.fix || a.closest('#state-correction') ? '&fix=1' : '')); });
+  }
+  function result(sec) {
+    var n = sec.getAttribute('data-state'), id = curId(n === 'error' || n === 'offline' ? 'default' : n), k = id.slice(-3);
+    var code = /^other/.test(n) ? 'O' : n === 'absent' ? ({ 'key:cp.outcome.refused': 'R', 'key:cp.outcome.wrongAddress': 'W' }[Q.outcome] || 'A') : 'D';
+    var amount = code === 'D' && !Q.nocod && n !== 'non-cod' ? (Q.amount || '250.00') : '';
+    var list = (Q.done ? Q.done.split(',') : []).filter(function (x) { return x.split('~')[0] !== k; });
+    list.push(k + '~' + code + (amount ? '~' + amount : ''));
+    var ls = Q.ls === 'offline' || Q.ls === 'sync-failed' ? Q.ls : n === 'offline' ? 'offline' : 'recorded';
+    return 'S-27.html#state-' + ls + '&done=' + list.join(',') + (Q.hc || !Q.ls ? '&hc=1' : '') + (Q.nr ? '&nr=' + Q.nr : '');
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  /* W-54: the missing-note error goes as soon as a note is typed */
+  d.addEventListener('input', function (e) { if (e.target.id === 'note-other-err' && e.target.value.trim()) { e.target.removeAttribute('aria-invalid'); d.getElementById('note-err').hidden = true; } });
+
+  function go(h) { var a = d.createElement('a'); a.href = url(h); d.body.appendChild(a); a.click(); }
+  function busy(b) {
+    b.disabled = true; b.setAttribute('aria-busy', 'true');
+    b.innerHTML = '<span class="spin" aria-hidden="true"></span><span data-copy="common.saving">' + pick(SAV) + '</span>';
+  }
+  d.querySelectorAll('.js-save').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sec = b.closest('.state'), ta = sec.querySelector('textarea');
+      if (ta && !ta.value.trim()) { show('other-error'); var t = d.getElementById('note-other-err'); if (t) t.focus(); return; }
+      var to = result(sec); busy(b);
+      setTimeout(function () { go(to); }, 1000);
+    });
+  });
+})();
+</script>
+</body>
+</html>
