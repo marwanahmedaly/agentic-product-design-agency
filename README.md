@@ -6,10 +6,6 @@
 **12 AI agents** take a client from a vague idea to a clickable design, with a human approving the big decisions.
 Built by **[Marwan Aly](https://www.linkedin.com/in/marwan-aly-b5a26b21a)** with [Claude Code](https://claude.com/claude-code). **Open to Forward Deployed Engineer roles.**
 
-## ▶️ [Try the live demo](https://marwanahmedaly.github.io/agentic-product-design-agency/)
-
-Click through what the agents designed, no install. Sign in as `layla` (manager), `samir` (clerk) or `omar` (courier) with any password.
-
 ![Latest trial: 12 agents, 33 screens, 93 requirements, about 7 of 61 fix claims caught as wrong](docs/img/scorecard.svg)
 
 ---
