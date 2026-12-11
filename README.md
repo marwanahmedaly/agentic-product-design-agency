@@ -37,21 +37,7 @@ Each agent is a short markdown file in [`.claude/agents`](.claude/agents), follo
 
 ## 🔄 How a project runs
 
-```mermaid
-flowchart TD
-    A[Interview the client] --> G1{{Client approves the brief}}
-    G1 --> B[Research rival products]
-    B --> C[Write testable requirements]
-    C --> G2{{Client approves the scope}}
-    G2 --> D[Flows, words, design directions]
-    D --> G3{{Client picks a direction}}
-    G3 --> E[Build clickable screens]
-    E --> F[Accessibility, QA and visual review]
-    F --> H[Fix]
-    H --> I[Re-check every fix in the browser]
-    I --> G4{{Client approves}}
-    G4 --> J[Handoff to engineers]
-```
+![Pipeline: interview to handoff, with four human decisions](docs/img/pipeline.svg)
 
 ## 🧱 The part that matters: "done" has to be proved
 

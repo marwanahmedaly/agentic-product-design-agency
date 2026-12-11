@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 240' font-family='Segoe UI, Helvetica, Arial, sans-serif' role='img' aria-label='Pipeline from client interview to engineering handoff with human approval gates'>
+<rect width='1000' height='240' rx='14' fill='#ffffff'/>
+<rect x='18' y='22' width='136' height='66' rx='10' fill='#f9fafb' stroke='#0b3d2e' stroke-width='1.5'/><text x='86' y='52' text-anchor='middle' font-size='15' font-weight='700' fill='#111827'>Interview</text><text x='86' y='72' text-anchor='middle' font-size='13' fill='#111827'>the client</text>
+<path d='M158 55 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='184' y='22' width='136' height='66' rx='10' fill='#c2410c' stroke='#c2410c' stroke-width='1.5'/><text x='252' y='52' text-anchor='middle' font-size='15' font-weight='700' fill='#ffffff'>Client OK</text><text x='252' y='72' text-anchor='middle' font-size='13' fill='#ffffff'>the brief</text>
+<path d='M324 55 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='350' y='22' width='136' height='66' rx='10' fill='#f9fafb' stroke='#0b3d2e' stroke-width='1.5'/><text x='418' y='52' text-anchor='middle' font-size='15' font-weight='700' fill='#111827'>Research +</text><text x='418' y='72' text-anchor='middle' font-size='13' fill='#111827'>requirements</text>
+<path d='M490 55 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='516' y='22' width='136' height='66' rx='10' fill='#c2410c' stroke='#c2410c' stroke-width='1.5'/><text x='584' y='52' text-anchor='middle' font-size='15' font-weight='700' fill='#ffffff'>Client OK</text><text x='584' y='72' text-anchor='middle' font-size='13' fill='#ffffff'>the scope</text>
+<path d='M656 55 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='682' y='22' width='136' height='66' rx='10' fill='#f9fafb' stroke='#0b3d2e' stroke-width='1.5'/><text x='750' y='52' text-anchor='middle' font-size='15' font-weight='700' fill='#111827'>Design</text><text x='750' y='72' text-anchor='middle' font-size='13' fill='#111827'>directions</text>
+<path d='M822 55 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='848' y='22' width='136' height='66' rx='10' fill='#c2410c' stroke='#c2410c' stroke-width='1.5'/><text x='916' y='52' text-anchor='middle' font-size='15' font-weight='700' fill='#ffffff'>Client picks</text><text x='916' y='72' text-anchor='middle' font-size='13' fill='#ffffff'>one</text>
+<rect x='18' y='122' width='136' height='66' rx='10' fill='#f9fafb' stroke='#0b3d2e' stroke-width='1.5'/><text x='86' y='152' text-anchor='middle' font-size='15' font-weight='700' fill='#111827'>Build clickable</text><text x='86' y='172' text-anchor='middle' font-size='13' fill='#111827'>screens</text>
+<path d='M158 155 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='184' y='122' width='136' height='66' rx='10' fill='#f9fafb' stroke='#0b3d2e' stroke-width='1.5'/><text x='252' y='152' text-anchor='middle' font-size='15' font-weight='700' fill='#111827'>Review</text><text x='252' y='172' text-anchor='middle' font-size='13' fill='#111827'>QA, access, look</text>
+<path d='M324 155 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='350' y='122' width='136' height='66' rx='10' fill='#f9fafb' stroke='#0b3d2e' stroke-width='1.5'/><text x='418' y='161' text-anchor='middle' font-size='15' font-weight='700' fill='#111827'>Fix</text>
+<path d='M490 155 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='516' y='122' width='136' height='66' rx='10' fill='#f9fafb' stroke='#0b3d2e' stroke-width='1.5'/><text x='584' y='152' text-anchor='middle' font-size='15' font-weight='700' fill='#111827'>Re-check</text><text x='584' y='172' text-anchor='middle' font-size='13' fill='#111827'>every fix</text>
+<path d='M656 155 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='682' y='122' width='136' height='66' rx='10' fill='#c2410c' stroke='#c2410c' stroke-width='1.5'/><text x='750' y='152' text-anchor='middle' font-size='15' font-weight='700' fill='#ffffff'>Client OK</text><text x='750' y='172' text-anchor='middle' font-size='13' fill='#ffffff'>the result</text>
+<path d='M822 155 h20 m-6 -5 l6 5 l-6 5' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='848' y='122' width='136' height='66' rx='10' fill='#f9fafb' stroke='#0b3d2e' stroke-width='1.5'/><text x='916' y='152' text-anchor='middle' font-size='15' font-weight='700' fill='#111827'>Handoff</text><text x='916' y='172' text-anchor='middle' font-size='13' fill='#111827'>to engineers</text>
+<path d='M916 90 V105 H86 V118 m-5 -6 l5 6 l5 -6' stroke='#6b7280' stroke-width='2' fill='none'/>
+<rect x='18' y='208' width='14' height='14' rx='3' fill='#c2410c'/><text x='40' y='220' font-size='13' fill='#374151'>a human decides</text></svg>
